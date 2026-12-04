@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: refresh-market-data
@@ -39,14 +40,32 @@ jobs:
           LOOKBACK: ${{ github.event.inputs.lookback_days || '10' }}
         run: python -m etl.fetch --lookback-days "$LOOKBACK"
 
-      - name: Commit changes
+      # main requires changes through a pull request, so the job pushes a fixed
+      # bot branch and opens (or reuses) one PR. The branch is rebuilt from main
+      # each run, so an unmerged PR is replaced by a fresh one that covers the
+      # lookback window. Merge within the lookback (10 days) or daily values
+      # older than that are missed; run workflow_dispatch with a larger
+      # lookback_days to backfill.
+      - name: Commit changes and open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: data-refresh
         run: |
           git config user.name "market-data-bot"
           git config user.email "market-data-bot@users.noreply.github.com"
           git add data/market-briefing-data.csv data/last_run.json
           if git diff --cached --quiet; then
             echo "No data changes."
+            exit 0
+          fi
+          DAY=$(date -u +%F)
+          git checkout -B "$BRANCH"
+          git commit -m "data: refresh $DAY"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "data: refresh $DAY" \
+              --body "Automated refresh from the Actions job. Check \`data/last_run.json\` for errors, conflicts and revisions before merging."
           else
-            git commit -m "data: refresh $(date -u +%F)"
-            git push
+            echo "Open refresh PR already exists; branch updated."
           fi
