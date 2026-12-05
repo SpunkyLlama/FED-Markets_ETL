@@ -1,68 +1,16 @@
 {
-  "run_date": "2026-12-04",
+  "run_date": "2026-12-05",
   "counts": {
-    "added": 118,
-    "upgraded": 1,
-    "revised": 3,
-    "corrected": 1,
-    "conflicts": 3
+    "added": 0,
+    "upgraded": 0,
+    "revised": 0,
+    "corrected": 0,
+    "conflicts": 1
   },
   "errors": [],
-  "revised": [
-    [
-      [
-        "payrolls_k",
-        "2026-09-01"
-      ],
-      "60",
-      "3"
-    ],
-    [
-      [
-        "payrolls_k",
-        "2026-10-01"
-      ],
-      "165",
-      "144"
-    ],
-    [
-      [
-        "ahe_yoy_pct",
-        "2026-10-01"
-      ],
-      "3.1",
-      "3.2"
-    ]
-  ],
-  "corrected": [
-    [
-      [
-        "vix_close",
-        "2026-11-10"
-      ],
-      "19.63",
-      "19.46"
-    ]
-  ],
+  "revised": [],
+  "corrected": [],
   "conflicts": [
-    [
-      [
-        "gold_usd",
-        "2026-11-23"
-      ],
-      "3631.6",
-      "3651.4",
-      "Yahoo Finance"
-    ],
-    [
-      [
-        "gold_usd",
-        "2026-11-24"
-      ],
-      "3623.4",
-      "3561.9",
-      "Yahoo Finance"
-    ],
     [
       [
         "gold_usd",
