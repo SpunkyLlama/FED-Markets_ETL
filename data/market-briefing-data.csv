@@ -84,6 +84,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-02,D,dow_close,51257.32,index,verified,Yahoo Finance,2026-12-04,
 2026-12-03,D,dow_close,51156.87,index,verified,Yahoo Finance,2026-12-04,
 2026-12-04,D,dow_close,50760.79,index,verified,Yahoo Finance,2026-12-04,
+2026-12-07,D,dow_close,50420.61,index,verified,Yahoo Finance,2026-12-08,
 2026-01-01,event,fed_funds_lower_pct,3.5,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16
 2026-09-16,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023"
 2026-10-28,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%"
@@ -125,6 +126,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-02,D,gold_usd,3679.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
 2026-12-03,D,gold_usd,3770.9,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
 2026-12-04,D,gold_usd,3820.1,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
+2026-12-07,D,gold_usd,3784.8,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot"
+2026-12-08,D,gold_usd,3803.8,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot"
 2026-07-27,D,jgb10y_pct,2.8,pct,unverified,edition,2026-07-27,
 2026-07-27,D,nasdaq_close,26269,index,unverified,edition,2026-07-27,
 2026-10-06,D,nasdaq_close,27599.79,index,verified,AP index recap,2026-10-23,record close
@@ -151,6 +154,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-02,D,nasdaq_close,24689.01,index,verified,Yahoo Finance,2026-12-04,
 2026-12-03,D,nasdaq_close,24773.02,index,verified,Yahoo Finance,2026-12-04,
 2026-12-04,D,nasdaq_close,24186.78,index,verified,Yahoo Finance,2026-12-04,
+2026-12-07,D,nasdaq_close,23826.04,index,verified,Yahoo Finance,2026-12-08,
 2026-06-01,M,participation_pct,61.5,pct,unverified,edition,2026-07-27,
 2026-09-01,M,participation_pct,61.8,pct,verified,BLS,2026-10-23,
 2026-05-01,M,payrolls_k,63,thousands,verified,BLS via FRED,2026-11-23,
@@ -191,6 +195,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-02,D,rut_close,2781.24,index,verified,Yahoo Finance,2026-12-04,
 2026-12-03,D,rut_close,2778.7,index,verified,Yahoo Finance,2026-12-04,
 2026-12-04,D,rut_close,2772.9,index,verified,Yahoo Finance,2026-12-04,
+2026-12-07,D,rut_close,2725.26,index,verified,Yahoo Finance,2026-12-08,
 2026-07-22,D,spx_close,7498.96,index,verified,AP index recap / Tapeboard,2026-10-23,
 2026-07-27,D,spx_close,7454,index,unverified,edition,2026-07-27,approximate
 2026-08-08,D,spx_close,7757,index,unverified,edition,2026-08-11,reported record close at the time
@@ -228,11 +233,13 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-02,D,spx_close,7401.26,index,verified,Yahoo Finance,2026-12-04,
 2026-12-03,D,spx_close,7405.98,index,verified,Yahoo Finance,2026-12-04,
 2026-12-04,D,spx_close,7297.07,index,verified,Yahoo Finance,2026-12-04,
+2026-12-07,D,spx_close,7222.54,index,verified,Yahoo Finance,2026-12-08,
 2026-10-20,D,spx_ytd_pct,12.7,pct,verified,AP index recap,2026-10-23,
 2026-11-23,D,spx_ytd_pct,5.7,pct,verified,Yahoo Finance,2026-11-23,vs 2025-12-31 close
 2026-11-24,D,spx_ytd_pct,5.2,pct,verified,Yahoo Finance,2026-11-25,vs 2025-12-31 close
 2026-11-25,D,spx_ytd_pct,4.9,pct,verified,Yahoo Finance,2026-11-26,vs 2025-12-31 close
 2026-12-04,D,spx_ytd_pct,6.6,pct,verified,Yahoo Finance,2026-12-04,vs 2025-12-31 close
+2026-12-07,D,spx_ytd_pct,5.5,pct,verified,Yahoo Finance,2026-12-08,vs 2025-12-31 close
 2026-06-01,M,unemployment_pct,4.2,pct,unverified,BLS,2026-10-23,
 2026-08-01,M,unemployment_pct,4.1,pct,verified,BLS,2026-10-23,
 2026-09-01,M,unemployment_pct,4.2,pct,verified,BLS,2026-10-23,
@@ -278,6 +285,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-01,D,ust10y_pct,5.06,pct,verified,FRED (Treasury H.15),2026-12-04,
 2026-12-02,D,ust10y_pct,5.07,pct,verified,FRED (Treasury H.15),2026-12-04,
 2026-12-03,D,ust10y_pct,5.08,pct,verified,FRED (Treasury H.15),2026-12-04,
+2026-12-04,D,ust10y_pct,5.01,pct,verified,FRED (Treasury H.15),2026-12-08,
 2026-08-11,D,vix_close,15.28,index,unverified,edition,2026-08-11,
 2026-10-15,D,vix_close,16.02,index,verified,Tapeboard,2026-10-23,
 2026-11-04,D,vix_close,16.61,index,verified,FRED (Cboe),2026-12-04,
@@ -302,6 +310,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-01,D,vix_close,19.26,index,verified,FRED (Cboe),2026-12-04,
 2026-12-02,D,vix_close,18.38,index,verified,FRED (Cboe),2026-12-04,
 2026-12-03,D,vix_close,18.46,index,verified,FRED (Cboe),2026-12-04,
+2026-12-04,D,vix_close,21.67,index,verified,FRED (Cboe),2026-12-08,
 2026-08-11,D,wti_usd,83,usd_bbl,unverified,edition,2026-08-11,
 2026-10-15,D,wti_usd,95.69,usd_bbl,verified,Tapeboard,2026-10-23,
 2026-11-04,D,wti_usd,91.73,usd_bbl,verified,FRED (EIA),2026-12-04,
