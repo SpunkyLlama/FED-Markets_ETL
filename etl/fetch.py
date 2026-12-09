@@ -87,7 +87,7 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                     vals = {d: v for d, v in vals.items() if d < today.isoformat()}
 
             for d, v in sorted(vals.items()):
-                obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, s.note))
+                obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, s.note, s.revisable_days))
         except Exception as e:  # one bad series must not sink the run
             errors.append("%s (%s): %s: %s" % (s.metric, s.series, type(e).__name__, redact(e)))
 
@@ -130,7 +130,7 @@ def main(argv=None):
 
     rows, rep = core.reconcile(rows, obs, today.isoformat())
     detail = {"run_date": today.isoformat(), "counts": rep.summary(), "errors": errors,
-              "revised": rep.revised, "corrected": rep.corrected, "conflicts": rep.conflicts}
+              "revised": rep.revised, "corrected": rep.corrected, "updated": rep.updated, "conflicts": rep.conflicts}
     print(json.dumps(detail["counts"]))
     for c in rep.conflicts:
         print("::warning::conflict (not overwritten): %s stored=%s fetched=%s [%s]" % c)

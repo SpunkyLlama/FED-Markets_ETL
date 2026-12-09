@@ -1,5 +1,6 @@
 """Pure logic: CSV I/O, transforms, reconciliation. No network, so it is unit-testable."""
 import csv
+import datetime as dt
 from dataclasses import dataclass, field
 
 COLS = ["obs_date", "freq", "metric", "value", "unit", "quality", "source", "edition", "note"]
@@ -14,6 +15,7 @@ class Obs:
     unit: str
     source: str
     note: str = ""
+    revisable_days: int = 0   # >0: a later value from the same source may replace a verified daily row this recent
 
 
 @dataclass
@@ -22,6 +24,7 @@ class Report:
     upgraded: list = field(default_factory=list)    # unverified/estimate -> verified, same value
     revised: list = field(default_factory=list)     # monthly value changed (normal revision)
     corrected: list = field(default_factory=list)   # stored unverified daily value was wrong
+    updated: list = field(default_factory=list)     # same-source verified daily value settled to a new number (revisable_days)
     conflicts: list = field(default_factory=list)   # verified daily value disagrees; NOT overwritten
 
     def summary(self):
@@ -99,6 +102,15 @@ def _join(*parts):
     return "; ".join(p for p in parts if p)
 
 
+def _revisable(row, o, edition):
+    """True if a verified daily row may be updated in place: the feed marks the series revisable,
+    the stored value came from the same source, and the observation is recent enough."""
+    if not o.revisable_days or row["source"] != o.source:
+        return False
+    age = (dt.date.fromisoformat(edition) - dt.date.fromisoformat(o.obs_date)).days
+    return 0 <= age <= o.revisable_days
+
+
 def reconcile(rows, observations, edition):
     """Merge new observations into rows (list of dict). Returns (rows, Report).
 
@@ -109,6 +121,9 @@ def reconcile(rows, observations, edition):
       - different value, monthly      -> revision: replace value, old value goes in note
       - different value, daily/event, stored row unverified/estimate
                                       -> correction: replace value, old value goes in note
+      - different value, daily, stored row verified, same source, series marked revisable
+        (gold: Yahoo revises a closed bar for a few days) and recent
+                                      -> update in place, old value in note, reported as `updated`
       - different value, daily/event, stored row verified
                                       -> conflict: leave the row, report it for a human
                                          (feeds differ: futures vs spot, H.10 vs intraday)
@@ -135,6 +150,11 @@ def reconcile(rows, observations, edition):
             continue
         old = r["value"]
         monthly = r["freq"] == "M"
+        if not monthly and r["quality"] == "verified" and _revisable(r, o, edition):
+            r.update(value=fmt(o.value),
+                     note=_join(r["note"], "settle updated from %s on %s" % (old, edition)))
+            rep.updated.append((key, old, fmt(o.value)))
+            continue
         if not monthly and r["quality"] == "verified":
             rep.conflicts.append((key, old, fmt(o.value), o.source))
             continue
