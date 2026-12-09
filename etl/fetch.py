@@ -83,6 +83,8 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                 # drop them, since the jobs report lands 3+ weeks after that date.
                 floor = start_month if s.freq == "M" else start_daily
                 vals = {d: v for d, v in pts.items() if d >= floor.isoformat()}
+                if s.settled_only:  # gold futures trade ~24h; today's bar is unsettled
+                    vals = {d: v for d, v in vals.items() if d < today.isoformat()}
 
             for d, v in sorted(vals.items()):
                 obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, s.note))
