@@ -1,24 +1,53 @@
 {
-  "run_date": "2026-12-08",
+  "run_date": "2026-12-09",
   "counts": {
-    "added": 9,
+    "added": 15,
     "upgraded": 0,
     "revised": 0,
     "corrected": 0,
-    "conflicts": 1
+    "updated": 1,
+    "conflicts": 3
   },
   "errors": [],
   "revised": [],
   "corrected": [],
-  "conflicts": [
+  "updated": [
     [
       [
         "gold_usd",
-        "2026-12-04"
+        "2026-12-08"
       ],
-      "3820.1",
-      "3783.3",
-      "Yahoo Finance"
+      "3803.8",
+      "3785.7"
+    ]
+  ],
+  "conflicts": [
+    [
+      [
+        "vix_close",
+        "2026-11-30"
+      ],
+      "21.96",
+      "21.85",
+      "FRED (Cboe)"
+    ],
+    [
+      [
+        "vix_close",
+        "2026-12-01"
+      ],
+      "19.26",
+      "19.08",
+      "FRED (Cboe)"
+    ],
+    [
+      [
+        "vix_close",
+        "2026-12-02"
+      ],
+      "18.38",
+      "18.21",
+      "FRED (Cboe)"
     ]
   ]
 }
