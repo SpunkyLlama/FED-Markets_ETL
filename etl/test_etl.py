@@ -133,6 +133,26 @@ class Collect(unittest.TestCase):
         self.assertFalse(any(m == "fed_funds_lower_pct" for m, _ in by))
         self.assertTrue(errors)  # series without fixtures were reported, not fatal
 
+    def test_monthly_level_series_survive_the_daily_window(self):
+        # Nov jobs report lands Dec 4; Nov 1 is >10 days back, but must not be dropped.
+        today = dt.date(2026, 12, 4)
+        fake = {"UNRATE": {"2026-10-01": 4.1, "2026-11-01": 4.3},
+                "CIVPART": {"2026-11-01": 61.6}}
+        obs_, _ = fetch.collect(today, 10, "k", {},
+                                fred=lambda s, k, start: fake.get(s, {}), yf=lambda t, s: {})
+        by = {(o.metric, o.obs_date): o.value for o in obs_}
+        self.assertEqual(by[("unemployment_pct", "2026-11-01")], 4.3)
+        self.assertEqual(by[("unemployment_pct", "2026-10-01")], 4.1)
+        self.assertEqual(by[("participation_pct", "2026-11-01")], 61.6)
+
+    def test_daily_series_still_use_the_daily_window(self):
+        today = dt.date(2026, 12, 4)
+        fake = {"DGS10": {"2026-11-10": 4.98, "2026-12-03": 5.08}}
+        obs_, _ = fetch.collect(today, 10, "k", {},
+                                fred=lambda s, k, start: fake.get(s, {}), yf=lambda t, s: {})
+        days = {o.obs_date for o in obs_ if o.metric == "ust10y_pct"}
+        self.assertEqual(days, {"2026-12-03"})
+
 
 if __name__ == "__main__":
     unittest.main()

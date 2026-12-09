@@ -78,7 +78,11 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                 floor = last_stored.get(s.metric, "")
                 vals = {d: v for d, v in vals.items() if d > floor}
             else:
-                vals = {d: v for d, v in pts.items() if d >= start_daily.isoformat()}
+                # Monthly levels (unemployment, participation) are dated the 1st of the
+                # reference month, so they need the month window: the daily window would
+                # drop them, since the jobs report lands 3+ weeks after that date.
+                floor = start_month if s.freq == "M" else start_daily
+                vals = {d: v for d, v in pts.items() if d >= floor.isoformat()}
 
             for d, v in sorted(vals.items()):
                 obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, s.note))
