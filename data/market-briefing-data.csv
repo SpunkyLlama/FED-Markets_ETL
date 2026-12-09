@@ -320,9 +320,9 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-11-25,D,vix_close,28.29,index,verified,FRED (Cboe),2026-12-04,
 2026-11-26,D,vix_close,26.8,index,verified,FRED (Cboe),2026-12-04,
 2026-11-27,D,vix_close,23.81,index,verified,FRED (Cboe),2026-12-04,
-2026-11-30,D,vix_close,21.96,index,verified,FRED (Cboe),2026-12-04,
-2026-12-01,D,vix_close,19.26,index,verified,FRED (Cboe),2026-12-04,
-2026-12-02,D,vix_close,18.38,index,verified,FRED (Cboe),2026-12-04,
+2026-11-30,D,vix_close,21.85,index,verified,FRED (Cboe),2026-12-04,corrected from 21.96 on 2026-12-09: FRED (Cboe) returned a different value on a later run (21.85)
+2026-12-01,D,vix_close,19.08,index,verified,FRED (Cboe),2026-12-04,corrected from 19.26 on 2026-12-09: FRED (Cboe) returned a different value on a later run (19.08)
+2026-12-02,D,vix_close,18.21,index,verified,FRED (Cboe),2026-12-04,corrected from 18.38 on 2026-12-09: FRED (Cboe) returned a different value on a later run (18.21)
 2026-12-03,D,vix_close,18.46,index,verified,FRED (Cboe),2026-12-04,
 2026-12-04,D,vix_close,21.67,index,verified,FRED (Cboe),2026-12-08,
 2026-12-07,D,vix_close,23.26,index,verified,FRED (Cboe),2026-12-09,

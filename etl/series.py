@@ -39,7 +39,8 @@ SPECS = [
 
     # ---- Daily rates / FX / vol / oil (FRED) ----
     Spec("ust10y_pct", "fred", "DGS10", "level", "D", "pct", "FRED (Treasury H.15)"),
-    Spec("vix_close", "fred", "VIXCLS", "level", "D", "index", "FRED (Cboe)"),
+    Spec("vix_close", "fred", "VIXCLS", "level", "D", "index", "FRED (Cboe)",
+         revisable_days=7),   # FRED restated Nov 30-Dec 2 by 0.1-0.2 points days later
     Spec("usdjpy", "fred", "DEXJPUS", "level", "D", "jpy", "FRED (Fed H.10)",
          "H.10 noon NY rate; differs from intraday quotes"),
     Spec("brent_usd", "fred", "DCOILBRENTEU", "level", "D", "usd_bbl", "FRED (EIA)"),
