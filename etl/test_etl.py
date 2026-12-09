@@ -88,6 +88,10 @@ class Reconcile(unittest.TestCase):
         self.assertEqual((len(rep.updated), len(rep.conflicts)), (0, 1))
         self.assertEqual(other[0]["value"], "3820.1")
 
+    def test_only_the_series_with_evidence_of_restatements_are_revisable(self):
+        from etl.series import SPECS
+        self.assertEqual({s.metric for s in SPECS if s.revisable_days}, {"gold_usd", "vix_close"})
+
     def test_series_without_the_flag_keep_the_conflict_rule(self):
         rows = [row("2026-12-04", "spx_close", 7297.07, source="Yahoo Finance")]
         o = core.Obs("2026-12-04", "D", "spx_close", 7300.0, "index", "Yahoo Finance")
