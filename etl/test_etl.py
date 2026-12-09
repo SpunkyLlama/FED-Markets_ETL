@@ -153,6 +153,18 @@ class Collect(unittest.TestCase):
         days = {o.obs_date for o in obs_ if o.metric == "ust10y_pct"}
         self.assertEqual(days, {"2026-12-03"})
 
+    def test_gold_today_bar_is_dropped_but_other_daily_series_keep_theirs(self):
+        # A morning run sees a partial gold bar for today: it must not be stored as a verified close.
+        today = dt.date(2026, 12, 8)
+        bars = {"GC=F": {"2026-12-07": 3784.8, "2026-12-08": 3803.8},
+                "^DJI": {"2026-12-07": 50420.61, "2026-12-08": 50500.0}}
+        obs_, _ = fetch.collect(today, 10, "k", {}, fred=lambda s, k, start: {},
+                                yf=lambda t, start: bars.get(t, {}))
+        gold = {o.obs_date for o in obs_ if o.metric == "gold_usd"}
+        dow = {o.obs_date for o in obs_ if o.metric == "dow_close"}
+        self.assertEqual(gold, {"2026-12-07"})
+        self.assertEqual(dow, {"2026-12-07", "2026-12-08"})
+
 
 if __name__ == "__main__":
     unittest.main()
