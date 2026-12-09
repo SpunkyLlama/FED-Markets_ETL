@@ -67,6 +67,33 @@ class Reconcile(unittest.TestCase):
         self.assertEqual(rows[0]["value"], "4198")
         self.assertEqual(len(rep.conflicts), 1)
 
+    def _gold(self, value, source="Yahoo Finance", days=7):
+        return core.Obs("2026-12-04", "D", "gold_usd", value, "usd_oz", source, "", days)
+
+    def test_revisable_series_updates_in_place_without_a_conflict(self):
+        rows = [row("2026-12-04", "gold_usd", 3820.1, source="Yahoo Finance")]
+        rows, rep = core.reconcile(rows, [self._gold(3783.3)], "2026-12-08")
+        self.assertEqual(rows[0]["value"], "3783.3")
+        self.assertEqual(rows[0]["quality"], "verified")
+        self.assertIn("settle updated from 3820.1 on 2026-12-08", rows[0]["note"])
+        self.assertNotRegex(rows[0]["note"], r"(?i)revised|corrected")  # keeps routine updates off the dashboard fixes list
+        self.assertEqual((len(rep.updated), len(rep.conflicts)), (1, 0))
+
+    def test_revisable_series_is_still_a_conflict_when_old_or_other_source(self):
+        old = [row("2026-12-04", "gold_usd", 3820.1, source="Yahoo Finance")]
+        _, rep = core.reconcile(old, [self._gold(3783.3)], "2026-12-20")        # 16 days old
+        self.assertEqual((len(rep.updated), len(rep.conflicts)), (0, 1))
+        other = [row("2026-12-04", "gold_usd", 3820.1, source="CME (read by hand)")]
+        _, rep = core.reconcile(other, [self._gold(3783.3)], "2026-12-08")      # different source
+        self.assertEqual((len(rep.updated), len(rep.conflicts)), (0, 1))
+        self.assertEqual(other[0]["value"], "3820.1")
+
+    def test_series_without_the_flag_keep_the_conflict_rule(self):
+        rows = [row("2026-12-04", "spx_close", 7297.07, source="Yahoo Finance")]
+        o = core.Obs("2026-12-04", "D", "spx_close", 7300.0, "index", "Yahoo Finance")
+        rows, rep = core.reconcile(rows, [o], "2026-12-08")
+        self.assertEqual((rows[0]["value"], len(rep.conflicts)), ("7297.07", 1))
+
     def test_unverified_daily_wrong_value_corrected(self):
         rows = [row("2026-08-11", "vix_close", 15.28, quality="unverified")]
         rows, rep = core.reconcile(rows, [obs("2026-08-11", "vix_close", 16.1)], "2026-11-14")
@@ -77,7 +104,7 @@ class Reconcile(unittest.TestCase):
     def test_rounding_noise_is_not_a_change(self):
         rows = [row("2026-10-20", "spx_close", 7712.57)]
         rows, rep = core.reconcile(rows, [obs("2026-10-20", "spx_close", 7712.5712)], "2026-11-14")
-        self.assertEqual(rep.summary(), dict(added=0, upgraded=0, revised=0, corrected=0, conflicts=0))
+        self.assertEqual(rep.summary(), dict(added=0, upgraded=0, revised=0, corrected=0, updated=0, conflicts=0))
 
     def test_never_deletes_and_untouched_metrics_survive(self):
         rows = [row("2026-10-18", "fomc_hike_odds_pct", 74, note="Dec 8-9 meeting")]
@@ -152,6 +179,18 @@ class Collect(unittest.TestCase):
                                 fred=lambda s, k, start: fake.get(s, {}), yf=lambda t, s: {})
         days = {o.obs_date for o in obs_ if o.metric == "ust10y_pct"}
         self.assertEqual(days, {"2026-12-03"})
+
+    def test_gold_today_bar_is_dropped_but_other_daily_series_keep_theirs(self):
+        # A morning run sees a partial gold bar for today: it must not be stored as a verified close.
+        today = dt.date(2026, 12, 8)
+        bars = {"GC=F": {"2026-12-07": 3784.8, "2026-12-08": 3803.8},
+                "^DJI": {"2026-12-07": 50420.61, "2026-12-08": 50500.0}}
+        obs_, _ = fetch.collect(today, 10, "k", {}, fred=lambda s, k, start: {},
+                                yf=lambda t, start: bars.get(t, {}))
+        gold = {o.obs_date for o in obs_ if o.metric == "gold_usd"}
+        dow = {o.obs_date for o in obs_ if o.metric == "dow_close"}
+        self.assertEqual(gold, {"2026-12-07"})
+        self.assertEqual(dow, {"2026-12-07", "2026-12-08"})
 
 
 if __name__ == "__main__":

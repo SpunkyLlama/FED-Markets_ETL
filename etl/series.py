@@ -24,6 +24,8 @@ class Spec:
     unit: str
     source: str            # goes into the CSV `source` column
     note: str = ""
+    revisable_days: int = 0     # same-source daily values may be updated in place for this many days
+    settled_only: bool = False  # drop today's bar: the series trades through the run, so it is partial
 
 
 SPECS = [
@@ -33,7 +35,7 @@ SPECS = [
     Spec("dow_close", "yf", "^DJI", "level", "D", "index", "Yahoo Finance"),
     Spec("rut_close", "yf", "^RUT", "level", "D", "index", "Yahoo Finance"),
     Spec("gold_usd", "yf", "GC=F", "level", "D", "usd_oz", "Yahoo Finance",
-         "front-month COMEX futures settle, not London spot"),
+         "front-month COMEX futures settle, not London spot", settled_only=True, revisable_days=7),
 
     # ---- Daily rates / FX / vol / oil (FRED) ----
     Spec("ust10y_pct", "fred", "DGS10", "level", "D", "pct", "FRED (Treasury H.15)"),
