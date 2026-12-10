@@ -76,7 +76,7 @@ Fed and macro:
 - **Hormuz:** Dec 4-5 IRGC said five tankers caught fire (Al Jazeera); JMIC counted 17 tankers struck since Nov 1 (Nov 27). Blockade in force.
 - **Dashboard:** new static "Fed meeting notes: December 8-9" section (decision, implementation rates, SEP vs September, Warsh quotes, contrarian read). It is hand-written: replace or remove it after the next meeting. Lede, "The read" and the Fed KPI now switch on the decision date instead of hard-coding pre-meeting odds.
 - **Dec 10 follow-up:** the meeting-notes section was expanded (implementation table, 2029 column, dot distribution, Warsh opening statement by topic) and every figure checked against federalreserve.gov, which `curl` from the shell could read this time. The press-conference transcript posted so far is the opening statement only (marked preliminary); there is no Q&A to quote yet.
-- **Environment:** this session's shell could not reach federalreserve.gov (proxy 403); the WebFetch tool could, after finding each page by WebSearch.
+- **Environment:** on Dec 9 the shell got a proxy 403 from federalreserve.gov and WebFetch (via WebSearch) worked instead; on Dec 10 plain `curl` from the shell worked. Try `curl` first.
 
 ## Calendar to check next
 Dec 10 Nov CPI · Dec 17-18 BOJ · Dec 30 FOMC minutes (Dec 8-9) · Jan 26-27, 2027 FOMC (no SEP; SEP meetings in 2027: Mar 16-17, Jun 8-9, Sep 14-15, Nov 16-17). January hike odds are not stored yet (CME not readable).
