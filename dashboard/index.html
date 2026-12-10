@@ -74,6 +74,56 @@
     <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Written by rule from the stored numbers, so it changes when they do. It is a read, not a forecast.</p>
   </section>
 
+  <section id="fomc" aria-labelledby="fomc-h">
+    <h2 id="fomc-h">Fed meeting notes: December 8–9</h2>
+    <p class="muted" style="font-size:var(--cds-font-size-caption);margin-bottom:8px">From the Fed's statement, implementation note, Summary of Economic Projections and Chair Warsh's opening statement, all released Dec 9 at 2:00 p.m. ET. Written by hand for this meeting; it does not redraw from the data.</p>
+    <div class="mb-cols">
+      <div class="mb-card">
+        <h3>Decision</h3>
+        <ul style="margin:8px 0 0 1.1em;padding:0">
+          <li>Raised the target range by 25 bp to <b>4.00–4.25%</b>, vote <b>12-0</b>. Second hike of this cycle (Sep 16 was the first); the Oct 28 hold had two dissents for a hike.</li>
+          <li>Statement: activity is "expanding at a strong pace"; "Job gains have kept pace with the workforce"; "Inflation remains elevated." It closes: "The Committee will deliver price stability."</li>
+          <li>Uncertainty is pinned on "geopolitical developments." The Middle East is not named.</li>
+          <li>Effective Dec 10: interest on reserves 4.15%, overnight reverse repo 4.00%, standing repo 4.25%, discount rate 4.25%. Bill purchases continue "when appropriate" to keep reserves ample.</li>
+        </ul>
+      </div>
+      <div class="mb-card">
+        <h3>Projections: December median (September in brackets)</h3>
+        <div class="mb-tw" style="margin-top:8px"><table>
+          <thead><tr><th>Median, %</th><th class="r">2026</th><th class="r">2027</th><th class="r">2028</th><th class="r">Longer run</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fed funds, year-end</th><td class="r">4.1 (4.1)</td><td class="r"><b>4.6</b> (4.1)</td><td class="r">4.1 (3.9)</td><td class="r">3.4 (3.2)</td></tr>
+            <tr><th scope="row">Core PCE</th><td class="r">3.3 (3.4)</td><td class="r"><b>2.7</b> (2.5)</td><td class="r">2.3 (2.2)</td><td class="r">n/a</td></tr>
+            <tr><th scope="row">PCE</th><td class="r">3.7 (3.7)</td><td class="r">2.4 (2.3)</td><td class="r">2.2 (2.1)</td><td class="r">2.0 (2.0)</td></tr>
+            <tr><th scope="row">Unemployment</th><td class="r">4.1 (4.1)</td><td class="r">4.2 (4.1)</td><td class="r">4.2 (4.1)</td><td class="r">4.2 (4.2)</td></tr>
+            <tr><th scope="row">Real GDP</th><td class="r"><b>2.9</b> (2.3)</td><td class="r">2.5 (2.4)</td><td class="r">2.2 (2.2)</td><td class="r">2.2 (2.0)</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:6px">Fed funds is the midpoint of the year-end range: 4.6 means 4.50–4.75%, two more hikes in 2027. 18 participants submitted; Warsh did not submit a projection. Growth and inflation are Q4-over-Q4.</p>
+      </div>
+      <div class="mb-card">
+        <h3>Warsh, in his own words</h3>
+        <ul style="margin:8px 0 0 1.1em;padding:0">
+          <li>PCE inflation is 3.8% over 12 months, core 3.3%. 52% of the 199 PCE components rose more than 3%, against 32% in the two decades before the pandemic.</li>
+          <li>The six-month measure "has shown a bit of improvement," but he "wouldn't take too much from that."</li>
+          <li>"We observe a labor market that's close to full employment." Slower payroll gains reflect modest labor-force growth.</li>
+          <li>Real GDP grew at an annual rate over 4% in Q3.</li>
+          <li>On next steps, only "appropriate action as circumstances require." No commitment to a January move.</li>
+        </ul>
+      </div>
+      <div class="mb-card">
+        <h3>The contrarian read</h3>
+        <ul style="margin:8px 0 0 1.1em;padding:0">
+          <li><b>The dots moved more than the rate, and in the wrong direction for comfort.</b> The 2027 rate median rose 50 bp, yet the Committee also raised its 2027 core PCE projection (2.5 to 2.7). Two more hikes, and less disinflation than they expected in September: sticky inflation is now their base case.</li>
+          <li><b>"Kept pace with the workforce" is doing heavy lifting.</b> The statement came the month after November payrolls printed −6k. The Fed reads weak hiring as weak labor supply. If it is weak demand instead, it is tightening into a stall.</li>
+          <li><b>The disinflation story is borrowing from oil.</b> Warsh tied lower inflation compensation to falling energy prices, while tanker attacks in Hormuz intensified in early December. If Brent re-prices the strait, the 2027 path gets steeper.</li>
+          <li><b>The surprise is in the data, not the dots.</b> Pre-meeting coverage expected about two 2027 hikes, which is what the median shows. The next test is November CPI on Dec 10.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Next: November CPI Dec 10 · BOJ Dec 17–18 · minutes of this meeting Dec 30 · next FOMC Jan 26–27, 2027 (no projections). Sources: federalreserve.gov (statement, implementation note, projections table, press conference opening statement).</p>
+  </section>
+
   <section id="charts" class="mb-cols" aria-label="Charts">
     <div class="mb-card">
       <h2 id="c1-h">S&amp;P 500 vs the 10-yr yield</h2>
@@ -129,7 +179,7 @@
       <div class="mb-tw"><table><thead><tr><th>Item</th><th class="r">Latest</th><th>As of</th></tr></thead><tbody>
         <tr><th scope="row">Target range, lower</th><td class="r" data-draw="cell" data-spec="val:fed_funds_lower_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:fed_funds_lower_pct"></td></tr>
         <tr><th scope="row">Target range, upper</th><td class="r" data-draw="cell" data-spec="val:fed_funds_upper_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:fed_funds_upper_pct"></td></tr>
-        <tr><th scope="row">Dec 8–9 hike odds</th><td class="r" data-draw="cell" data-spec="val:fomc_hike_odds_pct:pct0"></td><td class="nt" data-draw="cell" data-spec="asof:fomc_hike_odds_pct"></td></tr>
+        <tr><th scope="row">Dec 8–9 hike odds (last pre-meeting reading)</th><td class="r" data-draw="cell" data-spec="val:fomc_hike_odds_pct:pct0"></td><td class="nt" data-draw="cell" data-spec="asof:fomc_hike_odds_pct"></td></tr>
         <tr><th scope="row">BOJ policy rate</th><td class="r" data-draw="cell" data-spec="val:boj_rate_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:boj_rate_pct"></td></tr>
       </tbody></table></div>
       <p style="margin-top:10px;font-size:var(--cds-font-size-caption)" class="muted" data-draw="fednote">—</p>
@@ -154,6 +204,7 @@
       <div class="mb-card" id="hormuz">
         <h3>Iran / Strait of Hormuz</h3>
         <div data-draw="hormuz" style="margin-top:8px">—</div>
+        <p style="margin-top:8px">Dec 4–5: Iran's IRGC said five oil tankers caught fire in the strait and reissued its warning to ships using unapproved routes (Al Jazeera). Nov 27: the Joint Maritime Information Center counted 17 tankers struck since Nov 1 (Khaleej Times). The US blockade remains in force.</p>
         <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Tanker incidents, blockade status and talks are not stored in the data. The oil and gasoline prices above are what the data can show; the news itself needs a manual update.</p>
       </div>
       <div class="mb-card" id="carry">
@@ -336,9 +387,9 @@ dash.draw('cell', (el) => {
 
 dash.draw('lede', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
-  const l = L(), f = F(), s = l.spx_close, od = l.fomc_hike_odds_pct, p = l.payrolls_k, u = l.ust10y_pct;
-  el.replaceChildren('The S&P 500 closed at ', lm(s, 'value', FMT.n2(s.value)), ' on ' + FD(P(s.obs_date)) + ', ', mk(signed(f.spx_vs_record_pct, 1) + '%', 'facts', 'spx_vs_record_pct', null), ' from its record. A December hike is priced at ',
-    lm(od, 'value', FMT.pct0(od.value)), ', October payrolls came in at ', lm(p, 'value', signed(p.value, 0)), 'k, and the 10-yr sits at ', lm(u, 'value', FMT.pct2(u.value)), ' (' + FD(P(u.obs_date)) + ', ' + u.quality + ').');
+  const l = L(), f = F(), s = l.spx_close, lo = l.fed_funds_lower_pct, hi = l.fed_funds_upper_pct, p = l.payrolls_k, u = l.ust10y_pct;
+  el.replaceChildren('The S&P 500 closed at ', lm(s, 'value', FMT.n2(s.value)), ' on ' + FD(P(s.obs_date)) + ', ', mk(signed(f.spx_vs_record_pct, 1) + '%', 'facts', 'spx_vs_record_pct', null), ' from its record. The Fed set its target at ',
+    lm(lo, 'value', FMT.pct2(lo.value)), '–', lm(hi, 'value', FMT.pct2(hi.value)), ' on ' + FD(P(lo.obs_date)) + ', ' + mo(p) + ' payrolls came in at ', lm(p, 'value', signed(p.value, 0)), 'k, and the 10-yr sits at ', lm(u, 'value', FMT.pct2(u.value)), ' (' + FD(P(u.obs_date)) + ', ' + u.quality + ').');
 });
 
 dash.draw('dataasof', (el) => {
@@ -355,9 +406,14 @@ dash.draw('read', (el) => {
   const real = l.real_ahe_yoy_pct, cm = l.core_cpi_mom_pct, u = l.ust10y_pct, s = l.spx_close, g = l.gasoline_usd_gal, br = l.brent_usd;
   const out = [];
   const cons = (/consensus ([\d.]+)/.exec(cm.note) || [])[1], beat = cons != null && cm.value > Number(cons);
-  const p1 = h('p', {}, h('b', {}, 'The hike is priced; the size is the trade. '), 'December odds are ', mk(FMT.pct0(od.value), 'briefing', 'value', 'metric=fomc_hike_odds_pct&obs_date=' + od.obs_date),
-    ' as of ' + FD(P(od.obs_date)) + (od0 ? ', up from ' + FMT.pct0(od0.value) + ' on ' + FD(P(od0.obs_date)) : '') + '. What the consensus is under-weighting: core CPI printed ',
-    lm(cm, 'value', FMT.pct1(cm.value)), ' for ' + mo(cm) + (beat ? ', above the ' + cons + '% expected' : '') + ', while real wages are ', lm(real, 'value', FMT.pct1(real.value)), ' (' + mo(real) + '). Sticky inflation and a squeezed paycheck do not usually end with a mild hike.');
+  const lo = l.fed_funds_lower_pct, hi = l.fed_funds_upper_pct, done = od && lo.obs_date > od.obs_date;
+  const p1 = done
+    ? h('p', {}, h('b', {}, 'The hike landed; 2027 is the trade. '), 'The Fed moved to ', lm(lo, 'value', FMT.pct2(lo.value)), '–', lm(hi, 'value', FMT.pct2(hi.value)), ' on ' + FD(P(lo.obs_date)) + ', priced at ',
+      mk(FMT.pct0(od.value), 'briefing', 'value', 'metric=fomc_hike_odds_pct&obs_date=' + od.obs_date), ' as of ' + FD(P(od.obs_date)) + '. What the consensus is under-weighting: core CPI printed ',
+      lm(cm, 'value', FMT.pct1(cm.value)), ' for ' + mo(cm) + (beat ? ', above the ' + cons + '% expected' : '') + ', while real wages are ', lm(real, 'value', FMT.pct1(real.value)), ' (' + mo(real) + '). A Fed hiking into a squeezed paycheck is betting demand bends before prices do.')
+    : h('p', {}, h('b', {}, 'The hike is priced; the size is the trade. '), 'December odds are ', mk(FMT.pct0(od.value), 'briefing', 'value', 'metric=fomc_hike_odds_pct&obs_date=' + od.obs_date),
+      ' as of ' + FD(P(od.obs_date)) + (od0 ? ', up from ' + FMT.pct0(od0.value) + ' on ' + FD(P(od0.obs_date)) : '') + '. What the consensus is under-weighting: core CPI printed ',
+      lm(cm, 'value', FMT.pct1(cm.value)), ' for ' + mo(cm) + (beat ? ', above the ' + cons + '% expected' : '') + ', while real wages are ', lm(real, 'value', FMT.pct1(real.value)), ' (' + mo(real) + '). Sticky inflation and a squeezed paycheck do not usually end with a mild hike.');
   const gap = f.ust_peak - u.value;
   const p2 = gap > 0.2
     ? h('p', {}, h('b', {}, 'Bonds are not buying a long hiking cycle. '), 'The 10-yr is ', lm(u, 'value', FMT.pct2(u.value)), ' against a ', mk(FMT.pct2(f.ust_peak), 'facts', 'ust_peak', null), ' peak on ' + FD(P(f.ust_peak_date)) + ', ' + Math.round(gap * 100) + ' bp lower, while hike odds rose. A falling long yield into a hike reads as growth worry, not inflation conviction.' + (u.quality === 'verified' ? '' : ' That yield is a single-source figure, so treat the gap as a lead, not a fact.'))
@@ -370,7 +426,7 @@ dash.draw('read', (el) => {
 dash.draw('fednote', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
   const lo = L().fed_funds_lower_pct;
-  el.textContent = 'Last decision (' + FD(P(lo.obs_date)) + '): ' + lo.note + '. Next meeting Dec 8–9.';
+  el.textContent = 'Last decision (' + FD(P(lo.obs_date)) + '): ' + lo.note + '. Next meeting Jan 26–27, 2027.';
 });
 
 dash.draw('payrolls', (el) => {
