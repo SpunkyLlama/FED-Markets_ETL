@@ -27,7 +27,7 @@ Worth doing once: update the skill's "Connected files" and "Workflow" sections t
 6. Verify numbers by running the page's loader and calcs in Node against the CSV (stub `d3`/`dash`), because the type's `check` document only appears when someone has the page open.
 7. Reply with a short plain-language summary. Lead with anything that contradicts the previous edition.
 
-Current Artifact ids (Dec 10): `datasets/briefing` is at version 9 (blob `cf27ade46728f3fa88c1b758a82d3dc8`); `files/index.html` is at version 11. Re-read versions before writing; another session may have written since. Small page edits can go through `db_str_replace` on `files/index.html` field `text`, which avoids resending the whole page.
+Current Artifact ids (Dec 10): `datasets/briefing` is at version 9 (blob `cf27ade46728f3fa88c1b758a82d3dc8`); `files/index.html` is at version 15. Re-read versions before writing; another session may have written since. Small page edits can go through `db_str_replace` on `files/index.html` field `text`, which avoids resending the whole page.
 
 ## Automated vs manual
 **Automated (FRED + Yahoo, `etl/series.py`):** S&P, Nasdaq, Dow, Russell closes and S&P YTD, gold (COMEX futures, not spot), 10-yr, VIX, USD/JPY (H.10 noon rate), Brent, WTI, weekly gasoline, fed funds range changes, CPI/core YoY and MoM, PCE/core PCE, payrolls, unemployment, participation, wages.
