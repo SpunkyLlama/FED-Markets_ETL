@@ -27,7 +27,7 @@ Worth doing once: update the skill's "Connected files" and "Workflow" sections t
 6. Verify numbers by running the page's loader and calcs in Node against the CSV (stub `d3`/`dash`), because the type's `check` document only appears when someone has the page open.
 7. Reply with a short plain-language summary. Lead with anything that contradicts the previous edition.
 
-Current Artifact ids (Dec 9): `datasets/briefing` is at version 8 (blob `f26f3c48d7f85e5935158ff2c5f4de2b`); `files/index.html` is at version 10. Re-read versions before writing; another session may have written since. Small page edits can go through `db_str_replace` on `files/index.html` field `text`, which avoids resending the whole page.
+Current Artifact ids (Dec 10): `datasets/briefing` is at version 9 (blob `cf27ade46728f3fa88c1b758a82d3dc8`); `files/index.html` is at version 15. Re-read versions before writing; another session may have written since. Small page edits can go through `db_str_replace` on `files/index.html` field `text`, which avoids resending the whole page.
 
 ## Automated vs manual
 **Automated (FRED + Yahoo, `etl/series.py`):** S&P, Nasdaq, Dow, Russell closes and S&P YTD, gold (COMEX futures, not spot), 10-yr, VIX, USD/JPY (H.10 noon rate), Brent, WTI, weekly gasoline, fed funds range changes, CPI/core YoY and MoM, PCE/core PCE, payrolls, unemployment, participation, wages.
@@ -75,7 +75,8 @@ Fed and macro:
 - **Labor:** Nov payrolls -6k, unemployment 4.0% (in the CSV via FRED).
 - **Hormuz:** Dec 4-5 IRGC said five tankers caught fire (Al Jazeera); JMIC counted 17 tankers struck since Nov 1 (Nov 27). Blockade in force.
 - **Dashboard:** new static "Fed meeting notes: December 8-9" section (decision, implementation rates, SEP vs September, Warsh quotes, contrarian read). It is hand-written: replace or remove it after the next meeting. Lede, "The read" and the Fed KPI now switch on the decision date instead of hard-coding pre-meeting odds.
-- **Environment:** this session's shell could not reach federalreserve.gov (proxy 403); the WebFetch tool could, after finding each page by WebSearch.
+- **Dec 10 follow-up:** the meeting-notes section was expanded (implementation table, 2029 column, dot distribution, Warsh opening statement by topic) and every figure checked against federalreserve.gov, which `curl` from the shell could read this time. The press-conference transcript posted so far is the opening statement only (marked preliminary); there is no Q&A to quote yet.
+- **Environment:** on Dec 9 the shell got a proxy 403 from federalreserve.gov and WebFetch (via WebSearch) worked instead; on Dec 10 plain `curl` from the shell worked. Try `curl` first.
 
 ## Calendar to check next
 Dec 10 Nov CPI · Dec 17-18 BOJ · Dec 30 FOMC minutes (Dec 8-9) · Jan 26-27, 2027 FOMC (no SEP; SEP meetings in 2027: Mar 16-17, Jun 8-9, Sep 14-15, Nov 16-17). January hike odds are not stored yet (CME not readable).
