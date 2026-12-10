@@ -27,7 +27,7 @@ Worth doing once: update the skill's "Connected files" and "Workflow" sections t
 6. Verify numbers by running the page's loader and calcs in Node against the CSV (stub `d3`/`dash`), because the type's `check` document only appears when someone has the page open.
 7. Reply with a short plain-language summary. Lead with anything that contradicts the previous edition.
 
-Current Artifact ids: `datasets/briefing` is at version 4 (blob `ea38f4ec83ce2ca8e62754f7d138cb52`); `files/index.html` is at version 3. Re-read versions before writing.
+Current Artifact ids (Dec 9): `datasets/briefing` is at version 8 (blob `f26f3c48d7f85e5935158ff2c5f4de2b`); `files/index.html` is at version 10. Re-read versions before writing; another session may have written since. Small page edits can go through `db_str_replace` on `files/index.html` field `text`, which avoids resending the whole page.
 
 ## Automated vs manual
 **Automated (FRED + Yahoo, `etl/series.py`):** S&P, Nasdaq, Dow, Russell closes and S&P YTD, gold (COMEX futures, not spot), 10-yr, VIX, USD/JPY (H.10 noon rate), Brent, WTI, weekly gasoline, fed funds range changes, CPI/core YoY and MoM, PCE/core PCE, payrolls, unemployment, participation, wages.
@@ -70,8 +70,15 @@ Fed and macro:
 - **BOJ:** held 1.25% on Oct 30, 8-1 (Takata for 1.5%). **Carry signal:** off (needs USD/JPY below 153 and VIX above 20; VIX qualifies, USD/JPY does not).
 - **Hormuz (UKMTO snippets, unread):** tanker strikes off Khasab, Oman, Nov 16-20; "severe" threat level.
 
+## Update, Dec 9, 2026
+- **FOMC Dec 8-9:** hiked 25 bp to **4.00-4.25%**, 12-0. Effective Dec 10: IORB 4.15%, ON RRP 4.00%, standing repo and discount 4.25%. SEP medians: fed funds year-end 2026 4.1, **2027 4.6** (Sep: 4.1), 2028 4.1, longer run 3.4; core PCE 2027 2.7 (Sep 2.5); GDP 2026 2.9 (Sep 2.3). Warsh submitted no projection; no commitment to a January move. Source: federalreserve.gov statement, implementation note, projections table, press conference opening statement.
+- **Labor:** Nov payrolls -6k, unemployment 4.0% (in the CSV via FRED).
+- **Hormuz:** Dec 4-5 IRGC said five tankers caught fire (Al Jazeera); JMIC counted 17 tankers struck since Nov 1 (Nov 27). Blockade in force.
+- **Dashboard:** new static "Fed meeting notes: December 8-9" section (decision, implementation rates, SEP vs September, Warsh quotes, contrarian read). It is hand-written: replace or remove it after the next meeting. Lede, "The read" and the Fed KPI now switch on the decision date instead of hard-coding pre-meeting odds.
+- **Environment:** this session's shell could not reach federalreserve.gov (proxy 403); the WebFetch tool could, after finding each page by WebSearch.
+
 ## Calendar to check next
-Dec 8 next EIA STEO · Dec 8-9 FOMC (with SEP/dots) · Dec 10 Nov CPI · Dec 17-18 BOJ. Dates for the Oct PCE release and the Nov jobs report were not confirmed; check bea.gov and bls.gov calendars.
+Dec 10 Nov CPI · Dec 17-18 BOJ · Dec 30 FOMC minutes (Dec 8-9) · Jan 26-27, 2027 FOMC (no SEP; SEP meetings in 2027: Mar 16-17, Jun 8-9, Sep 14-15, Nov 16-17). January hike odds are not stored yet (CME not readable).
 
 ## Open items
 1. **Design spec** `market-briefing-design-spec.md` was never attached. The dashboard was built from the Nov 13 handoff only. Reconcile layout and the open fixes: light-mode label contrast, 10px labels to 11px, toggle focus style, chart fallback if a library fails, reduced-motion.
