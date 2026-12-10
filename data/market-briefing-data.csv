@@ -129,7 +129,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-03,D,gold_usd,3770.9,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
 2026-12-04,D,gold_usd,3783.3,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot; corrected from 3820.1 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)"
 2026-12-07,D,gold_usd,3784.8,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot"
-2026-12-08,D,gold_usd,3785.7,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot; settle updated from 3803.8 on 2026-12-09"
+2026-12-08,D,gold_usd,3797.1,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot; settle updated from 3803.8 on 2026-12-09; settle updated from 3785.7 on 2026-12-09"
 2026-07-27,D,jgb10y_pct,2.8,pct,unverified,edition,2026-07-27,
 2026-07-27,D,nasdaq_close,26269,index,unverified,edition,2026-07-27,
 2026-10-06,D,nasdaq_close,27599.79,index,verified,AP index recap,2026-10-23,record close
