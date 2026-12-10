@@ -27,7 +27,7 @@ Worth doing once: update the skill's "Connected files" and "Workflow" sections t
 6. Verify numbers by running the page's loader and calcs in Node against the CSV (stub `d3`/`dash`), because the type's `check` document only appears when someone has the page open.
 7. Reply with a short plain-language summary. Lead with anything that contradicts the previous edition.
 
-Current Artifact ids (Dec 10): `datasets/briefing` is at version 9 (blob `cf27ade46728f3fa88c1b758a82d3dc8`); `files/index.html` is at version 15. Re-read versions before writing; another session may have written since. Small page edits can go through `db_str_replace` on `files/index.html` field `text`, which avoids resending the whole page.
+Current Artifact ids (Dec 10, after the redesign): `datasets/briefing` is at version 9 (blob `cf27ade46728f3fa88c1b758a82d3dc8`); `files/index.html` is at version 16 (equal to `main` at PR #19); `dash/look` (theme "Terminal") is at version 1. Re-read versions before writing; another session may have written since. Small page edits can go through `db_str_replace` on `files/index.html` field `text`, which avoids resending the whole page.
 
 ## Automated vs manual
 **Automated (FRED + Yahoo, `etl/series.py`):** S&P, Nasdaq, Dow, Russell closes and S&P YTD, gold (COMEX futures, not spot), 10-yr, VIX, USD/JPY (H.10 noon rate), Brent, WTI, weekly gasoline, fed funds range changes, CPI/core YoY and MoM, PCE/core PCE, payrolls, unemployment, participation, wages.
@@ -85,11 +85,14 @@ Dec 10 Nov CPI · Dec 17-18 BOJ · Dec 30 FOMC minutes (Dec 8-9) · Jan 26-27, 2
 1. **Design spec** `market-briefing-design-spec.md` was never attached. The dashboard was built from the Nov 13 handoff only. Reconcile layout and the open fixes: light-mode label contrast, 10px labels to 11px, toggle focus style, chart fallback if a library fails, reduced-motion.
 2. **Sep PCE 3.6 vs 3.7:** needs bea.gov. **CME Dec odds:** needs the CME page. **Hormuz incidents:** need UKMTO.
 3. **Dashboard gaps:** YTD for every index except the S&P (needs Dec 31 closes); JGB daily, 2-yr spread, correlation, supercore.
-4. **Dashboard not seen rendered** by Claude: verification so far is the type's earlier `check: passed` plus Node recomputation. Ask James whether it looks right on his screen.
+4. **Dashboard rendering:** the Terminal redesign (PR #19, Dec 10) was rendered only with a stubbed runtime (Playwright + d3 7.9.0: dark, light, phone, every tab; no errors, no overflow) plus Node recomputation (28 metrics, 0 mismatches). The type's own `check` had not run yet because nobody had the page open. Read `data/users/me/check` and `runs` next session; ask James whether it looks right on his screen.
 5. Optional: scheduled Claude task to re-upload the CSV after each Actions run; direct BLS/BEA API cross-check; share the Artifact (it is private).
 
+## Dashboard layout (Terminal redesign, PR #19)
+Ticker strip (`data-draw="ticker"`) → kicker/headline/lede/signal chips → six KPI cards with sparklines (`data-draw="spark"`, `data-spec` = metric) → tabs `read`, `fomc`, `markets`, `macro`, `risk` (panels use the `hidden` attribute; no drawing runs inside a hidden panel, so the tabs script redraws charts when Markets opens) → footer. Corrections fold into `<details id="fix">` with a `fixcount` drawing. The Fed meeting notes in the `fomc` panel are hand-written per meeting and do not redraw from the data. Colors come from `dash/look`; the page reads `dash.colors[0]` as its accent.
+
 ## Gotchas
-- `gh` GraphQL is blocked; use `gh api` REST. Actions secrets and dispatch endpoints are blocked, but the runs list works.
+- `gh` GraphQL is blocked; use `gh api` REST. Actions secrets and dispatch endpoints are blocked, but the runs list works. Deleting branches (REST ref DELETE and `git push --delete`) is blocked too; James deletes merged branches himself.
 - In the dashboard, a marked number must match the cell text: put units like "k" outside the marked element or the check flags a mismatch.
 - The "Data" Artifact type: labels are static HTML, only data-driven values are drawn; loader/calc functions must be self-contained.
 - Search snippets are model summaries, not the page. Say which you read.
