@@ -362,8 +362,12 @@ dash.draw('cell', (el) => {
     } else if (a === 'fed') {
       const lo = l.fed_funds_lower_pct, up = l.fed_funds_upper_pct, od = l.fomc_hike_odds_pct, mv = lo.change;
       box.append(h('div', { class: 'mb-kv' }, lm(lo, 'value', d3.format('.2f')(lo.value)), '–', lm(up, 'value', d3.format('.2f')(up.value)), '%'),
-        h('div', { class: 'mb-d flat' }, 'Held ' + FD(P(lo.obs_date)) + ' · last move ' + signed(mv * 100, 0) + ' bp on ' + FD(P(lo.last_change_date))),
-        h('div', { class: 'mb-sub' }, 'Dec 8–9 hike odds ', lm(od, 'value', FMT.pct0(od.value)), ' (' + FD(P(od.obs_date)) + ')'), asofLine(lo));
+        lo.obs_date === lo.last_change_date
+          ? h('div', { class: 'mb-d flat' }, (mv > 0 ? 'Raised ' : 'Cut ') + signed(mv * 100, 0) + ' bp on ' + FD(P(lo.obs_date)))
+          : h('div', { class: 'mb-d flat' }, 'Held ' + FD(P(lo.obs_date)) + ' · last move ' + signed(mv * 100, 0) + ' bp on ' + FD(P(lo.last_change_date))),
+        od.obs_date > lo.obs_date
+          ? h('div', { class: 'mb-sub' }, 'Next-meeting hike odds ', lm(od, 'value', FMT.pct0(od.value)), ' (' + FD(P(od.obs_date)) + ')')
+          : h('div', { class: 'mb-sub' }, 'Next meeting Jan 26–27, 2027. Odds for it are not stored yet.'), asofLine(lo));
     } else if (a === 'cpi') {
       const r = l.cpi_yoy_pct, c = l.core_cpi_yoy_pct, m = l.cpi_mom_pct, cm = l.core_cpi_mom_pct;
       box.append(h('div', { class: 'mb-kv' }, lm(r, 'value', FMT.pct1(r.value))), delta(r, 'pp', 'down'),
