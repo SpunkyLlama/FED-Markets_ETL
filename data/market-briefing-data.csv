@@ -97,7 +97,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-10-18,D,fomc_hike_odds_pct,14,pct,verified,Kalshi/Polymarket via DeFi Rate,2026-10-23,for Oct 27-28 meeting
 2026-10-18,D,fomc_hike_odds_pct,74,pct,verified,Kalshi/Polymarket via DeFi Rate,2026-10-23,for Dec 8-9 meeting
 2026-11-10,D,fomc_hike_odds_pct,85,pct,verified,CME FedWatch via InvestmentNews / Polymarket via Crypto.news,2026-11-14,"for Dec 8-9 meeting, 25bp; 50bp odds 11.8% per Reuters; was 98.6% for 25bp pre-CPI (hike size repricing)"
-2026-11-13,D,fomc_hike_odds_pct,91.7,pct,unverified,"CME Group market wrap (Nov 13), search snippet",2026-11-23,"for Dec 8-9 meeting, 25bp; CME page not readable from this environment"
+2026-11-13,D,fomc_hike_odds_pct,91.7,pct,unverified,"CME Group market wrap (Nov 13), search snippet",2026-11-23,"for Dec 8-9 meeting, 25bp; not confirmed on CME's own page"
 2026-08-12,D,gasoline_usd_gal,4.04,usd_gal,verified,AAA via news,2026-08-19,
 2026-10-14,D,gasoline_usd_gal,4.33,usd_gal,verified,AAA via news,2026-10-23,
 2026-11-09,D,gasoline_usd_gal,3.995,usd_gal,verified,FRED (EIA),2026-12-04,"weekly national regular average, dated to the Monday"

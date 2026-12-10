@@ -80,6 +80,15 @@
 .mb-chart text, .mb-spark text { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
 .mb-leg { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
 .mb-leg i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.mb-trail-leg { row-gap: 6px; margin-bottom: var(--cds-gap-sm); }
+.mb-trail-leg span { display: inline-flex; align-items: center; }
+.mb-trail-leg i.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mb-accent); }
+.mb-trail-leg i.hollow { width: 9px; height: 9px; border-radius: 50%; background: transparent; border: 1.5px solid var(--mb-accent); }
+.mb-trail-leg i.ring { width: 10px; height: 10px; border-radius: 50%; background: transparent; border: 1.5px solid var(--color-fg-muted); }
+.mb-trail-leg i.grad { width: 36px; height: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--mb-accent) 25%, transparent), var(--mb-accent)); }
+.mb-trail-leg svg { width: 26px; height: 10px; margin-right: 6px; overflow: visible; flex: none; }
+.mb-howto { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 8px; padding-left: 18px; line-height: 1.5; }
+.mb-howto li + li { margin-top: 2px; }
 .mb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); color: var(--cds-text-secondary); border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.4; white-space: nowrap; z-index: 3; font-variant-numeric: tabular-nums; }
 .mb-fix { border: 1px solid color-mix(in srgb, var(--color-warn) 55%, transparent); background: color-mix(in srgb, var(--color-warn) 6%, transparent); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
 .mb-fix summary { font-size: var(--cds-font-size-body); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); list-style-position: outside; }
@@ -265,13 +274,25 @@
   <section class="mb-panel" id="markets" role="tabpanel" aria-labelledby="tab-markets" hidden>
     <div class="mb-cols" id="charts">
       <div class="mb-card">
-        <h2 id="c1-h">S&amp;P 500 vs the 10-yr yield</h2>
-        <p class="muted" style="font-size:var(--cds-font-size-caption);margin-bottom:8px">About three months. Hollow dots are unverified; lines run point to point between the closes the data holds.</p>
+        <h2 id="c1-h">S&amp;P 500 vs the 10-yr yield: the day-by-day path</h2>
+        <ul class="mb-howto">
+          <li><b>Dot</b> = one trading day, placed by that day's 10-yr yield (across) and S&amp;P 500 close (up).</li>
+          <li><b>Line</b> = no value of its own. It only joins each day to the next, so you can follow the order; arrows point forward in time.</li>
+          <li>A step <b>up</b> means stocks rose that day; a step <b>right</b> means yields rose. Up and left: stocks gained as yields eased.</li>
+          <li>The path runs from faint (oldest) to the large dot (latest day). A day with no stored yield uses the latest reading from up to three days earlier.</li>
+        </ul>
+        <div class="mb-leg mb-trail-leg">
+          <span><i class="dot"></i>Trading day</span>
+          <span><i class="hollow"></i>Unverified day</span>
+          <span><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke-width="2" style="stroke:var(--mb-accent)"></line><path d="M9,1.5L17,5L9,8.5Z" style="fill:var(--mb-accent)"></path></svg>Path to the next day</span>
+          <span><i class="ring"></i>First trading day of a month</span>
+          <span><i class="grad"></i><span data-draw="spx-range">—</span></span>
+        </div>
         <div class="mb-chart" data-draw="chart-spx" data-source="briefing">—</div>
       </div>
       <div class="mb-card">
-        <h2 id="c2-h">CPI: headline vs core vs 2% target</h2>
-        <p class="muted" style="font-size:var(--cds-font-size-caption);margin-bottom:8px">Year over year, last five months published. October has no YoY: BLS collected no October 2025 prices.</p>
+        <h2 id="c2-h">CPI: how far above the 2% target</h2>
+        <p class="muted" style="font-size:var(--cds-font-size-caption);margin-bottom:8px">Each column rises from the 2% target to headline CPI, year over year, for the last five months published; the ring is core CPI. October has no YoY: BLS collected no October 2025 prices.</p>
         <div class="mb-chart" data-draw="chart-cpi" data-source="briefing">—</div>
       </div>
     </div>
@@ -319,7 +340,7 @@
       <div class="mb-tw"><table><thead><tr><th>Item</th><th class="r">Latest</th><th>As of</th></tr></thead><tbody>
         <tr><th scope="row">Target range, lower</th><td class="r" data-draw="cell" data-spec="val:fed_funds_lower_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:fed_funds_lower_pct"></td></tr>
         <tr><th scope="row">Target range, upper</th><td class="r" data-draw="cell" data-spec="val:fed_funds_upper_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:fed_funds_upper_pct"></td></tr>
-        <tr><th scope="row">Dec 8–9 hike odds (last pre-meeting reading)</th><td class="r" data-draw="cell" data-spec="val:fomc_hike_odds_pct:pct0"></td><td class="nt" data-draw="cell" data-spec="asof:fomc_hike_odds_pct"></td></tr>
+        <tr><th scope="row">Dec 8–9 hike odds (latest stored reading)</th><td class="r" data-draw="cell" data-spec="val:fomc_hike_odds_pct:pct0"></td><td class="nt" data-draw="cell" data-spec="asof:fomc_hike_odds_pct"></td></tr>
         <tr><th scope="row">BOJ policy rate</th><td class="r" data-draw="cell" data-spec="val:boj_rate_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:boj_rate_pct"></td></tr>
       </tbody></table></div>
       <p style="margin-top:10px;font-size:var(--cds-font-size-caption)" class="muted" data-draw="fednote">—</p>
@@ -619,7 +640,7 @@ dash.draw('fixcount', (el) => {
 
 dash.draw('foot', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
-  el.textContent = 'Data: market-briefing-data.csv from the FED-Markets_ETL repository. Sources are BLS, BEA, the Federal Reserve, FRED and news recaps, named per row in Sources. Verified means the row came from a named source; unverified and estimate rows carry a tag.';
+  el.textContent = 'Data: market-briefing-data.csv, compiled for this briefing. Sources are BLS, BEA, the Federal Reserve, FRED and news recaps, named per row in Sources. Verified means the row came from a named source; unverified and estimate rows carry a tag.';
 });
 
 /* ---------- charts ---------- */
@@ -668,16 +689,145 @@ function series(b, metric, since) {
 dash.draw('chart-spx', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
   const b = B(), mx = P(F().max_date), since = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(mx, -92));
-  const s = series(b, 'spx_close', since), y = series(b, 'ust10y_pct', since);
-  chart(el, { right: true, xfmt: FD, tfmt: FD, lfmt: d3.format(',.0f'), rfmt: (v) => v.toFixed(1) + '%', aria: 'Line chart of S&P 500 closes against the 10-year Treasury yield over about three months.',
-    series: [{ label: 'S&P 500 (left)', axis: 'l', pts: s, fmt: d3.format(',.0f') }, { label: '10-yr yield (right)', axis: 'r', pts: y, fmt: (v) => v.toFixed(2) + '%' }] });
+  const ys = b.filter((r) => r.metric === 'ust10y_pct').sort((a, c) => (a.obs_date < c.obs_date ? -1 : 1));
+  const yieldFor = (ds) => { const t = P(ds); for (let i = ys.length - 1; i >= 0; i--) { if (ys[i].obs_date > ds) continue; return (t - P(ys[i].obs_date)) / 864e5 <= 3 ? ys[i] : null; } return null; };
+  const pts = b.filter((r) => r.metric === 'spx_close' && r.obs_date >= since)
+    .sort((a, c) => (a.obs_date < c.obs_date ? -1 : 1))
+    .map((r) => { const y = yieldFor(r.obs_date); return y && { d: P(r.obs_date), s: r.value, y: y.value, yd: y.obs_date !== r.obs_date ? P(y.obs_date) : null, q: r.quality === 'verified' && y.quality === 'verified' ? 'verified' : 'unverified' }; })
+    .filter(Boolean);
+  if (pts.length < 2) { el.replaceChildren(h('p', { class: 'muted' }, 'Fewer than two days in the last three months have both an S&P close and a 10-yr yield.')); return; }
+  const w = Math.max(300, Math.round(el.clientWidth)), narrow = w < 520, H = narrow ? 300 : 360;
+  const ml = 54, mr = 18, mt = 22, mb = 40, col = dash.colors[0], n = pts.length;
+  const pad = (lo, hi, f) => { const p = (hi - lo) * f || 1; return [lo - p, hi + p]; };
+  const x = d3.scaleLinear().domain(pad(...d3.extent(pts, (p) => p.y), 0.14)).range([ml, w - mr]);
+  const y = d3.scaleLinear().domain(pad(...d3.extent(pts, (p) => p.s), 0.14)).range([H - mb, mt]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Trail of ' + n + ' trading days from ' + FD(pts[0].d) + ' to ' + FD(pts[n - 1].d) + ': the S&P 500 went from ' + d3.format(',.0f')(pts[0].s) + ' to ' + d3.format(',.0f')(pts[n - 1].s) + ' while the 10-year yield went from ' + pts[0].y.toFixed(2) + '% to ' + pts[n - 1].y.toFixed(2) + '%.');
+  const xt = x.ticks(narrow ? 3 : 5), yt = y.ticks(4);
+  svg.append('g').selectAll('line').data(yt).join('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('line').data(xt).join('line').attr('y1', mt).attr('y2', H - mb).attr('x1', x).attr('x2', x).style('stroke', 'var(--cds-chart-grid)').attr('stroke-dasharray', '2 4');
+  svg.append('g').selectAll('text').data(yt).join('text').attr('x', ml - 8).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(d3.format(',.0f'));
+  svg.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', H - mb + 16).attr('text-anchor', 'middle').text((v) => v.toFixed(2) + '%');
+  svg.append('text').attr('x', w - mr).attr('y', H - 4).attr('text-anchor', 'end').text('10-yr yield →');
+  svg.append('text').attr('x', ml - 8).attr('y', mt - 10).attr('text-anchor', 'end').text('S&P 500 ↑');
+  const op = (i) => 0.25 + 0.75 * (i / (n - 1));
+  const trail = svg.append('g').selectAll('line').data(pts.slice(1)).join('line')
+    .attr('x1', (p, i) => x(pts[i].y)).attr('y1', (p, i) => y(pts[i].s)).attr('x2', (p) => x(p.y)).attr('y2', (p) => y(p.s))
+    .attr('stroke-linecap', 'round').attr('stroke-width', (p, i) => 1.2 + 1.6 * ((i + 1) / (n - 1))).style('stroke', col).style('stroke-opacity', (p, i) => op(i + 1));
+  const dots = svg.append('g').selectAll('circle').data(pts).join('circle')
+    .attr('cx', (p) => x(p.y)).attr('cy', (p) => y(p.s)).attr('r', (p, i) => (i === n - 1 ? 0 : 2.4)).attr('stroke-width', 1.4)
+    .style('stroke', col).style('stroke-opacity', (p, i) => op(i)).style('fill', (p) => (p.q === 'verified' ? col : 'var(--color-bg)')).style('fill-opacity', (p, i) => (p.q === 'verified' ? op(i) : 1));
+  const step = Math.max(1, Math.round((n - 1) / 9)), arrows = [];
+  for (let s = 1; s < n; s += step) {
+    let best = null;
+    for (let i = s; i < Math.min(n, s + step); i++) {
+      const x1 = x(pts[i - 1].y), y1 = y(pts[i - 1].s), x2 = x(pts[i].y), y2 = y(pts[i].s), len = Math.hypot(x2 - x1, y2 - y1);
+      if (!best || len > best.len) best = { len, mx: (x1 + x2) / 2, my: (y1 + y2) / 2, ang: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, o: op(i) };
+    }
+    if (best && best.len >= 14) arrows.push(best);
+  }
+  const arw = svg.append('g').selectAll('path').data(arrows).join('path').attr('d', 'M-4.5,-4L4.5,0L-4.5,4Z')
+    .attr('transform', (a) => `translate(${a.mx},${a.my}) rotate(${a.ang})`).style('fill', col).style('fill-opacity', (a) => Math.min(1, a.o + 0.15));
+  const mRec = d3.greatest(pts, (p) => p.s), mPk = d3.greatest(pts, (p) => p.y);
+  const months = pts.filter((p, i) => i > 0 && i < n - 1 && p !== mRec && p !== mPk && p.d.getUTCMonth() !== pts[i - 1].d.getUTCMonth());
+  const mg = svg.append('g').selectAll('g').data(months).join('g').attr('transform', (p) => `translate(${x(p.y)},${y(p.s)})`);
+  mg.append('circle').attr('r', 6).attr('fill', 'none').attr('stroke-width', 1.5).style('stroke', 'var(--color-fg-muted)');
+  mg.append('text').attr('x', (p) => (x(p.y) > w * 0.62 ? -10 : 10)).attr('dy', '0.32em').attr('text-anchor', (p) => (x(p.y) > w * 0.62 ? 'end' : 'start')).style('font-size', '10px').text((p) => FD(p.d));
+  const last = pts[n - 1];
+  const halo = svg.append('circle').attr('cx', x(last.y)).attr('cy', y(last.s)).attr('r', 9).style('fill', col).style('fill-opacity', 0.16);
+  svg.append('circle').attr('cx', x(last.y)).attr('cy', y(last.s)).attr('r', 4.5).attr('stroke-width', 2).style('stroke', 'var(--color-panel)').style('fill', last.q === 'verified' ? col : 'var(--color-bg)');
+  const notes = [{ p: pts[0], t: 'start ' + FD(pts[0].d), dy: 18 }];
+  const rec = d3.greatest(pts, (p) => p.s), pk = d3.greatest(pts, (p) => p.y);
+  if (rec !== last && rec !== pts[0]) notes.push({ p: rec, t: 'S&P high ' + FD(rec.d), dy: -12 });
+  if (pk !== last && pk !== pts[0] && pk !== rec) notes.push({ p: pk, t: 'yield peak ' + FD(pk.d), dy: 18 });
+  notes.push({ p: last, t: FD(last.d) + ' · ' + d3.format(',.0f')(last.s) + ' · ' + last.y.toFixed(2) + '%', dy: -16, strong: true });
+  svg.append('g').selectAll('text').data(notes).join('text')
+    .attr('x', (o) => x(o.p.y) + (x(o.p.y) > w * 0.62 ? -8 : 8)).attr('y', (o) => y(o.p.s) + o.dy)
+    .attr('text-anchor', (o) => (x(o.p.y) > w * 0.62 ? 'end' : 'start'))
+    .style('fill', (o) => (o.strong ? 'var(--color-fg)' : null)).style('font-weight', (o) => (o.strong ? 'var(--cds-font-weight-medium)' : null)).text((o) => o.t);
+  const ring = svg.append('circle').attr('r', 7).attr('fill', 'none').attr('stroke-width', 1.5).style('stroke', 'var(--color-fg)').style('display', 'none');
+  const tip = h('div', { class: 'mb-tip' }); tip.hidden = true;
+  svg.append('rect').attr('x', ml).attr('y', mt).attr('width', w - ml - mr).attr('height', H - mt - mb).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px, py] = d3.pointer(ev), p = d3.least(pts, (q) => (x(q.y) - px) ** 2 + (y(q.s) - py) ** 2);
+      ring.attr('cx', x(p.y)).attr('cy', y(p.s)).style('display', null);
+      tip.replaceChildren(h('div', {}, FD(p.d) + ' · day ' + (pts.indexOf(p) + 1) + ' of ' + n + (p.q !== 'verified' ? ' (unverified)' : '')), h('div', {}, 'S&P 500 ' + d3.format(',.2f')(p.s)), h('div', {}, '10-yr ' + p.y.toFixed(2) + '%' + (p.yd ? ' (' + FD(p.yd) + ' reading)' : '')));
+      tip.hidden = false;
+      const tw = tip.offsetWidth || 150, left = x(p.y) > w / 2 ? x(p.y) - tw - 14 : x(p.y) + 14;
+      tip.style.left = Math.max(0, Math.min(left, w - tw)) + 'px'; tip.style.top = Math.max(0, y(p.s) - 30) + 'px';
+    })
+    .on('pointerleave', () => { ring.style('display', 'none'); tip.hidden = true; });
+  if (!el.__mbPlayed && window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    trail.style('stroke-opacity', 0).transition().delay((p, i) => i * Math.min(18, 900 / n)).duration(220).style('stroke-opacity', (p, i) => op(i + 1));
+    dots.attr('r', 0).transition().delay((p, i) => i * Math.min(18, 900 / n)).duration(220).attr('r', (p, i) => (i === n - 1 ? 0 : 2.4));
+    halo.attr('r', 0).transition().delay(Math.min(18, 900 / n) * n).duration(500).attr('r', 9);
+    arw.style('opacity', 0).transition().delay(Math.min(18, 900 / n) * n).duration(400).style('opacity', 1);
+    mg.style('opacity', 0).transition().delay(Math.min(18, 900 / n) * n).duration(400).style('opacity', 1);
+  }
+  el.__mbPlayed = true;
+  el.replaceChildren(svg.node(), tip);
+});
+dash.draw('spx-range', (el) => {
+  if (!ready()) { el.textContent = '—'; return; }
+  const b = B(), since = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(P(F().max_date), -92));
+  const yd = b.filter((r) => r.metric === 'ust10y_pct').map((r) => r.obs_date).sort();
+  const ok = (ds) => { for (let i = yd.length - 1; i >= 0; i--) { if (yd[i] > ds) continue; return (P(ds) - P(yd[i])) / 864e5 <= 3; } return false; };
+  const ds = b.filter((r) => r.metric === 'spx_close' && r.obs_date >= since && ok(r.obs_date)).map((r) => r.obs_date).sort();
+  el.textContent = ds.length > 1 ? FD(P(ds[0])) + ' (faint) to ' + FD(P(ds[ds.length - 1])) + ' (bold)' : '—';
 });
 dash.draw('chart-cpi', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
-  const b = B(), hd = b.filter((r) => r.metric === 'cpi_yoy_pct').sort((a, c) => (a.obs_date < c.obs_date ? 1 : -1)).slice(0, 5).reverse();
-  const since = hd[0].obs_date, co = series(b, 'core_cpi_yoy_pct', since), hs = series(b, 'cpi_yoy_pct', since);
-  chart(el, { right: false, xfmt: FM, tfmt: FM, lfmt: (v) => v.toFixed(1) + '%', target: 2, targetLabel: '2% target', aria: 'Line chart of headline and core CPI year over year against the 2% target.',
-    series: [{ label: 'Headline CPI', axis: 'l', pts: hs, fmt: (v) => v.toFixed(1) + '%' }, { label: 'Core CPI', axis: 'l', pts: co, fmt: (v) => v.toFixed(1) + '%' }] });
+  const b = B(), TARGET = 2;
+  const hd = b.filter((r) => r.metric === 'cpi_yoy_pct').sort((a, c) => (a.obs_date < c.obs_date ? 1 : -1)).slice(0, 5).reverse();
+  const cby = new Map(b.filter((r) => r.metric === 'core_cpi_yoy_pct').map((r) => [r.obs_date, r]));
+  const rows = hd.map((r) => ({ k: r.obs_date, m: FM(P(r.obs_date)), v: r.value, q: r.quality, c: cby.get(r.obs_date) || null }));
+  if (!rows.length) { el.replaceChildren(h('p', { class: 'muted' }, 'No CPI readings stored yet.')); return; }
+  const w = Math.max(300, Math.round(el.clientWidth)), narrow = w < 520, H = narrow ? 300 : 360;
+  const ml = 16, mr = 16, mt = 30, mb = 34, c0 = dash.colors[0], c1 = dash.colors[1 % dash.colors.length];
+  const top = d3.max(rows, (r) => Math.max(r.v, r.c ? r.c.value : 0));
+  const x = d3.scaleBand().domain(rows.map((r) => r.k)).range([ml, w - mr]).paddingInner(0.38).paddingOuter(0.2);
+  const y = d3.scaleLinear().domain([Math.min(1.4, d3.min(rows, (r) => (r.c ? r.c.value : r.v)) - 0.4), top + 0.7]).range([H - mb, mt]);
+  const bw = x.bandwidth(), cx = (r) => x(r.k) + bw / 2;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Headline CPI year over year for ' + rows.map((r) => r.m + ' ' + r.v.toFixed(1) + '%').join(', ') + ', each drawn as a column rising from the 2% target; core CPI shown as a ring.');
+  const band = svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.k)).attr('width', bw).attr('y', (r) => y(Math.max(r.v, TARGET))).attr('height', (r) => Math.abs(y(TARGET) - y(r.v)))
+    .attr('rx', Math.min(6, bw / 6)).style('fill', c0).style('fill-opacity', 0.16);
+  const cap = svg.append('g').selectAll('line').data(rows).join('line')
+    .attr('x1', (r) => x(r.k)).attr('x2', (r) => x(r.k) + bw).attr('y1', (r) => y(r.v)).attr('y2', (r) => y(r.v))
+    .attr('stroke-width', 3).attr('stroke-linecap', 'round').style('stroke', c0).attr('stroke-dasharray', (r) => (r.q === 'verified' ? null : '4 3'));
+  svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(TARGET)).attr('y2', y(TARGET)).attr('stroke-width', 1.5).attr('stroke-dasharray', '6 5').style('stroke', 'var(--cds-chart-reference)');
+  svg.append('text').attr('x', ml).attr('y', y(TARGET) + 16).text('2% target');
+  const val = svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', cx).attr('y', (r) => y(r.v) - 9).attr('text-anchor', 'middle')
+    .style('fill', 'var(--color-fg)').style('font-family', 'var(--font-anthropic-serif)').style('font-size', narrow ? '15px' : '18px').text((r) => r.v.toFixed(1) + '%');
+  const cr = rows.filter((r) => r.c);
+  svg.append('g').selectAll('circle').data(cr).join('circle')
+    .attr('cx', cx).attr('cy', (r) => y(r.c.value)).attr('r', narrow ? 5 : 6).attr('stroke-width', 2.2)
+    .style('stroke', c1).style('fill', 'var(--color-panel)');
+  if (!narrow) svg.append('g').selectAll('text').data(cr).join('text')
+    .attr('x', (r) => cx(r) + 10).attr('y', (r) => y(r.c.value)).attr('dy', '0.32em').text((r) => 'core ' + r.c.value.toFixed(1));
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', cx).attr('y', H - mb + 20).attr('text-anchor', 'middle').text((r) => r.m);
+  const leg = h('div', { class: 'mb-leg' },
+    h('span', {}, h('i', { style: 'background:' + c0 + ';height:10px;width:12px;opacity:.5' }), 'Headline above target'),
+    h('span', {}, h('i', { style: 'background:transparent;border:2px solid ' + c1 + ';height:10px;width:10px;border-radius:50%' }), 'Core'),
+    h('span', {}, h('i', { style: 'background:var(--cds-chart-reference)' }), '2% target'));
+  const tip = h('div', { class: 'mb-tip' }); tip.hidden = true;
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.k) - (x.step() - bw) / 2).attr('width', x.step()).attr('y', mt).attr('height', H - mt - mb).attr('fill', 'transparent')
+    .on('pointerenter', (ev, r) => {
+      tip.replaceChildren(h('div', {}, r.m + (r.q !== 'verified' ? ' (' + r.q + ')' : '')), h('div', {}, 'Headline ' + r.v.toFixed(1) + '%'), h('div', {}, 'Core ' + (r.c ? r.c.value.toFixed(1) + '%' : 'not stored')));
+      tip.hidden = false;
+      const tw = tip.offsetWidth || 120; tip.style.left = Math.max(0, Math.min(cx(r) - tw / 2, w - tw)) + 'px'; tip.style.top = '0px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+  if (!el.__mbPlayed && window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    band.attr('y', y(TARGET)).attr('height', 0).transition().delay((r, i) => i * 90).duration(520)
+      .attr('y', (r) => y(Math.max(r.v, TARGET))).attr('height', (r) => Math.abs(y(TARGET) - y(r.v)));
+    cap.style('opacity', 0).transition().delay((r, i) => i * 90 + 360).duration(240).style('opacity', 1);
+    val.style('opacity', 0).transition().delay((r, i) => i * 90 + 420).duration(240).style('opacity', 1);
+  }
+  el.__mbPlayed = true;
+  el.replaceChildren(leg, svg.node(), tip);
 });
 
 /* ---------- terminal redesign: accent, ticker, headline, signals, sparklines, tabs ---------- */
@@ -786,7 +936,7 @@ dash.draw('spark', (el) => {
 (function () {
   const tabs = Array.from(document.querySelectorAll('.mb-tab'));
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  const charts = { markets: ['chart-spx', 'chart-cpi'] };
+  const charts = { markets: ['chart-spx', 'chart-cpi', 'spx-range'] };
   function open(i, focus) {
     tabs.forEach((t, k) => {
       const on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
