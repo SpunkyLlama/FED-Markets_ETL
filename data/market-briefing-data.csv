@@ -43,13 +43,13 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-08-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS,2026-10-23,consensus 0.2
 2026-09-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS,2026-10-23,consensus 0.2
 2026-10-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS via StockAnalysis / investingLive,2026-11-14,consensus 0.2; third straight 0.3
-2026-11-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS via FRED,2026-12-11,
+2026-11-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS via FRED,2026-12-11,"consensus 0.2; in line (via CNBC search snippet, unverified); first print below 0.3 since July"
 2026-05-01,M,core_cpi_yoy_pct,2.9,pct,verified,BLS via FRED,2026-11-23,
 2026-06-01,M,core_cpi_yoy_pct,2.6,pct,verified,BLS,2026-10-23,
 2026-07-01,M,core_cpi_yoy_pct,2.5,pct,verified,BLS,2026-10-23,
 2026-08-01,M,core_cpi_yoy_pct,2.4,pct,verified,BLS,2026-10-23,
 2026-09-01,M,core_cpi_yoy_pct,2.6,pct,verified,BLS,2026-10-23,
-2026-11-01,M,core_cpi_yoy_pct,2.9,pct,verified,BLS via FRED,2026-12-11,
+2026-11-01,M,core_cpi_yoy_pct,2.9,pct,verified,BLS via FRED,2026-12-11,"consensus 2.9 (search snippet, unverified); up from 2.6 in Sep partly as a base effect: BLS collected no Oct 2025 prices, which held down the Nov 2025 base"
 2026-05-01,M,core_pce_yoy_pct,3.2,pct,verified,BEA via FRED,2026-11-23,
 2026-06-01,M,core_pce_yoy_pct,3,pct,verified,BEA via FRED,2026-11-23,
 2026-07-01,M,core_pce_yoy_pct,3,pct,verified,BEA via FRED,2026-11-23,
@@ -62,13 +62,13 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-08-01,M,cpi_mom_pct,0.4,pct,verified,BLS,2026-10-23,
 2026-09-01,M,cpi_mom_pct,0.6,pct,verified,BLS,2026-10-23,
 2026-10-01,M,cpi_mom_pct,0.4,pct,verified,BLS via StockAnalysis / StockTitan / CBS,2026-11-14,consensus 0.3; Nov 10 release
-2026-11-01,M,cpi_mom_pct,-0.1,pct,verified,BLS via FRED,2026-12-11,
+2026-11-01,M,cpi_mom_pct,-0.1,pct,verified,BLS via FRED,2026-12-11,"consensus -0.1; in line (Dow Jones, via CNBC search snippet, unverified); gasoline fell"
 2026-05-01,M,cpi_yoy_pct,4.2,pct,verified,BLS,2026-10-23,3-year high
 2026-06-01,M,cpi_yoy_pct,3.5,pct,verified,BLS,2026-10-23,Aug 11 edition said 3.6; BLS-cited figure is 3.5
 2026-07-01,M,cpi_yoy_pct,3.4,pct,verified,BLS,2026-10-23,
 2026-08-01,M,cpi_yoy_pct,3.4,pct,verified,BLS,2026-10-23,
 2026-09-01,M,cpi_yoy_pct,3.7,pct,verified,BLS,2026-10-23,
-2026-11-01,M,cpi_yoy_pct,3.7,pct,verified,BLS via FRED,2026-12-11,
+2026-11-01,M,cpi_yoy_pct,3.7,pct,verified,BLS via FRED,2026-12-11,"consensus 3.7; in line (Dow Jones, via CNBC search snippet, unverified); same as Sep"
 2026-07-27,D,dow_close,52659,index,unverified,edition,2026-07-27,
 2026-10-20,D,dow_close,52495.88,index,verified,AP index recap,2026-10-23,
 2026-11-04,D,dow_close,53356.12,index,verified,Yahoo Finance,2026-12-04,
@@ -260,7 +260,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-07,D,spx_close,7222.54,index,verified,Yahoo Finance,2026-12-08,
 2026-12-08,D,spx_close,7257.08,index,verified,Yahoo Finance,2026-12-09,
 2026-12-09,D,spx_close,7258.07,index,verified,Yahoo Finance,2026-12-10,
-2026-12-10,D,spx_close,7046.57,index,verified,Yahoo Finance,2026-12-11,
+2026-12-10,D,spx_close,7046.57,index,verified,Yahoo Finance,2026-12-11,"CPI day: -2.9%; reports cite sticky inflation, a hawkish Fed and chip stocks (news search snippets, unverified)"
 2026-10-20,D,spx_ytd_pct,12.7,pct,verified,AP index recap,2026-10-23,
 2026-11-23,D,spx_ytd_pct,5.7,pct,verified,Yahoo Finance,2026-11-23,vs 2025-12-31 close
 2026-11-24,D,spx_ytd_pct,5.2,pct,verified,Yahoo Finance,2026-11-25,vs 2025-12-31 close
