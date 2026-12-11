@@ -458,15 +458,18 @@ dash.calc('latest', {
 dash.calc('facts', {
   inputs: ['briefing'],
   title: 'Records, peaks and averages',
-  description: 'Verified S&P record close, verified 10-yr peak, the 3-month payrolls average and the newest date in the data.',
+  description: 'Verified S&P record close and the latest one-day S&P move, verified 10-yr peak, the 3-month payrolls average and the newest date in the data.',
   fn: (briefing) => {
     const v = briefing.filter((r) => r.quality === 'verified');
     const top = (m) => v.filter((r) => r.metric === m).sort((a, b) => b.value - a.value)[0] || {};
     const pay = v.filter((r) => r.metric === 'payrolls_k').sort((a, b) => (a.obs_date < b.obs_date ? 1 : -1)).slice(0, 3);
     const mo = (s) => ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+s.slice(5, 7) - 1];
-    const spx = briefing.filter((r) => r.metric === 'spx_close').sort((a, b) => (a.obs_date < b.obs_date ? -1 : 1)).pop() || {};
+    const spxs = briefing.filter((r) => r.metric === 'spx_close').sort((a, b) => (a.obs_date < b.obs_date ? -1 : 1));
+    const spx = spxs[spxs.length - 1] || {}, prev = spxs[spxs.length - 2] || {};
     return [{
       spx_vs_record_pct: spx.value ? +((spx.value / top('spx_close').value - 1) * 100).toFixed(1) : null,
+      spx_day_pct: spx.value && prev.value ? +((spx.value / prev.value - 1) * 100).toFixed(1) : null,
+      spx_day_date: spx.obs_date || null, spx_prev_date: prev.obs_date || null,
       spx_record: top('spx_close').value, spx_record_date: top('spx_close').obs_date,
       ust_peak: top('ust10y_pct').value, ust_peak_date: top('ust10y_pct').obs_date,
       payrolls_3m: pay.length === 3 ? Math.round(pay.reduce((s, r) => s + r.value, 0) / 3) : null,
@@ -569,25 +572,34 @@ dash.draw('dataasof', (el) => {
 dash.draw('read', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
   const l = L(), f = F(), b = B();
-  const dec = b.filter((r) => r.metric === 'fomc_hike_odds_pct' && /Dec/.test(r.note)).sort((x, y) => (x.obs_date < y.obs_date ? -1 : 1));
-  const od = dec[dec.length - 1], od0 = dec.length > 1 ? dec[dec.length - 2] : null;
-  const real = l.real_ahe_yoy_pct, cm = l.core_cpi_mom_pct, u = l.ust10y_pct, s = l.spx_close, g = l.gasoline_usd_gal, br = l.brent_usd;
-  const out = [];
-  const cons = (/consensus ([\d.]+)/.exec(cm.note) || [])[1], beat = cons != null && cm.value > Number(cons);
-  const lo = l.fed_funds_lower_pct, hi = l.fed_funds_upper_pct, done = od && lo.obs_date > od.obs_date;
-  const p1 = done
-    ? h('p', {}, h('b', {}, 'The hike landed; 2027 is the trade. '), 'The Fed moved to ', lm(lo, 'value', FMT.pct2(lo.value)), '–', lm(hi, 'value', FMT.pct2(hi.value)), ' on ' + FD(P(lo.obs_date)) + ', priced at ',
-      mk(FMT.pct0(od.value), 'briefing', 'value', 'metric=fomc_hike_odds_pct&obs_date=' + od.obs_date), ' as of ' + FD(P(od.obs_date)) + '. What the consensus is under-weighting: core CPI printed ',
-      lm(cm, 'value', FMT.pct1(cm.value)), ' for ' + mo(cm) + (beat ? ', above the ' + cons + '% expected' : '') + ', while real wages are ', lm(real, 'value', FMT.pct1(real.value)), ' (' + mo(real) + '). A Fed hiking into a squeezed paycheck is betting demand bends before prices do.')
-    : h('p', {}, h('b', {}, 'The hike is priced; the size is the trade. '), 'December odds are ', mk(FMT.pct0(od.value), 'briefing', 'value', 'metric=fomc_hike_odds_pct&obs_date=' + od.obs_date),
-      ' as of ' + FD(P(od.obs_date)) + (od0 ? ', up from ' + FMT.pct0(od0.value) + ' on ' + FD(P(od0.obs_date)) : '') + '. What the consensus is under-weighting: core CPI printed ',
-      lm(cm, 'value', FMT.pct1(cm.value)), ' for ' + mo(cm) + (beat ? ', above the ' + cons + '% expected' : '') + ', while real wages are ', lm(real, 'value', FMT.pct1(real.value)), ' (' + mo(real) + '). Sticky inflation and a squeezed paycheck do not usually end with a mild hike.');
+  const cy = l.cpi_yoy_pct, ch = l.cpi_mom_pct, cm = l.core_cpi_mom_pct, cc = l.core_cpi_yoy_pct, u = l.ust10y_pct, s = l.spx_close;
+  const lo = l.fed_funds_lower_pct, hi = l.fed_funds_upper_pct;
+  const cons = (r) => { const m = /consensus (−?-?[\d.]+)/.exec(r.note || ''); return m ? Number(m[1].replace('−', '-')) : null; };
+  const same = (r) => r.obs_date === cm.obs_date;
+  const rated = [cy, ch, cm].filter(same).filter((r) => cons(r) != null);
+  const inLine = rated.length === 3 && rated.every((r) => r.value === cons(r));
+  const hot = rated.some((r) => r.value > cons(r));
+  const day = f.spx_day_pct, big = day != null && day <= -1.5;
+  const cpiMo = FM(P(cm.obs_date));
+  const p1 = h('p', {}, h('b', {}, inLine ? 'CPI matched the forecast; stocks fell anyway. ' : hot ? 'CPI ran hot. ' : 'CPI is in. '),
+    cpiMo + ' CPI: headline ', lm(cy, 'value', FMT.pct1(cy.value)), ' over the year and ', lm(ch, 'value', FMT.pct1(ch.value)), ' on the month; core ', lm(cm, 'value', FMT.pct1(cm.value)), ' on the month',
+    inLine ? ', each at the consensus.' : '.',
+    big ? [' The S&P 500 ' + (inLine ? 'still ' : '') + 'dropped on ' + FD(P(f.spx_day_date)) + ': ', mk(signed(day, 1) + '%', 'facts', 'spx_day_pct', null), ' to ', lm(s, 'value', d3.format(',.2f')(s.value)), ', ',
+      mk(signed(f.spx_vs_record_pct, 1) + '%', 'facts', 'spx_vs_record_pct', null), ' from its ' + FD(P(f.spx_record_date)) + ' record. ',
+      inLine ? 'An in-line print does not explain a ' + Math.round(Math.abs(day)) + '% day on its own. With the Fed at ' : 'With the Fed at ',
+      lm(lo, 'value', FMT.pct2(lo.value)), '–', lm(hi, 'value', FMT.pct2(hi.value)), ' and its dots pointing higher in 2027, the market is repricing the path, not the print.']
+      : [' The S&P 500 is at ', lm(s, 'value', d3.format(',.2f')(s.value)), ', ', mk(signed(f.spx_vs_record_pct, 1) + '%', 'facts', 'spx_vs_record_pct', null), ' from its record.']);
+  const cmRows = b.filter((r) => r.metric === 'core_cpi_mom_pct' && r.obs_date < cm.obs_date).sort((x, y) => (x.obs_date < y.obs_date ? 1 : -1));
+  let run = 0; for (const r of cmRows) { if (r.value >= 0.3) run++; else break; }
+  const base = cc.obs_date === '2026-11-01';
+  const p2 = h('p', {}, h('b', {}, cm.value < 0.3 && cc.change > 0 ? 'Core cooled on the month and rose on the year. ' : 'Core inflation. '),
+    'Core rose ', lm(cm, 'value', FMT.pct1(cm.value)), ' in ' + cpiMo + (run > 1 ? ' after ' + (['', '', 'two', 'three', 'four', 'five'][run] || run) + ' straight months at 0.3% or more' : '') + '. Over the year it is ', lm(cc, 'value', FMT.pct1(cc.value)),
+    cc.ref_value != null ? [', up from ', mk(FMT.pct1(cc.ref_value), 'briefing', 'value', 'metric=core_cpi_yoy_pct&obs_date=' + cc.ref_date), ' in ' + FM(P(cc.ref_date))] : [], '.',
+    base ? ' Part of that rise is arithmetic: BLS collected no October 2025 prices, which held down last November\'s base. The monthly trend is the cleaner read, and it eased.' : '');
   const gap = f.ust_peak - u.value;
-  const p2 = gap > 0.2
-    ? h('p', {}, h('b', {}, 'Bonds are not buying a long hiking cycle. '), 'The 10-yr is ', lm(u, 'value', FMT.pct2(u.value)), ' against a ', mk(FMT.pct2(f.ust_peak), 'facts', 'ust_peak', null), ' peak on ' + FD(P(f.ust_peak_date)) + ', ' + Math.round(gap * 100) + ' bp lower, while hike odds rose. A falling long yield into a hike reads as growth worry, not inflation conviction.' + (u.quality === 'verified' ? '' : ' That yield is a single-source figure, so treat the gap as a lead, not a fact.'))
+  const p3 = gap > 0.2
+    ? h('p', {}, h('b', {}, 'Bonds still are not buying a long hiking cycle. '), 'The 10-yr is ', lm(u, 'value', FMT.pct2(u.value)), ' (' + FD(P(u.obs_date)) + ') against a ', mk(FMT.pct2(f.ust_peak), 'facts', 'ust_peak', null), ' peak on ' + FD(P(f.ust_peak_date)) + ', ' + Math.round(gap * 100) + ' bp lower, after a hike and higher 2027 dots. A falling long yield into tightening reads as growth worry' + (big ? ', and so does a ' + Math.round(Math.abs(day)) + '% equity drop on an in-line CPI.' : '.') + (u.quality === 'verified' ? '' : ' That yield is a single-source figure, so treat the gap as a lead, not a fact.'))
     : h('p', {}, h('b', {}, 'Yields and the Fed agree. '), 'The 10-yr is ', lm(u, 'value', FMT.pct2(u.value)), ' against a ', mk(FMT.pct2(f.ust_peak), 'facts', 'ust_peak', null), ' peak on ' + FD(P(f.ust_peak_date)) + '.');
-  const gc = g.change_pct, stale = (Date.parse(f.max_date) - Date.parse(br.obs_date)) / 864e5 > 7;
-  const p3 = h('p', {}, h('b', {}, stale ? 'The oil leg of inflation is the stalest number here. ' : 'Oil and gasoline set the headline. '), 'Brent is ', lm(br, 'value', FMT.usd2(br.value)), ' as of ' + FD(P(br.obs_date)) + '. Gasoline is ', lm(g, 'value', FMT.usd2(g.value)), ' a gallon (' + FD(P(g.obs_date)) + ')' + (gc != null ? ', ' + signed(gc, 1) + '% since ' + FD(P(g.ref_date)) : '') + '.' + (stale ? ' Until a newer oil close is stored, the headline CPI path rests on an old input.' : ''));
   el.replaceChildren(p1, p2, p3);
 });
 
