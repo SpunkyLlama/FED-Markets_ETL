@@ -164,6 +164,32 @@ class Collect(unittest.TestCase):
         self.assertFalse(any(m == "fed_funds_lower_pct" for m, _ in by))
         self.assertTrue(errors)  # series without fixtures were reported, not fatal
 
+    def test_effective_date_of_a_stored_decision_is_not_a_new_event(self):
+        # Dec 9 hike stored from the statement; FRED dates it Dec 10 (effective date).
+        today = dt.date(2026, 12, 12)
+
+        def fake_fred(series, key, start):
+            if series == "DFEDTARL":
+                return {"2026-12-09": 3.75, "2026-12-10": 4.0, "2026-12-11": 4.0}
+            raise RuntimeError("no fixture")
+
+        obs_, _ = fetch.collect(today, 10, "k", {"fed_funds_lower_pct": "2026-12-09"},
+                                fred=fake_fred, yf=lambda t, s: {},
+                                last_values={"fed_funds_lower_pct": "4"})
+        self.assertFalse(any(o.metric == "fed_funds_lower_pct" for o in obs_))
+
+        # A real later move still comes through.
+        def fake_fred2(series, key, start):
+            if series == "DFEDTARL":
+                return {"2026-12-10": 4.0, "2027-01-28": 4.25}
+            raise RuntimeError("no fixture")
+
+        obs_, _ = fetch.collect(dt.date(2027, 1, 29), 10, "k", {"fed_funds_lower_pct": "2026-12-09"},
+                                fred=fake_fred2, yf=lambda t, s: {},
+                                last_values={"fed_funds_lower_pct": "4"})
+        self.assertEqual([(o.obs_date, o.value) for o in obs_ if o.metric == "fed_funds_lower_pct"],
+                         [("2027-01-28", 4.25)])
+
     def test_monthly_level_series_survive_the_daily_window(self):
         # Nov jobs report lands Dec 4; Nov 1 is >10 days back, but must not be dropped.
         today = dt.date(2026, 12, 4)
