@@ -7,8 +7,9 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-10-01,M,ahe_yoy_pct,3.2,pct,verified,BLS via FRED,2026-11-14,below CPI; real wage not yet computed (no Oct CPI YoY); revised from 3.1 on 2026-12-04
 2026-11-01,M,ahe_yoy_pct,3,pct,verified,BLS via FRED,2026-12-04,
 2026-06-01,event,boj_rate_pct,1.0,pct,unverified,edition,2026-07-27,
-2026-09-01,event,boj_rate_pct,1.25,pct,verified,Bank of Japan via FXStreet,2026-10-23,Sep meeting; exact date unconfirmed
+2026-09-01,event,boj_rate_pct,1.25,pct,verified,Bank of Japan via FXStreet,2026-10-23,"Sep meeting; exact date unconfirmed; BOJ statement is dated Sep 18, 2026 (7-2 vote), read on boj.or.jp 2026-12-18"
 2026-10-30,event,boj_rate_pct,1.25,pct,verified,Bank of Japan (Oct 30 statement),2026-11-23,"hold, 8-1 vote; Takata proposed 1.5; next meeting Dec 17-18"
+2026-12-18,event,boj_rate_pct,1.5,pct,verified,Bank of Japan (Dec 18 statement),2026-12-18,"25bp hike to 1.5%, 7-2 vote; Asada and Sato dissented for a hold; effective Dec 21; basic loan rate 1.75%"
 2026-03-01,event,brent_usd,119.5,usd_bbl,unverified,edition,2026-07-27,war-time peak during Hormuz closure
 2026-07-27,D,brent_usd,78,usd_bbl,unverified,edition,2026-07-27,
 2026-10-20,D,brent_usd,109,usd_bbl,verified,OilPrice.com,2026-10-23,neared 112 intraday
