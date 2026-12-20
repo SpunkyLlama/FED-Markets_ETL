@@ -48,8 +48,10 @@ def _months_back(date, n):
     return dt.date(t // 12, t % 12 + 1, 1)
 
 
-def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fetch_yf):
-    """Return (observations, errors). `last_stored` = {metric: latest stored obs_date}."""
+def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fetch_yf, last_values=None):
+    """Return (observations, errors). `last_stored` = {metric: latest stored obs_date};
+    `last_values` = {metric: value of that latest stored row}."""
+    last_values = last_values or {}
     start_daily = today - dt.timedelta(days=lookback_days)
     start_month = _months_back(today, 6 if lookback_days < 200 else lookback_days // 30 + 1)
     obs, errors = [], []
@@ -77,6 +79,15 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                 vals = core.change_points(pts)
                 floor = last_stored.get(s.metric, "")
                 vals = {d: v for d, v in vals.items() if d > floor}
+                # A decision is stored on its announcement date (from the statement); FRED
+                # dates the same move on its effective date, a day later. A "change" to the
+                # value already stored is not a change, so skip it rather than duplicate it.
+                prev = last_values.get(s.metric)
+                for d in sorted(vals):
+                    if prev is not None and core.same(vals[d], prev):
+                        del vals[d]
+                    else:
+                        prev = vals[d]
             else:
                 # Monthly levels (unemployment, participation) are dated the 1st of the
                 # reference month, so they need the month window: the daily window would
@@ -117,11 +128,13 @@ def main(argv=None):
 
     today = dt.date.today()
     rows = core.load_csv(a.csv)
-    last_stored = {}
+    last_stored, last_values = {}, {}
     for r in rows:
-        last_stored[r["metric"]] = max(last_stored.get(r["metric"], ""), r["obs_date"])
+        if r["obs_date"] >= last_stored.get(r["metric"], ""):
+            last_stored[r["metric"]] = r["obs_date"]
+            last_values[r["metric"]] = r["value"]
 
-    obs, errors = collect(today, a.lookback_days, key, last_stored)
+    obs, errors = collect(today, a.lookback_days, key, last_stored, last_values=last_values)
     for e in errors:
         print("::warning::fetch failed: " + e)
     if not obs:
