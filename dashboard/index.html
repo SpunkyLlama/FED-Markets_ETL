@@ -435,7 +435,12 @@ dash.calc('latest', {
     for (const r of briefing) { if (!by.has(r.metric)) by.set(r.metric, []); by.get(r.metric).push(r); }
     const out = [];
     for (const [metric, all] of by) {
-      const rs = all.slice().sort((a, b) => (a.obs_date < b.obs_date ? -1 : a.obs_date > b.obs_date ? 1 : 0));
+      const sorted = all.slice().sort((a, b) => (a.obs_date < b.obs_date ? -1 : a.obs_date > b.obs_date ? 1 : 0));
+      // The same decision logged twice (announcement date, then FRED's effective date a day or two later) is one event:
+      // keep the first. A hold at a later meeting is a separate event and stays.
+      const rs = sorted[0].freq === 'event'
+        ? sorted.filter((r, i) => i === 0 || r.value !== sorted[i - 1].value || ms(r.obs_date) - ms(sorted[i - 1].obs_date) > 3 * DAY)
+        : sorted;
       const L = rs[rs.length - 1], before = rs.slice(0, -1);
       let ref = null;
       if (L.freq === 'D') ref = before.filter((r) => r.quality === 'verified' && ms(L.obs_date) - ms(r.obs_date) >= 7 * DAY).pop() || null;
