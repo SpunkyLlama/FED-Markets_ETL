@@ -1,16 +1,25 @@
 {
-  "run_date": "2026-12-19",
+  "run_date": "2026-12-23",
   "counts": {
-    "added": 59,
+    "added": 21,
     "upgraded": 0,
     "revised": 0,
     "corrected": 0,
-    "updated": 0,
+    "updated": 1,
     "conflicts": 0
   },
   "errors": [],
   "revised": [],
   "corrected": [],
-  "updated": [],
+  "updated": [
+    [
+      [
+        "gold_usd",
+        "2026-12-18"
+      ],
+      "3675.1",
+      "3677.9"
+    ]
+  ],
   "conflicts": []
 }

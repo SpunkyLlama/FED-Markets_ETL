@@ -109,6 +109,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-16,D,dow_close,47916.42,index,verified,Yahoo Finance,2026-12-19,
 2026-12-17,D,dow_close,48973.79,index,verified,Yahoo Finance,2026-12-19,
 2026-12-18,D,dow_close,49574.63,index,verified,Yahoo Finance,2026-12-19,
+2026-12-21,D,dow_close,49799.83,index,verified,Yahoo Finance,2026-12-23,
+2026-12-22,D,dow_close,49781.23,index,verified,Yahoo Finance,2026-12-23,
 2026-01-01,event,fed_funds_lower_pct,3.5,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16
 2026-09-16,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023"
 2026-10-28,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%"
@@ -131,6 +133,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-11-30,D,gasoline_usd_gal,3.505,usd_gal,verified,FRED (EIA),2026-12-04,"weekly national regular average, dated to the Monday"
 2026-12-07,D,gasoline_usd_gal,3.464,usd_gal,verified,FRED (EIA),2026-12-09,"weekly national regular average, dated to the Monday"
 2026-12-14,D,gasoline_usd_gal,3.393,usd_gal,verified,FRED (EIA),2026-12-19,"weekly national regular average, dated to the Monday"
+2026-12-21,D,gasoline_usd_gal,3.324,usd_gal,verified,FRED (EIA),2026-12-23,"weekly national regular average, dated to the Monday"
 2026-08-11,D,gold_usd,4428,usd_oz,unverified,edition,2026-08-11,
 2026-10-15,D,gold_usd,4198,usd_oz,verified,Tapeboard,2026-10-23,"Sep 25 edition overstated at ~4,480"
 2026-11-04,D,gold_usd,4073,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
@@ -165,7 +168,9 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-15,D,gold_usd,3738.1,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
 2026-12-16,D,gold_usd,3638.8,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
 2026-12-17,D,gold_usd,3734.6,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
-2026-12-18,D,gold_usd,3675.1,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
+2026-12-18,D,gold_usd,3677.9,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot; settle updated from 3675.1 on 2026-12-23"
+2026-12-21,D,gold_usd,3635.9,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot"
+2026-12-22,D,gold_usd,3625.1,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot"
 2026-07-27,D,jgb10y_pct,2.8,pct,unverified,edition,2026-07-27,
 2026-07-27,D,nasdaq_close,26269,index,unverified,edition,2026-07-27,
 2026-10-06,D,nasdaq_close,27599.79,index,verified,AP index recap,2026-10-23,record close
@@ -202,6 +207,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-16,D,nasdaq_close,23448.5,index,verified,Yahoo Finance,2026-12-19,
 2026-12-17,D,nasdaq_close,24420.18,index,verified,Yahoo Finance,2026-12-19,
 2026-12-18,D,nasdaq_close,24888.18,index,verified,Yahoo Finance,2026-12-19,
+2026-12-21,D,nasdaq_close,25017.28,index,verified,Yahoo Finance,2026-12-23,
+2026-12-22,D,nasdaq_close,24745.98,index,verified,Yahoo Finance,2026-12-23,
 2026-06-01,M,participation_pct,61.5,pct,unverified,edition,2026-07-27,
 2026-09-01,M,participation_pct,61.8,pct,verified,BLS,2026-10-23,
 2026-11-01,M,participation_pct,61.8,pct,verified,BLS via FRED,2026-12-09,
@@ -253,6 +260,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-16,D,rut_close,2606.77,index,verified,Yahoo Finance,2026-12-19,
 2026-12-17,D,rut_close,2667.86,index,verified,Yahoo Finance,2026-12-19,
 2026-12-18,D,rut_close,2687.17,index,verified,Yahoo Finance,2026-12-19,
+2026-12-21,D,rut_close,2695.66,index,verified,Yahoo Finance,2026-12-23,
+2026-12-22,D,rut_close,2676.87,index,verified,Yahoo Finance,2026-12-23,
 2026-07-22,D,spx_close,7498.96,index,verified,AP index recap / Tapeboard,2026-10-23,
 2026-07-27,D,spx_close,7454,index,unverified,edition,2026-07-27,approximate
 2026-08-08,D,spx_close,7757,index,unverified,edition,2026-08-11,reported record close at the time
@@ -300,6 +309,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-16,D,spx_close,6974.08,index,verified,Yahoo Finance,2026-12-19,
 2026-12-17,D,spx_close,7196.6,index,verified,Yahoo Finance,2026-12-19,
 2026-12-18,D,spx_close,7301.33,index,verified,Yahoo Finance,2026-12-19,
+2026-12-21,D,spx_close,7349.16,index,verified,Yahoo Finance,2026-12-23,
+2026-12-22,D,spx_close,7318.07,index,verified,Yahoo Finance,2026-12-23,
 2026-10-20,D,spx_ytd_pct,12.7,pct,verified,AP index recap,2026-10-23,
 2026-11-23,D,spx_ytd_pct,5.7,pct,verified,Yahoo Finance,2026-11-23,vs 2025-12-31 close
 2026-11-24,D,spx_ytd_pct,5.2,pct,verified,Yahoo Finance,2026-11-25,vs 2025-12-31 close
@@ -310,6 +321,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-09,D,spx_ytd_pct,6,pct,verified,Yahoo Finance,2026-12-10,vs 2025-12-31 close
 2026-12-10,D,spx_ytd_pct,2.9,pct,verified,Yahoo Finance,2026-12-11,vs 2025-12-31 close
 2026-12-18,D,spx_ytd_pct,6.7,pct,verified,Yahoo Finance,2026-12-19,vs 2025-12-31 close
+2026-12-22,D,spx_ytd_pct,6.9,pct,verified,Yahoo Finance,2026-12-23,vs 2025-12-31 close
 2026-06-01,M,unemployment_pct,4.2,pct,unverified,BLS,2026-10-23,
 2026-08-01,M,unemployment_pct,4.1,pct,verified,BLS,2026-10-23,
 2026-09-01,M,unemployment_pct,4.2,pct,verified,BLS,2026-10-23,
@@ -338,6 +350,11 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-09,D,usdjpy,161.12,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes
 2026-12-10,D,usdjpy,161.46,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes
 2026-12-11,D,usdjpy,161.33,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes
+2026-12-14,D,usdjpy,161.79,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
+2026-12-15,D,usdjpy,161.93,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
+2026-12-16,D,usdjpy,162.17,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
+2026-12-17,D,usdjpy,161.64,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
+2026-12-18,D,usdjpy,161.67,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
 2026-09-17,D,ust10y_pct,4.93,pct,verified,Tapeboard / InvestmentNews,2026-10-23,
 2026-09-28,D,ust10y_pct,5.23,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007
 2026-10-05,D,ust10y_pct,5.31,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007
@@ -374,6 +391,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-15,D,ust10y_pct,4.84,pct,verified,FRED (Treasury H.15),2026-12-19,
 2026-12-16,D,ust10y_pct,4.9,pct,verified,FRED (Treasury H.15),2026-12-19,
 2026-12-17,D,ust10y_pct,4.99,pct,verified,FRED (Treasury H.15),2026-12-19,
+2026-12-18,D,ust10y_pct,4.98,pct,verified,FRED (Treasury H.15),2026-12-23,
+2026-12-21,D,ust10y_pct,5.02,pct,verified,FRED (Treasury H.15),2026-12-23,
 2026-08-11,D,vix_close,15.28,index,unverified,edition,2026-08-11,
 2026-10-15,D,vix_close,16.02,index,verified,Tapeboard,2026-10-23,
 2026-11-04,D,vix_close,16.61,index,verified,FRED (Cboe),2026-12-04,
@@ -408,6 +427,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-15,D,vix_close,25.4,index,verified,FRED (Cboe),2026-12-19,
 2026-12-16,D,vix_close,23.77,index,verified,FRED (Cboe),2026-12-19,
 2026-12-17,D,vix_close,20.38,index,verified,FRED (Cboe),2026-12-19,
+2026-12-18,D,vix_close,17.39,index,verified,FRED (Cboe),2026-12-23,
+2026-12-21,D,vix_close,17,index,verified,FRED (Cboe),2026-12-23,
 2026-08-11,D,wti_usd,83,usd_bbl,unverified,edition,2026-08-11,
 2026-10-15,D,wti_usd,95.69,usd_bbl,verified,Tapeboard,2026-10-23,
 2026-11-04,D,wti_usd,91.73,usd_bbl,verified,FRED (EIA),2026-12-04,
