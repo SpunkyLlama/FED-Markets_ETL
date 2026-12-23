@@ -28,6 +28,8 @@ opens a PR. They are split because the first runs third-party packages, so its t
 - Daily value changed on an `unverified` row: corrected, old value in `note`.
 - Daily value differs from a `verified` row: **not overwritten**. It shows up under
   `conflicts` in `last_run.json` and as a workflow warning, for you to decide.
+- A stock index close is stored only after 16:30 New York time that day, so a run during market
+  hours skips it. Gold always skips the current day.
 - Rows are never deleted. A missing base month (Oct 2025 CPI) produces no YoY row, not a guess.
 
 ## Setup
