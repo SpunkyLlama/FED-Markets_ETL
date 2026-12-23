@@ -14,7 +14,8 @@ offline tests, then `python -m etl.fetch`, then commits the CSV if anything chan
 | `etl/fetch.py` | Network fetch (FRED, Yahoo Finance) and the CLI |
 | `etl/files.py` | Regional Fed spreadsheets: crowd mood and market-implied rates |
 | `etl/core.py` | CSV I/O, YoY/MoM transforms, reconciliation (no network) |
-| `etl/test_etl.py` | Offline tests |
+| `etl/views.py` | Checks `data/policy-views.csv`; run by hand, not by the weekday job |
+| `etl/test_etl.py`, `etl/test_views.py` | Offline tests |
 | `data/last_run.json` | Counts of rows added / revised / corrected, plus any conflicts |
 
 ## Reconciliation rules
@@ -68,6 +69,18 @@ python -m etl.fetch --providers nyfed,sffed,atlfed --dry-run   # no FRED key nee
 - Source: Federal Reserve Bank of Atlanta, Market Probability Tracker, which uses CME Group market
   data with CME's permission. Personal and educational use only; not an official forecast of the
   Atlanta Fed or the FOMC.
+
+## Policy views
+
+`data/policy-views.csv` holds what institutions and researchers expect the Fed to do. It is edited by
+hand each edition and kept apart from the main CSV because its figures are about future dates.
+
+- **Forecasters:** Fed officials, NY Fed survey of dealers and investors, Philadelphia Fed survey, CBO, OECD, IMF.
+- **Researchers:** one view each from PIIE, Brookings, EPI (left-leaning) and AEI (right-leaning): the
+  newest piece that takes a position on rates. It drops off after 90 days.
+- `read` says whether we read the page itself (`source`) or only a search summary (`snippet`).
+- Old rows stay in the file as a record. After editing, run `python -m etl.views`: it lists mistakes,
+  what is current, and any research group with no recent view.
 
 ## Not automated (stays in the manual "update report" flow)
 
