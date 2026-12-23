@@ -9,27 +9,32 @@ on:
         description: "Days of daily history to fetch (use 400 for the first backfill)"
         default: "10"
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}   # each job asks for what it needs
 
 concurrency:
   group: refresh-market-data
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  # Runs third-party packages, so it gets a read-only token and hands its two files on.
+  fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install --require-hashes --only-binary :all: -r requirements.txt
 
       - name: Run offline tests
         run: python -m unittest discover -s etl -t . -v
@@ -39,6 +44,43 @@ jobs:
           FRED_API_KEY: ${{ secrets.FED_API_KEY }}   # repo secret is named FED_API_KEY; the script reads FRED_API_KEY
           LOOKBACK: ${{ github.event.inputs.lookback_days || '10' }}
         run: python -m etl.fetch --lookback-days "$LOOKBACK"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: refreshed-data
+          path: |
+            data/market-briefing-data.csv
+            data/last_run.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Holds the write token, so it installs nothing and runs no code from the fetch job.
+  publish:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # Downloaded outside the checkout, so only the two named files can reach the commit.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: refreshed-data
+          path: ${{ runner.temp }}/refreshed-data
+
+      - name: Copy the two data files
+        run: |
+          for f in market-briefing-data.csv last_run.json; do
+            src="$RUNNER_TEMP/refreshed-data/$f"
+            if [ ! -f "$src" ] || [ -L "$src" ]; then
+              echo "::error::$f is missing or is not a regular file"
+              exit 1
+            fi
+            cp "$src" "data/$f"
+          done
 
       # main requires changes through a pull request, so the job pushes a fixed
       # bot branch and opens (or reuses) one PR. The branch is rebuilt from main

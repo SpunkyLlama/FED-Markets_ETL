@@ -19,9 +19,13 @@ from . import core, files
 from .series import SPECS, EXTRA_MONTHS
 
 
-def redact(text):
-    """Strip API keys from error text: requests puts the full URL, query string included, in HTTPError."""
-    return re.sub(r"(api_key=)[^&\s'\"]+", r"\1REDACTED", str(text))
+def redact(text, secret=None):
+    """Strip API keys from error text: requests puts the full URL, query string included, in HTTPError.
+    `secret` is also removed wherever it appears, in case an error quotes it in some other form."""
+    text = str(text)
+    if secret:
+        text = text.replace(secret, "REDACTED")
+    return re.sub(r"(api_key=)[^&\s'\"]+", r"\1REDACTED", text)
 
 
 # ---------- network fetchers (lazy imports so tests need no deps) ----------
@@ -113,7 +117,7 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
             for d, v in sorted(vals.items()):
                 obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, notes.get(d, s.note), s.revisable_days))
         except Exception as e:  # one bad series must not sink the run
-            errors.append("%s (%s): %s: %s" % (s.metric, s.series, type(e).__name__, redact(e)))
+            errors.append("%s (%s): %s: %s" % (s.metric, s.series, type(e).__name__, redact(e, fred_key)))
 
     # S&P YTD % for the latest close only
     prior = sorted(d for d in spx_raw if d < "%d-01-01" % today.year)

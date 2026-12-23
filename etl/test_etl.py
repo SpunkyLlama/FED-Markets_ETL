@@ -136,6 +136,13 @@ class Redaction(unittest.TestCase):
         self.assertFalse(any("SECRET123" in e for e in errors))
         self.assertTrue(any("api_key=REDACTED" in e for e in errors))
 
+    def test_api_key_is_removed_in_any_form(self):
+        def boom(series, key, start):
+            raise RuntimeError("bad header {'X-Key': 'SECRET123'}")
+        _, errors = fetch.collect(dt.date(2026, 11, 14), 10, "SECRET123", {}, fred=boom, yf=lambda t, s: {})
+        self.assertTrue(errors)
+        self.assertFalse(any("SECRET123" in e for e in errors))
+
 
 class Collect(unittest.TestCase):
     """Drive collect() with fake fetchers: no network."""
@@ -305,12 +312,25 @@ class Spreadsheets(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertNotIn("mood_news_index", by)
 
-    def test_a_block_page_is_not_parsed_as_a_spreadsheet(self):
+    def download(self, url, *chunks):
         from unittest import mock
-        page = mock.Mock(content=b"<html>Access Denied</html>")
+        page = mock.MagicMock()
+        page.__enter__.return_value = page
+        page.__exit__.return_value = False   # let exceptions out, as requests does
+        page.iter_content.return_value = iter(chunks)
         with mock.patch.dict("sys.modules", requests=mock.Mock(get=lambda *a, **k: page)):
-            with self.assertRaisesRegex(ValueError, "not a spreadsheet"):
-                files._download("https://example.test/a.xlsx")
+            return files._download(url)
+
+    def test_a_block_page_is_not_parsed_as_a_spreadsheet(self):
+        with self.assertRaisesRegex(ValueError, "not a spreadsheet"):
+            self.download("https://example.test/a.xlsx", b"<html>Access Denied</html>")
+
+    def test_download_joins_chunks_and_stops_at_the_size_limit(self):
+        from unittest import mock
+        self.assertEqual(self.download("https://example.test/b.xlsx", b"P", b"K12"), b"PK12")
+        with mock.patch.object(files, "MAX_BYTES", 3):
+            with self.assertRaisesRegex(ValueError, "over 3 bytes"):
+                self.download("https://example.test/c.xlsx", b"PK", b"12")
 
 
 if __name__ == "__main__":
