@@ -16,7 +16,7 @@ Keep James's markets-only briefing current. When he says "update report": review
 ## Current state (Dec 23, 2026)
 Version numbers, figures and the calendar are kept in one place: `docs/market-briefing-session-handoff.md`, under "Current Artifact versions", "State" and "Calendar".
 - **Just finished:** the Mood & views work (PRs #32–#34): crowd mood and options data in the weekday job, the policy views file, and the dashboard tab.
-- **Artifact:** equal to `main` at `02d58ee`. It is public. Another Claude session also writes it, so re-read and pin versions.
+- **Artifact:** equal to `main` once PR #35 is merged. It is public. Another Claude session also writes it, so re-read and pin versions.
 - **Checks:** `python -m unittest discover -s etl -t .` (35 pass) and `python -m etl.views` (13 rows, 13 current). The Artifact's own check has never run.
 
 ## Open questions
