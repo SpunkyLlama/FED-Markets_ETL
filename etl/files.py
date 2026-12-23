@@ -105,14 +105,22 @@ SOURCES = {"nyfed": (NYFED_URL, parse_nyfed), "sffed": (SFFED_URL, parse_sffed),
            "atlfed": (ATLFED_URL, parse_atlfed)}
 
 
+MAX_BYTES = 200 * 1024 * 1024   # generous on purpose: only meant to stop a runaway download
+
+
 @functools.lru_cache(maxsize=None)
 def _download(url):   # cached: several metrics come from the same file
     import requests
-    r = requests.get(url, timeout=60)
-    r.raise_for_status()
-    if not r.content.startswith(b"PK"):   # an .xlsx is a zip; a block page is HTML with status 200
+    blob = bytearray()
+    with requests.get(url, timeout=60, stream=True) as r:
+        r.raise_for_status()
+        for chunk in r.iter_content(1 << 16):
+            blob += chunk
+            if len(blob) > MAX_BYTES:
+                raise ValueError("file is over %d bytes: %s" % (MAX_BYTES, url))
+    if not blob.startswith(b"PK"):   # an .xlsx is a zip; a block page is HTML with status 200
         raise ValueError("not a spreadsheet: " + url)
-    return r.content
+    return bytes(blob)
 
 
 def fetch_file(provider, series, start):

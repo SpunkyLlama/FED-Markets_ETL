@@ -6,7 +6,8 @@ Personal reference, not investment advice.
 ## How it works
 
 `.github/workflows/refresh.yml` runs weekdays at 22:30 UTC (and on demand). It runs the
-offline tests, then `python -m etl.fetch`, then commits the CSV if anything changed.
+offline tests, then `python -m etl.fetch`. If anything changed, a second job commits the CSV and
+opens a PR. They are split because the first runs third-party packages, so its token is read-only.
 
 | Piece | Role |
 |-------|------|
@@ -16,6 +17,7 @@ offline tests, then `python -m etl.fetch`, then commits the CSV if anything chan
 | `etl/core.py` | CSV I/O, YoY/MoM transforms, reconciliation (no network) |
 | `etl/views.py` | Checks `data/policy-views.csv`; run by hand, not by the weekday job |
 | `etl/test_etl.py`, `etl/test_views.py` | Offline tests |
+| `requirements.in`, `requirements.txt` | Packages we ask for; the exact versions and hashes the job installs |
 | `data/last_run.json` | Counts of rows added / revised / corrected, plus any conflicts |
 
 ## Reconciliation rules
