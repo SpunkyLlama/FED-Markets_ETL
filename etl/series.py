@@ -4,6 +4,10 @@ Every metric key matches the existing CSV schema. Metrics not listed here
 (fomc_hike_odds_pct, supercore, Hormuz status, Fed speaker remarks, real AHE)
 stay manual: they are judgment calls or have no free daily feed.
 
+mood_* is how the public feels (surveys and news tone). mkt_* is what CME options imply for the
+policy rate over a 3-month window. That is not the odds of a move at one meeting, so it must not
+be stored under fomc_hike_odds_pct.
+
 kind:
   level   - take the series value as-is
   yoy     - 12-month % change of a monthly index (needs the index 12 months back)
@@ -17,8 +21,8 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Spec:
     metric: str
-    provider: str          # "fred" or "yf"
-    series: str            # FRED series id or yfinance ticker
+    provider: str          # "fred", "yf", or a spreadsheet source in etl/files.py
+    series: str            # FRED series id, yfinance ticker, or the parser's selector
     kind: str              # level | yoy | mom | diff | changes
     freq: str              # D | M | event
     unit: str
@@ -64,6 +68,26 @@ SPECS = [
     Spec("unemployment_pct", "fred", "UNRATE", "level", "M", "pct", "BLS via FRED"),
     Spec("participation_pct", "fred", "CIVPART", "level", "M", "pct", "BLS via FRED"),
     Spec("ahe_yoy_pct", "fred", "CES0500000003", "yoy", "M", "pct", "BLS via FRED"),
+
+    # ---- Crowd mood (regional Fed spreadsheets) ----
+    Spec("mood_infl_exp_1y_pct", "nyfed",
+         "Inflation expectations|Median one-year ahead expected inflation rate",
+         "level", "M", "pct", "NY Fed SCE"),
+    Spec("mood_infl_exp_3y_pct", "nyfed",
+         "Inflation expectations|Median three-year ahead expected inflation rate",
+         "level", "M", "pct", "NY Fed SCE"),
+    Spec("mood_job_loss_prob_pct", "nyfed",
+         "Job separation expectation|Mean probability of losing a job",
+         "level", "M", "pct", "NY Fed SCE", "chance of losing one's job in the next 12 months"),
+    Spec("mood_news_index", "sffed", "News Sentiment", "level", "D", "index",
+         "SF Fed News Sentiment", "weekly reading, dated to the Sunday; above 0 is positive"),
+
+    # ---- Market-implied policy rate (Atlanta Fed, from CME SOFR options) ----
+    Spec("mkt_hike_prob_pct", "atlfed", "next|Prob: hike", "level", "D", "pct",
+         "Atlanta Fed MPT (CME options)"),
+    # Fixed contract, so readings stay comparable with end-2027 forecasts. Add Dec 2028 next year.
+    Spec("mkt_rate_dec2027_pct", "atlfed", "2027-12-15|Rate: mean", "level", "D", "pct",
+         "Atlanta Fed MPT (CME options)"),
 ]
 
 # Series that need extra history to compute (months of lookback beyond the window).

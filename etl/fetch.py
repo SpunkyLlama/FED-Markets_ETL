@@ -1,8 +1,9 @@
-"""Refresh data/market-briefing-data.csv from FRED and Yahoo Finance.
+"""Refresh data/market-briefing-data.csv from FRED, Yahoo Finance and regional Fed spreadsheets.
 
     FRED_API_KEY=... python -m etl.fetch                  # normal run
     python -m etl.fetch --dry-run                          # print what would change
     python -m etl.fetch --lookback-days 400                # first-run backfill
+    python -m etl.fetch --providers nyfed,sffed            # only these sources (no FRED key needed)
 
 Only the metrics in etl/series.py are touched. Everything else in the CSV
 (hike odds, supercore, Hormuz notes, ...) stays manual.
@@ -14,7 +15,7 @@ import os
 import re
 import sys
 
-from . import core
+from . import core, files
 from .series import SPECS, EXTRA_MONTHS
 
 
@@ -48,9 +49,11 @@ def _months_back(date, n):
     return dt.date(t // 12, t % 12 + 1, 1)
 
 
-def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fetch_yf, last_values=None):
+def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fetch_yf, last_values=None,
+            sheets=None, providers=None):
     """Return (observations, errors). `last_stored` = {metric: latest stored obs_date};
-    `last_values` = {metric: value of that latest stored row}."""
+    `last_values` = {metric: value of that latest stored row}. `sheets` fetches the regional Fed
+    spreadsheets (main passes files.fetch_file; None skips them). `providers` limits the run."""
     last_values = last_values or {}
     start_daily = today - dt.timedelta(days=lookback_days)
     start_month = _months_back(today, 6 if lookback_days < 200 else lookback_days // 30 + 1)
@@ -58,6 +61,8 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
     spx_raw = {}
 
     for s in SPECS:
+        if (providers and s.provider not in providers) or (s.provider in files.SOURCES and sheets is None):
+            continue
         try:
             if s.kind in ("yoy", "mom", "diff"):
                 fetch_from = _months_back(start_month, EXTRA_MONTHS[s.kind]).isoformat()
@@ -68,7 +73,15 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
             if s.series == "^GSPC":  # extra history for the YTD calculation
                 fetch_from = min(fetch_from, dt.date(today.year - 1, 12, 15).isoformat())
 
-            pts = fred(s.series, fred_key, fetch_from) if s.provider == "fred" else yf(s.series, fetch_from)
+            notes = {}
+            if s.provider in files.SOURCES:
+                found = sheets(s.provider, s.series, (start_month if s.freq == "M" else start_daily).isoformat())
+                pts = {d: v for d, (v, _) in found.items()}
+                notes = {d: n for d, (_, n) in found.items() if n}
+            elif s.provider == "fred":
+                pts = fred(s.series, fred_key, fetch_from)
+            else:
+                pts = yf(s.series, fetch_from)
             if s.series == "^GSPC":
                 spx_raw = pts
 
@@ -98,7 +111,7 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                     vals = {d: v for d, v in vals.items() if d < today.isoformat()}
 
             for d, v in sorted(vals.items()):
-                obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, s.note, s.revisable_days))
+                obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, notes.get(d, s.note), s.revisable_days))
         except Exception as e:  # one bad series must not sink the run
             errors.append("%s (%s): %s: %s" % (s.metric, s.series, type(e).__name__, redact(e)))
 
@@ -119,10 +132,15 @@ def main(argv=None):
     ap.add_argument("--report", default="data/last_run.json")
     ap.add_argument("--lookback-days", type=int, default=10)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--providers", help="comma-separated subset of: fred,yf," + ",".join(files.SOURCES))
     a = ap.parse_args(argv)
 
+    known = {"fred", "yf", *files.SOURCES}
+    providers = set(a.providers.split(",")) if a.providers else known
+    if providers - known:
+        ap.error("unknown provider: " + ", ".join(sorted(providers - known)))
     key = os.environ.get("FRED_API_KEY")
-    if not key:
+    if not key and "fred" in providers:
         print("FRED_API_KEY is not set", file=sys.stderr)
         return 2
 
@@ -134,7 +152,8 @@ def main(argv=None):
             last_stored[r["metric"]] = r["obs_date"]
             last_values[r["metric"]] = r["value"]
 
-    obs, errors = collect(today, a.lookback_days, key, last_stored, last_values=last_values)
+    obs, errors = collect(today, a.lookback_days, key, last_stored, last_values=last_values,
+                          sheets=files.fetch_file, providers=providers)
     for e in errors:
         print("::warning::fetch failed: " + e)
     if not obs:

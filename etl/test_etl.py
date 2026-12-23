@@ -1,8 +1,9 @@
 """Offline tests: python -m unittest discover -s etl -t . -v"""
 import datetime as dt
+import io
 import unittest
 
-from etl import core, fetch
+from etl import core, fetch, files
 
 
 def row(date, metric, value, quality="verified", freq="D", source="x", note=""):
@@ -30,6 +31,9 @@ class Transforms(unittest.TestCase):
     def test_payrolls_diff(self):
         pts = {"2026-09-01": 159000.0, "2026-10-01": 159165.0}
         self.assertEqual(core.transform_monthly(pts, "diff")["2026-10-01"], 165.0)
+
+    def test_a_value_that_rounds_to_zero_has_no_minus_sign(self):
+        self.assertEqual([core.fmt(v) for v in (-0.0, -0.00001, 0.0, -0.05)], ["0", "0", "0", "-0.05"])
 
     def test_change_points(self):
         d = {"2026-09-15": 3.5, "2026-09-16": 3.75, "2026-09-17": 3.75, "2026-10-28": 3.75}
@@ -221,6 +225,92 @@ class Collect(unittest.TestCase):
         dow = {o.obs_date for o in obs_ if o.metric == "dow_close"}
         self.assertEqual(gold, {"2026-12-07"})
         self.assertEqual(dow, {"2026-12-07", "2026-12-08"})
+
+
+def workbook(sheet, rows):
+    import openpyxl
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = sheet
+    for r in rows:
+        ws.append(r)
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+class Spreadsheets(unittest.TestCase):
+    """Parsers for the regional Fed files, on small workbooks laid out like the real ones."""
+
+    SCE = [["Source: SCE"], ["Inflation expectations"], [],
+           [None, "Median one-year", "Median three-year"],
+           [202609, 3.9027, 3.2503], [202610, 3.9144, 3.2880], ["202611", 3.4896, 3.1878]]
+
+    def mpt(self):
+        def r(d, w, f, v, t="400bps - 425bps"):
+            return [d, dt.datetime.fromisoformat(w), t, f, v]
+        return workbook("DATA", [
+            ["date", "reference_start", "target_range", "field", "value"],
+            r("2026-12-21", "2027-06-16", "Prob: hike", "  86.82"),
+            r("2026-12-21", "2027-03-17", "Prob: hike", "  94.20"),
+            r("2026-12-21", "2026-12-16", "Prob: hike", "  11.00"),   # window already running
+            r("2026-12-21", "2027-03-17", "Prob: cut", "   2.45"),
+            r("2026-12-21", "2027-12-15", "Rate: mean", " 474.96"),
+            r("2026-12-21", "2027-03-17", "Rate: mean", " 462.46"),
+            r("2026-12-01", "2027-03-17", "Prob: hike", "  90.00")])
+
+    def test_nyfed_reads_the_column_by_header_and_dates_to_the_first(self):
+        blob = workbook("Inflation expectations", self.SCE)
+        out = files.parse_nyfed(blob, "Inflation expectations|Median three-year", "2026-10-01")
+        self.assertEqual({d: v for d, (v, _) in out.items()}, {"2026-10-01": 3.3, "2026-11-01": 3.2})
+
+    def test_a_missing_column_or_field_raises_instead_of_reading_another(self):
+        with self.assertRaises(ValueError):
+            files.parse_nyfed(workbook("S", self.SCE), "S|Median five-year", "2026-01-01")
+        with self.assertRaises(ValueError):
+            files.parse_atlfed(self.mpt(), "next|Prob: raise", "2026-01-01")
+        with self.assertRaises(ValueError):
+            files.parse_sffed(workbook("Data", [["date", "Index"]]), "News Sentiment", "2026-01-01")
+
+    def test_sffed_keeps_sundays_only(self):
+        rows = [["date", "News Sentiment"]] + [[dt.datetime(2026, 12, d), d / 100 + 0.001] for d in range(12, 22)]
+        out = files.parse_sffed(workbook("Data", rows), "News Sentiment", "2026-12-14")
+        self.assertEqual({d: v for d, (v, _) in out.items()}, {"2026-12-20": 0.2})
+
+    def test_atlfed_next_window_is_the_first_one_not_yet_started(self):
+        out = files.parse_atlfed(self.mpt(), "next|Prob: hike", "2026-12-15")
+        self.assertEqual(list(out), ["2026-12-21"])
+        value, note = out["2026-12-21"]
+        self.assertEqual(value, 94.2)
+        self.assertIn("from 2027-03-17", note)
+        self.assertIn("4.00-4.25%", note)
+
+    def test_atlfed_fixed_window_rate_is_in_percent(self):
+        out = files.parse_atlfed(self.mpt(), "2027-12-15|Rate: mean", "2026-12-15")
+        self.assertEqual(out["2026-12-21"][0], 4.75)
+
+    def test_collect_carries_values_and_notes_and_survives_a_dead_source(self):
+        def sheets(provider, series, start):
+            if provider == "sffed":
+                raise RuntimeError("403")
+            if provider == "nyfed":
+                return {"2026-11-01": (3.5, "")}
+            return {"2026-12-21": (94.2, "window note")}
+        obs_, errors = fetch.collect(dt.date(2026, 12, 22), 10, None, {}, sheets=sheets,
+                                     providers={"nyfed", "sffed", "atlfed"})
+        by = {o.metric: o for o in obs_}
+        self.assertEqual(by["mood_infl_exp_1y_pct"].obs_date, "2026-11-01")   # month window, not 10 days
+        self.assertEqual(by["mkt_hike_prob_pct"].note, "window note")
+        self.assertIn("next 12 months", by["mood_job_loss_prob_pct"].note)    # falls back to the spec note
+        self.assertEqual(len(errors), 1)
+        self.assertNotIn("mood_news_index", by)
+
+    def test_a_block_page_is_not_parsed_as_a_spreadsheet(self):
+        from unittest import mock
+        page = mock.Mock(content=b"<html>Access Denied</html>")
+        with mock.patch.dict("sys.modules", requests=mock.Mock(get=lambda *a, **k: page)):
+            with self.assertRaisesRegex(ValueError, "not a spreadsheet"):
+                files._download("https://example.test/a.xlsx")
 
 
 if __name__ == "__main__":
