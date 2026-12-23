@@ -12,6 +12,7 @@ offline tests, then `python -m etl.fetch`, then commits the CSV if anything chan
 |-------|------|
 | `etl/series.py` | Which metric comes from which source |
 | `etl/fetch.py` | Network fetch (FRED, Yahoo Finance) and the CLI |
+| `etl/files.py` | Regional Fed spreadsheets: crowd mood and market-implied rates |
 | `etl/core.py` | CSV I/O, YoY/MoM transforms, reconciliation (no network) |
 | `etl/test_etl.py` | Offline tests |
 | `data/last_run.json` | Counts of rows added / revised / corrected, plus any conflicts |
@@ -38,7 +39,35 @@ Run locally:
 pip install -r requirements.txt
 python -m unittest discover -s etl -t . -v
 FRED_API_KEY=... python -m etl.fetch --dry-run
+python -m etl.fetch --providers nyfed,sffed,atlfed --dry-run   # no FRED key needed
 ```
+
+## Crowd mood and market-implied rates
+
+| Metric | Source | Frequency |
+|--------|--------|-----------|
+| `mood_infl_exp_1y_pct`, `mood_infl_exp_3y_pct` | NY Fed consumer survey: median expected inflation | Monthly |
+| `mood_job_loss_prob_pct` | NY Fed consumer survey: average chance of losing one's job within 12 months | Monthly |
+| `mood_news_index` | SF Fed news sentiment, Sunday reading; above 0 is positive | Weekly |
+| `mkt_hike_prob_pct` | Atlanta Fed: chance the average rate is above today's target range, over the first 3-month window that has not started | Daily |
+| `mkt_rate_dec2027_pct` | Atlanta Fed: expected average rate over the 3 months from Dec 15, 2027 | Daily |
+
+- `mkt_hike_prob_pct` is **not** the odds of a hike at the next meeting (`fomc_hike_odds_pct`). Its
+  window rolls each quarter and its baseline moves with each Fed decision, so compare two readings
+  only when their notes name the same window and range.
+- If a source changes its file layout, the metric shows up under `errors` in `last_run.json`.
+
+### Credits
+
+- Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The
+  SCE data are available without charge at <http://www.newyorkfed.org/microeconomics/sce> and may be
+  used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis
+  and interpretation of Survey of Consumer Expectations data.
+- Source: Federal Reserve Bank of San Francisco, Daily News Sentiment Index; Shapiro, Sudhof and
+  Wilson (2020), "Measuring News Sentiment."
+- Source: Federal Reserve Bank of Atlanta, Market Probability Tracker, which uses CME Group market
+  data with CME's permission. Personal and educational use only; not an official forecast of the
+  Atlanta Fed or the FOMC.
 
 ## Not automated (stays in the manual "update report" flow)
 

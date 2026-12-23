@@ -33,7 +33,8 @@ class Report:
 
 # ---------- formatting / comparison ----------
 def fmt(v):
-    return ("%.4f" % v).rstrip("0").rstrip(".")
+    s = ("%.4f" % v).rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
 
 
 def same(a, b):
