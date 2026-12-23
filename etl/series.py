@@ -30,14 +30,15 @@ class Spec:
     note: str = ""
     revisable_days: int = 0     # same-source daily values may be updated in place for this many days
     settled_only: bool = False  # drop today's bar: the series trades through the run, so it is partial
+    us_close: bool = False      # drop a day's bar until the US stock market has closed that day
 
 
 SPECS = [
     # ---- Daily markets (yfinance) ----
-    Spec("spx_close", "yf", "^GSPC", "level", "D", "index", "Yahoo Finance"),
-    Spec("nasdaq_close", "yf", "^IXIC", "level", "D", "index", "Yahoo Finance"),
-    Spec("dow_close", "yf", "^DJI", "level", "D", "index", "Yahoo Finance"),
-    Spec("rut_close", "yf", "^RUT", "level", "D", "index", "Yahoo Finance"),
+    Spec("spx_close", "yf", "^GSPC", "level", "D", "index", "Yahoo Finance", us_close=True),
+    Spec("nasdaq_close", "yf", "^IXIC", "level", "D", "index", "Yahoo Finance", us_close=True),
+    Spec("dow_close", "yf", "^DJI", "level", "D", "index", "Yahoo Finance", us_close=True),
+    Spec("rut_close", "yf", "^RUT", "level", "D", "index", "Yahoo Finance", us_close=True),
     Spec("gold_usd", "yf", "GC=F", "level", "D", "usd_oz", "Yahoo Finance",
          "front-month COMEX futures settle, not London spot", settled_only=True, revisable_days=7),
 

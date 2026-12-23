@@ -144,6 +144,39 @@ class Redaction(unittest.TestCase):
         self.assertFalse(any("SECRET123" in e for e in errors))
 
 
+class UnfinishedSession(unittest.TestCase):
+    BARS = {"2025-12-31": 100.0, "2026-12-22": 110.0, "2026-12-23": 120.0}
+
+    def collect(self, now):
+        obs_, errors = fetch.collect(now.date(), 10, None, {}, yf=lambda t, s: self.BARS,
+                                     providers={"yf"}, now=now)
+        self.assertEqual(errors, [])
+        return {(o.metric, o.obs_date): o.value for o in obs_}
+
+    def test_midsession_run_skips_todays_index_bar(self):
+        got = self.collect(dt.datetime(2026, 12, 23, 14, 43, tzinfo=dt.timezone.utc))   # 09:43 New York
+        for m in ("spx_close", "nasdaq_close", "dow_close", "rut_close"):
+            self.assertIn((m, "2026-12-22"), got)
+            self.assertNotIn((m, "2026-12-23"), got)
+        self.assertEqual(got[("spx_ytd_pct", "2026-12-22")], 10.0)
+        self.assertNotIn(("spx_ytd_pct", "2026-12-23"), got)
+
+    def test_scheduled_run_keeps_todays_close(self):
+        for now in (dt.datetime(2026, 12, 23, 22, 30, tzinfo=dt.timezone.utc),
+                    dt.datetime(2026, 12, 24, 2, 46, tzinfo=dt.timezone.utc)):   # GitHub often starts late
+            got = self.collect(now)
+            self.assertEqual(got[("spx_close", "2026-12-23")], 120.0)
+            self.assertEqual(got[("spx_ytd_pct", "2026-12-23")], 20.0)
+
+    def test_cutoff_follows_daylight_saving(self):
+        def last(*a):
+            return fetch.last_us_close(dt.datetime(*a, tzinfo=dt.timezone.utc)).isoformat()
+        self.assertEqual(last(2026, 7, 15, 20, 29), "2026-07-14")    # 16:29 in summer
+        self.assertEqual(last(2026, 7, 15, 20, 30), "2026-07-15")
+        self.assertEqual(last(2026, 12, 23, 21, 29), "2026-12-22")   # 16:29 in winter
+        self.assertEqual(last(2026, 12, 23, 21, 30), "2026-12-23")
+
+
 class Collect(unittest.TestCase):
     """Drive collect() with fake fetchers: no network."""
 

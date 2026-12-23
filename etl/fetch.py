@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+from zoneinfo import ZoneInfo
 
 from . import core, files
 from .series import SPECS, EXTRA_MONTHS
@@ -53,11 +54,20 @@ def _months_back(date, n):
     return dt.date(t // 12, t % 12 + 1, 1)
 
 
+def last_us_close(now):
+    """Date of the latest finished US stock session day at `now` (timezone-aware). The market closes at
+    16:00 New York time; 30 minutes are added for the closing prices to reach Yahoo. Weekends and
+    holidays need no care: they have no bar to keep or drop."""
+    ny = now.astimezone(ZoneInfo("America/New_York"))
+    return ny.date() if ny.time() >= dt.time(16, 30) else ny.date() - dt.timedelta(days=1)
+
+
 def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fetch_yf, last_values=None,
-            sheets=None, providers=None):
+            sheets=None, providers=None, now=None):
     """Return (observations, errors). `last_stored` = {metric: latest stored obs_date};
     `last_values` = {metric: value of that latest stored row}. `sheets` fetches the regional Fed
-    spreadsheets (main passes files.fetch_file; None skips them). `providers` limits the run."""
+    spreadsheets (main passes files.fetch_file; None skips them). `providers` limits the run.
+    `now` is used to drop stock index bars from an unfinished session (main passes it; None keeps all)."""
     last_values = last_values or {}
     start_daily = today - dt.timedelta(days=lookback_days)
     start_month = _months_back(today, 6 if lookback_days < 200 else lookback_days // 30 + 1)
@@ -86,6 +96,9 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                 pts = fred(s.series, fred_key, fetch_from)
             else:
                 pts = yf(s.series, fetch_from)
+            if s.us_close and now is not None:   # before spx_raw, so the YTD figure is covered too
+                cutoff = last_us_close(now).isoformat()
+                pts = {d: v for d, v in pts.items() if d <= cutoff}
             if s.series == "^GSPC":
                 spx_raw = pts
 
@@ -148,7 +161,8 @@ def main(argv=None):
         print("FRED_API_KEY is not set", file=sys.stderr)
         return 2
 
-    today = dt.date.today()
+    now = dt.datetime.now(dt.timezone.utc)
+    today = now.date()
     rows = core.load_csv(a.csv)
     last_stored, last_values = {}, {}
     for r in rows:
@@ -157,7 +171,7 @@ def main(argv=None):
             last_values[r["metric"]] = r["value"]
 
     obs, errors = collect(today, a.lookback_days, key, last_stored, last_values=last_values,
-                          sheets=files.fetch_file, providers=providers)
+                          sheets=files.fetch_file, providers=providers, now=now)
     for e in errors:
         print("::warning::fetch failed: " + e)
     if not obs:
