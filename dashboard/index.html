@@ -114,7 +114,7 @@
 .mb-views .mb-view:first-child { padding-top: 0; }
 .mb-views .mb-view:last-child { border-bottom: 0; padding-bottom: 0; }
 .mb td.r .sub, #forecasters th.r { white-space: nowrap; }
-.mb th .mb-pill { display: inline-block; vertical-align: 2px; white-space: nowrap; }
+.mb th .mb-pill, .mb li .mb-pill { display: inline-block; vertical-align: 2px; white-space: nowrap; }
 .mb-view .mb-chip { align-self: flex-start; }
 .mb a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .mb a:focus-visible { outline: 2px solid var(--mb-accent); outline-offset: 2px; border-radius: 2px; }
@@ -285,7 +285,7 @@
         <li><b>The disinflation story is borrowing from oil.</b> Warsh tied lower inflation compensation to falling energy prices while tanker attacks in Hormuz intensified in early December. If Brent re-prices, the market measures he cites reverse first.</li>
       </ul>
     </div>
-    <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Next: November CPI Dec 10 · BOJ Dec 17–18 · minutes of this meeting ~Dec 30 · next FOMC Jan 26–27, 2027 (no projections). Sources: federalreserve.gov statement and implementation note (Dec 9), projection materials (Table 1, Figure 2), and the preliminary transcript of Chairman Warsh's press conference opening statement.</p>
+    <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Since the meeting: November CPI matched forecasts (Dec 10), and the Bank of Japan raised its rate to 1.5% (Dec 18). Next: minutes of this meeting due Dec 30, three weeks after the decision · next FOMC Jan 26–27, 2027 (no projections). Sources: federalreserve.gov statement and implementation note (Dec 9), projection materials (Table 1, Figure 2), and the preliminary transcript of Chairman Warsh's press conference opening statement.</p>
   </section>
 
   <section class="mb-panel" id="markets" role="tabpanel" aria-labelledby="tab-markets" hidden>
@@ -385,8 +385,14 @@
       <div class="mb-card" id="hormuz">
         <h3>Iran / Strait of Hormuz</h3>
         <div data-draw="hormuz" style="margin-top:8px">—</div>
-        <p style="margin-top:8px">Dec 4–5: Iran's IRGC said five oil tankers caught fire in the strait and reissued its warning to ships using unapproved routes (Al Jazeera). Nov 27: the Joint Maritime Information Center counted 17 tankers struck since Nov 1 (Khaleej Times). The US blockade remains in force.</p>
-        <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Tanker incidents, blockade status and talks are not stored in the data. The oil and gasoline prices above are what the data can show; the news itself needs a manual update.</p>
+        <p class="mb-sub" style="margin-top:4px">These stored prices lag by about a week and may miss the latest move.</p>
+        <ul style="margin:8px 0 0 1.1em;padding:0">
+          <li><b>Oil has rebounded.</b> Brent futures reportedly <a href="https://www.oilandgasmiddleeast.com/news/brent-crude-93-90-tanker-attacks">settled at $93.90 on Dec 22</a> as tanker attacks spread, after a mid-December slide on <a href="https://finance.yahoo.com/markets/article/oil-prices-tank-5-to-lowest-level-since-august-153606999.html">hopes the war would ease</a>. <span class="mb-pill">search summary</span></li>
+          <li><b>Attacks continue.</b> The shipping-security center JMIC rates the strait "severe" and counted <a href="https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf">12 vessels struck there since Dec 1</a> as of its Dec 20 bulletin. Two more were <a href="https://www.ibtimes.com.au/us-iran-war-strait-hormuz-shipping-crisis-1881636">reported hit on Dec 20</a>. <span class="mb-pill">search summary</span></li>
+          <li><b>No end in sight.</b> The US blockade is <a href="https://timesofisrael.com/liveblog_entry/us-military-says-it-disabled-commercial-vessel-in-gulf-of-oman-attempting-to-breach-blockade">still being enforced</a>, and Secretary of State Rubio says the war is <a href="https://www.yahoo.com/news/world/articles/clashes-strait-hormuz-continue-rubio-141041507.html">not close to ending</a>, though talks go on. <span class="mb-pill">search summary</span></li>
+          <li><b>Supply:</b> the US Energy Information Administration put <a href="https://www.eia.gov/outlooks/steo/report/global_oil.php">Middle East output losses</a> at 3.2 million barrels a day in November, up from 1.8 million in October. Its Dec 8 outlook, finished Dec 3, still has Brent averaging $85 in 2027.</li>
+        </ul>
+        <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">News written by hand on Dec 23; it does not redraw from the data. "Search summary" means we have not read the page itself. Estimates of how much traffic still gets through disagree too widely to quote.</p>
       </div>
       <div class="mb-card" id="carry">
         <h3>Yen carry trade</h3>
@@ -669,7 +675,7 @@ dash.draw('cell', (el) => {
     } else if (a === 'brent') {
       const r = l.brent_usd, age = Math.round((Date.parse(f.max_date) - Date.parse(r.obs_date)) / 864e5);
       box.append(h('div', { class: 'mb-kv' }, lm(r, 'value', FMT.usd2(r.value))), delta(r, 'pct', null),
-        h('div', { class: 'mb-sub' }, age > 7 ? 'Stale: ' + age + ' days older than the newest data. ' : '', r.note), asofLine(r));
+        h('div', { class: 'mb-sub' }, age > 5 ? 'Stale: ' + age + ' days older than the newest data. ' : '', r.note), asofLine(r));
     }
     el.replaceChildren(box);
   }
