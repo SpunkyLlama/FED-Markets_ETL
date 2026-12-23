@@ -1,13 +1,14 @@
 # Dashboard
 
 `index.html` is the source of the Market Briefing dashboard, published as a Claude Artifact
-(type "Data"). The Artifact reads a copy of `../data/market-briefing-data.csv` that is attached
-to it, and parses and computes everything in the page: no network calls.
+(type "Data"). The Artifact reads attached copies of `../data/market-briefing-data.csv` (dataset
+`briefing`) and `../data/policy-views.csv` (dataset `policy`), and parses and computes everything in
+the page: no network calls.
 
 ## Refreshing
 
 An Artifact page cannot fetch from GitHub, so it does not update on its own. After the weekday
-Actions job commits new data, the attached CSV must be re-uploaded to the Artifact (say
+Actions job commits new data, the attached CSVs must be re-uploaded to the Artifact (say
 "update report" in a Claude session). The page then redraws from the new file.
 
 ## Notes
@@ -18,3 +19,9 @@ Actions job commits new data, the attached CSV must be re-uploaded to the Artifa
   corrections box automatically.
 - Design spec was not available when this was built; layout follows `briefing_session_handoff.md`.
   Reconcile against `market-briefing-design-spec.md` when it is attached.
+- **Mood & views tab.** "Does the mood match the data?" compares the change in the NY Fed survey with
+  the change in the official figure for the same month (`mood_vs_data` calc). Moves under 1 point
+  (jobs) or 0.2 (inflation) are noise; only opposite moves count as disagreement, and only then does
+  a line appear in The read. Research views drop off 90 days after they were published, counted from
+  the newest market data.
+- The NY Fed credit line under that tab is a licence condition. Keep it while `mood_*` series show.

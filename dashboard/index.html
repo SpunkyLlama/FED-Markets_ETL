@@ -102,6 +102,22 @@
 .mb footer { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
 .mb-read { display: flex; flex-direction: column; gap: var(--cds-gap-md); max-width: 74ch; font-size: var(--cds-font-size-body); }
 .mb-read p { padding-left: 14px; border-left: 2px solid var(--color-border-line); }
+/* mood & views */
+.mb-stack { display: flex; flex-direction: column; gap: var(--cds-gap-lg); min-width: 0; }
+.mb-chart.sm { min-height: 180px; }
+.mb td .sub, .mb th .sub { display: block; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.mb-check { display: flex; flex-direction: column; gap: var(--cds-gap-md); margin-top: 8px; }
+.mb-check p + p { margin-top: 4px; }
+.mb-view { display: flex; flex-direction: column; gap: 8px; }
+.mb-views { display: flex; flex-direction: column; }
+.mb-views .mb-view { padding: 12px 0; border-bottom: 1px solid var(--color-border-line); }
+.mb-views .mb-view:first-child { padding-top: 0; }
+.mb-views .mb-view:last-child { border-bottom: 0; padding-bottom: 0; }
+.mb td.r .sub, #forecasters th.r { white-space: nowrap; }
+.mb th .mb-pill { display: inline-block; vertical-align: 2px; white-space: nowrap; }
+.mb-view .mb-chip { align-self: flex-start; }
+.mb a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.mb a:focus-visible { outline: 2px solid var(--mb-accent); outline-offset: 2px; border-radius: 2px; }
 @media (max-width: 520px) { .mb-kv { font-size: 26px; } .mb-tk { padding: 0 12px; } }
 @media print { .mb-tabs { display: none; } .mb-tape { -webkit-mask-image: none; mask-image: none; flex-wrap: wrap; row-gap: 8px; } }
 </style>
@@ -135,6 +151,7 @@
     <button class="mb-tab" role="tab" id="tab-markets" aria-controls="markets" aria-selected="false" tabindex="-1">Markets</button>
     <button class="mb-tab" role="tab" id="tab-macro" aria-controls="macro" aria-selected="false" tabindex="-1">Inflation &amp; jobs</button>
     <button class="mb-tab" role="tab" id="tab-risks" aria-controls="risk" aria-selected="false" tabindex="-1">Risks</button>
+    <button class="mb-tab" role="tab" id="tab-views" aria-controls="views" aria-selected="false" tabindex="-1">Mood &amp; views</button>
   </nav>
 
   <section class="mb-panel" id="read" role="tabpanel" aria-labelledby="tab-read">
@@ -340,7 +357,8 @@
       <div class="mb-tw"><table><thead><tr><th>Item</th><th class="r">Latest</th><th>As of</th></tr></thead><tbody>
         <tr><th scope="row">Target range, lower</th><td class="r" data-draw="cell" data-spec="val:fed_funds_lower_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:fed_funds_lower_pct"></td></tr>
         <tr><th scope="row">Target range, upper</th><td class="r" data-draw="cell" data-spec="val:fed_funds_upper_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:fed_funds_upper_pct"></td></tr>
-        <tr><th scope="row">Dec 8–9 hike odds (latest stored reading)</th><td class="r" data-draw="cell" data-spec="val:fomc_hike_odds_pct:pct0"></td><td class="nt" data-draw="cell" data-spec="asof:fomc_hike_odds_pct"></td></tr>
+        <tr><th scope="row">Chance the rate averages above today's range (options)</th><td class="r" data-draw="cell" data-spec="val:mkt_hike_prob_pct:pct0"></td><td class="nt" data-draw="cell" data-spec="note:mkt_hike_prob_pct"></td></tr>
+        <tr><th scope="row">Expected rate, late 2027 (options)</th><td class="r" data-draw="cell" data-spec="val:mkt_rate_dec2027_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="note:mkt_rate_dec2027_pct"></td></tr>
         <tr><th scope="row">BOJ policy rate</th><td class="r" data-draw="cell" data-spec="val:boj_rate_pct:pct2"></td><td class="nt" data-draw="cell" data-spec="asof:boj_rate_pct"></td></tr>
       </tbody></table></div>
       <p style="margin-top:10px;font-size:var(--cds-font-size-caption)" class="muted" data-draw="fednote">—</p>
@@ -385,6 +403,62 @@
   </div>
   </section>
 
+  <section class="mb-panel" id="views" role="tabpanel" aria-labelledby="tab-views" hidden>
+    <div class="mb-cols">
+      <div class="mb-stack">
+        <div class="mb-card" id="mood">
+          <h2 id="mood-h">Crowd mood</h2>
+          <div class="mb-tw"><table><thead><tr><th>What people say</th><th class="r">Latest</th><th class="r">Change</th></tr></thead><tbody>
+            <tr><th scope="row">Expected inflation, next year<span class="sub" data-draw="cell" data-spec="asof:mood_infl_exp_1y_pct"></span></th><td class="r" data-draw="cell" data-spec="val:mood_infl_exp_1y_pct:pct1"></td><td class="r" data-draw="cell" data-spec="chg:mood_infl_exp_1y_pct:1"></td></tr>
+            <tr><th scope="row">Expected inflation, three years out<span class="sub" data-draw="cell" data-spec="asof:mood_infl_exp_3y_pct"></span></th><td class="r" data-draw="cell" data-spec="val:mood_infl_exp_3y_pct:pct1"></td><td class="r" data-draw="cell" data-spec="chg:mood_infl_exp_3y_pct:1"></td></tr>
+            <tr><th scope="row">Chance of losing your job within a year<span class="sub" data-draw="cell" data-spec="asof:mood_job_loss_prob_pct"></span></th><td class="r" data-draw="cell" data-spec="val:mood_job_loss_prob_pct:pct1"></td><td class="r" data-draw="cell" data-spec="chg:mood_job_loss_prob_pct:1"></td></tr>
+            <tr><th scope="row">Tone of economic news (above 0 is positive)<span class="sub" data-draw="cell" data-spec="asof:mood_news_index"></span></th><td class="r" data-draw="cell" data-spec="val:mood_news_index:idx"></td><td class="r" data-draw="cell" data-spec="chg:mood_news_index:2"></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="mb-card" id="moodcheck">
+          <h2 id="moodcheck-h">Does the mood match the data?</h2>
+          <div class="mb-check" data-draw="moodcheck">—</div>
+          <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:10px">Compares the monthly change in the survey with the change in the official figure for the same month. Survey moves under 1 point on jobs or 0.2 on inflation count as noise, and only opposite moves count as disagreement. Those rules are ours.</p>
+        </div>
+        <div class="mb-card" id="mood-infl">
+          <h2 id="mood-infl-h">Expected inflation</h2>
+          <div class="mb-chart sm" data-draw="chart-mood-infl" data-source="briefing">—</div>
+        </div>
+        <div class="mb-card" id="mood-jobs">
+          <h2 id="mood-jobs-h">Chance of losing your job</h2>
+          <div class="mb-chart sm" data-draw="chart-mood-jobs" data-source="briefing">—</div>
+        </div>
+        <div class="mb-card" id="mood-news">
+          <h2 id="mood-news-h">Tone of economic news</h2>
+          <div class="mb-chart sm" data-draw="chart-mood-news" data-source="briefing">—</div>
+        </div>
+      </div>
+      <div class="mb-stack">
+        <div class="mb-card" id="ratepath">
+          <h2 id="ratepath-h">Where the Fed's rate is headed in 2027</h2>
+          <div class="mb-chart sm" data-draw="chart-ratepath" data-source="views latest">—</div>
+          <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">The shaded band is today's target range. The options figure is an average over three months and can include a premium for risk, so read small gaps between rows as noise.</p>
+        </div>
+        <div class="mb-card" id="forecasters">
+          <h2 id="forecasters-h">What forecasters expect</h2>
+          <div class="mb-tw"><table><thead><tr><th>Who</th><th class="r">Fed rate</th><th class="r">Inflation</th></tr></thead><tbody data-draw="forecasters"></tbody></table></div>
+          <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Inflation is core PCE, except the IMF's: the coverage we saw does not say which measure it is. "Search summary" means the site blocks automated reading, so we have not checked the figure on the source's own page.</p>
+        </div>
+        <div class="mb-card" id="researchers">
+          <h2 id="researchers-h">What researchers say</h2>
+          <div class="mb-views" data-draw="researchers"></div>
+          <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:10px">One view each from four fixed groups: the Peterson Institute (PIIE), Brookings, the left-leaning Economic Policy Institute (EPI) and the right-leaning American Enterprise Institute (AEI). Each is the group's newest piece that takes a position on rates, in our words, and drops off after 90 days.</p>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>Sources and credits</summary>
+      <p style="margin-top:6px">Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at <a href="https://www.newyorkfed.org/microeconomics/sce">newyorkfed.org/microeconomics/sce</a> and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.</p>
+      <p style="margin-top:6px">News tone: Federal Reserve Bank of San Francisco, Daily News Sentiment Index; Shapiro, Sudhof and Wilson (2020), "Measuring News Sentiment."</p>
+      <p style="margin-top:6px">Options figures: Federal Reserve Bank of Atlanta, Market Probability Tracker, which uses CME Group market data with CME's permission. Personal and educational use only; not an official forecast of the Atlanta Fed or the FOMC.</p>
+    </details>
+  </section>
+
     <footer>
     <details>
       <summary>What the data does not hold yet</summary>
@@ -398,7 +472,7 @@
 <script>
 const P = d3.utcParse('%Y-%m-%d'), FD = d3.utcFormat('%b %-d'), FM = d3.utcFormat('%b');
 const FMT = {
-  n2: d3.format(',.2~f'), pct0: (v) => d3.format(',.0f')(v) + '%', pct1: (v) => d3.format('.1f')(v) + '%',
+  n2: d3.format(',.2~f'), idx: (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2), pct0: (v) => d3.format(',.0f')(v) + '%', pct1: (v) => d3.format('.1f')(v) + '%',
   pct2: (v) => d3.format('.2f')(v) + '%', usd0: (v) => '$' + d3.format(',.0f')(v), usd2: (v) => '$' + d3.format(',.2f')(v),
   k: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format(',.0f')(Math.abs(v)) + 'k'
 };
@@ -484,6 +558,39 @@ dash.calc('facts', {
   }
 });
 
+dash.calc('views', {
+  inputs: ['policy', 'briefing'],
+  title: 'Current policy views',
+  description: 'The newest set of figures from each forecaster, and the newest view from each research group if it is no more than 90 days older than the newest market data.',
+  fn: (policy, briefing) => {
+    const today = briefing.map((r) => r.obs_date).sort().pop() || '', newest = {};
+    for (const r of policy) if (!newest[r.institution] || r.as_of > newest[r.institution]) newest[r.institution] = r.as_of;
+    return policy.filter((r) => r.as_of === newest[r.institution]
+        && !(r.group === 'research' && (Date.parse(today) - Date.parse(r.as_of)) / 864e5 > 90))
+      .map((r, i) => ({ ...r, id: 'v' + i, value: r.value == null || r.value === '' ? null : Number(r.value) }));
+  }
+});
+
+dash.calc('mood_vs_data', {
+  inputs: ['briefing'],
+  title: 'Crowd mood against the data',
+  description: 'Change in the survey answer against the change in the official figure for the same month, each from the reading stored before it.',
+  fn: (briefing) => {
+    const get = (m) => briefing.filter((r) => r.metric === m).sort((a, b) => (a.obs_date < b.obs_date ? -1 : 1));
+    const pair = (id, crowdMetric, dataMetric, cutoff) => {
+      const c = get(crowdMetric), n = c.length, d = get(dataMetric);
+      if (n < 2) return null;
+      const C = c[n - 1], i = d.findIndex((r) => r.obs_date === C.obs_date), D = i > 0 ? d[i] : null, change = +(C.value - c[n - 2].value).toFixed(2);
+      const o = { id, month: C.obs_date, crowd: C.value, crowd_change: change, crowd_from: c[n - 2].obs_date, crowd_high: n > 6 && C.value > Math.max(...c.slice(0, -1).map((r) => r.value)), months: n,
+        data: D ? D.value : null, data_change: D ? +(D.value - d[i - 1].value).toFixed(2) : null, data_prior: D ? d[i - 1].value : null, data_from: D ? d[i - 1].obs_date : null };
+      // Up is bad for both measures: a rising answer means a more worried crowd.
+      o.verdict = !D ? 'waiting' : Math.abs(change) < cutoff ? 'quiet' : o.data_change === 0 ? 'flat' : (change > 0) === (o.data_change > 0) ? 'match' : change > 0 ? 'more worried' : 'more hopeful';
+      return o;
+    };
+    return [pair('jobs', 'mood_job_loss_prob_pct', 'unemployment_pct', 1), pair('inflation', 'mood_infl_exp_1y_pct', 'cpi_yoy_pct', 0.2)].filter(Boolean);
+  }
+});
+
 function ready() { return ['briefing', 'latest', 'facts'].every((id) => dash.data(id).status === 'ok'); }
 function L() { const m = {}; for (const r of dash.data('latest').data) m[r.metric] = r; return m; }
 function F() { return dash.data('facts').data[0] || {}; }
@@ -508,6 +615,10 @@ function delta(r, mode, good) {
   const txt = mode === 'pct' ? signed(r.change_pct, 1) + '%' : mode === 'bp' ? signed(r.change * 100, 0) + ' bp' : signed(r.change, 1) + ' pp';
   return h('div', { class: 'mb-d ' + cls }, arrow, lm(r, mode === 'pct' ? 'change_pct' : 'change', txt), ' vs ' + (r.freq === 'M' ? FM(P(r.ref_date)) : FD(P(r.ref_date))));
 }
+function optionsLine(l) {
+  const r = l.mkt_hike_prob_pct, m = r && /from (\d{4}-\d{2}-\d{2})/.exec(r.note || '');
+  return m ? [' Options put a ', lm(r, 'value', FMT.pct0(r.value)), ' chance on the rate averaging above today\'s range in the three months from ' + FD(P(m[1])) + ' (' + FD(P(r.obs_date)) + ').'] : [];
+}
 function asofLine(r) { return h('div', { class: 'mb-asof' }, 'as of ' + mo(r), pill(r)); }
 
 dash.draw('cell', (el) => {
@@ -517,6 +628,9 @@ dash.draw('cell', (el) => {
   if (kind === 'val') {
     const r = l[a]; if (!r) { el.replaceChildren('—'); return; }
     el.replaceChildren(lm(r, 'value', b === 'k' ? signed(r.value, 0) : FMT[b](r.value)), b === 'k' ? 'k' : '', pill(r) ? ' ' : '', pill(r) || '');
+  } else if (kind === 'chg') {
+    const r = l[a]; if (!r || r.change == null) { el.replaceChildren('—'); return; }
+    el.replaceChildren(r.change === 0 ? 'none' : lm(r, 'change', signed(r.change, +b)), h('span', { class: 'sub' }, 'from ' + mo({ freq: r.freq, obs_date: r.ref_date })));
   } else if (kind === 'asof') {
     const r = l[a]; el.replaceChildren(r ? mo(r) : '—');
   } else if (kind === 'note') {
@@ -539,7 +653,7 @@ dash.draw('cell', (el) => {
           : h('div', { class: 'mb-d flat' }, 'Held ' + FD(P(lo.obs_date)) + ' · last move ' + signed(mv * 100, 0) + ' bp on ' + FD(P(lo.last_change_date))),
         od.obs_date > lo.obs_date
           ? h('div', { class: 'mb-sub' }, 'Next-meeting hike odds ', lm(od, 'value', FMT.pct0(od.value)), ' (' + FD(P(od.obs_date)) + ')')
-          : h('div', { class: 'mb-sub' }, 'Next meeting Jan 26–27, 2027. Odds for it are not stored yet.'), asofLine(lo));
+          : h('div', { class: 'mb-sub' }, 'Next meeting Jan 26–27, 2027; no odds stored for it.', optionsLine(l)), asofLine(lo));
     } else if (a === 'cpi') {
       const r = l.cpi_yoy_pct, c = l.core_cpi_yoy_pct, m = l.cpi_mom_pct, cm = l.core_cpi_mom_pct;
       box.append(h('div', { class: 'mb-kv' }, lm(r, 'value', FMT.pct1(r.value))), delta(r, 'pp', 'down'),
@@ -586,7 +700,7 @@ dash.draw('read', (el) => {
   const hot = rated.some((r) => r.value > cons(r));
   const day = f.spx_day_pct, big = day != null && day <= -1.5;
   const cpiMo = FM(P(cm.obs_date));
-  const p1 = h('p', {}, h('b', {}, inLine ? 'CPI matched the forecast; stocks fell anyway. ' : hot ? 'CPI ran hot. ' : 'CPI is in. '),
+  const p1 = h('p', {}, h('b', {}, inLine ? (big ? 'CPI matched the forecast; stocks fell anyway. ' : 'CPI matched the forecast. ') : hot ? 'CPI ran hot. ' : 'CPI is in. '),
     cpiMo + ' CPI: headline ', lm(cy, 'value', FMT.pct1(cy.value)), ' over the year and ', lm(ch, 'value', FMT.pct1(ch.value)), ' on the month; core ', lm(cm, 'value', FMT.pct1(cm.value)), ' on the month',
     inLine ? ', each at the consensus.' : '.',
     big ? [' The S&P 500 ' + (inLine ? 'still ' : '') + 'dropped on ' + FD(P(f.spx_day_date)) + ': ', mk(signed(day, 1) + '%', 'facts', 'spx_day_pct', null), ' to ', lm(s, 'value', d3.format(',.2f')(s.value)), ', ',
@@ -600,12 +714,63 @@ dash.draw('read', (el) => {
   const p2 = h('p', {}, h('b', {}, cm.value < 0.3 && cc.change > 0 ? 'Core cooled on the month and rose on the year. ' : 'Core inflation. '),
     'Core rose ', lm(cm, 'value', FMT.pct1(cm.value)), ' in ' + cpiMo + (run > 1 ? ' after ' + (['', '', 'two', 'three', 'four', 'five'][run] || run) + ' straight months at 0.3% or more' : '') + '. Over the year it is ', lm(cc, 'value', FMT.pct1(cc.value)),
     cc.ref_value != null ? [', up from ', mk(FMT.pct1(cc.ref_value), 'briefing', 'value', 'metric=core_cpi_yoy_pct&obs_date=' + cc.ref_date), ' in ' + FM(P(cc.ref_date))] : [], '.',
-    base ? ' Part of that rise is arithmetic: BLS collected no October 2025 prices, which held down last November\'s base. The monthly trend is the cleaner read, and it eased.' : '');
+    base ? ' Part of that rise is arithmetic: BLS collected no October 2025 prices, which held down last November\'s base. The monthly figure is the cleaner read, and it eased.' : '',
+    base ? [' But it is one month, and not everyone is reassured: ', h('a', { href: 'https://robinjbrooks.substack.com/p/hot-cpi-adds-fuel-to-the-hawkish' }, 'Robin Brooks'), ', who opposes the hikes, says his own gauge of underlying services prices spiked, though he blames oil.'] : '');
   const gap = f.ust_peak - u.value;
   const p3 = gap > 0.2
-    ? h('p', {}, h('b', {}, 'Bonds still are not buying a long hiking cycle. '), 'The 10-yr is ', lm(u, 'value', FMT.pct2(u.value)), ' (' + FD(P(u.obs_date)) + ') against a ', mk(FMT.pct2(f.ust_peak), 'facts', 'ust_peak', null), ' peak on ' + FD(P(f.ust_peak_date)) + ', ' + Math.round(gap * 100) + ' bp lower, after a hike and higher 2027 dots. A falling long yield into tightening reads as growth worry' + (big ? ', and so does a ' + Math.round(Math.abs(day)) + '% equity drop on an in-line CPI.' : '.') + (u.quality === 'verified' ? '' : ' That yield is a single-source figure, so treat the gap as a lead, not a fact.'))
+    ? h('p', {}, h('b', {}, 'Bonds still are not buying a long hiking cycle. '), 'The 10-yr is ', lm(u, 'value', FMT.pct2(u.value)), ' (' + FD(P(u.obs_date)) + ') against a ', mk(FMT.pct2(f.ust_peak), 'facts', 'ust_peak', null), ' peak on ' + FD(P(f.ust_peak_date)) + ', ' + Math.round(gap * 100) + ' bp lower, after a hike and higher 2027 dots.' + (u.change > 0.05 ? ' But the gap is closing: the yield is up ' + Math.round(u.change * 100) + ' bp since ' + FD(P(u.ref_date)) + '.' : ' A falling long yield into tightening reads as growth worry' + (big ? ', and so does a ' + Math.round(Math.abs(day)) + '% equity drop on an in-line CPI.' : '.')) + (u.quality === 'verified' ? '' : ' That yield is a single-source figure, so treat the gap as a lead, not a fact.'))
     : h('p', {}, h('b', {}, 'Yields and the Fed agree. '), 'The 10-yr is ', lm(u, 'value', FMT.pct2(u.value)), ' against a ', mk(FMT.pct2(f.ust_peak), 'facts', 'ust_peak', null), ' peak on ' + FD(P(f.ust_peak_date)) + '.');
-  el.replaceChildren(p1, p2, p3);
+  const mv = dash.data('mood_vs_data'), off = mv.status === 'ok' ? mv.data.filter((r) => /^more/.test(r.verdict)) : [];
+  const p4 = off.length ? h('p', {}, h('b', {}, 'The crowd and the data disagree' + (off.length > 1 ? ' twice. ' : '. ')), ...off.flatMap((r, i) => [i ? ' ' : '', ...moodSentence(r, l)])) : null;
+  el.replaceChildren(...[p1, p2, p3, p4].filter(Boolean));
+});
+
+/* One sentence for a crowd-vs-data pair; used by The read and by the Mood tab. */
+function moodSentence(r, l) {
+  const q = (f, txt) => mk(txt, 'mood_vs_data', f, 'id=' + r.id), M = FM(P(r.month)), jobs = r.id === 'jobs';
+  const way = (c) => (c > 0 ? 'rose' : c < 0 ? 'fell' : 'held');
+  const out = [jobs ? 'People put the chance of losing their job within a year at ' : 'People expect inflation of ', q('crowd', FMT.pct1(r.crowd)), jobs ? '' : ' over the next year',
+    ' (' + M + '), ' + (r.crowd_change ? '' : 'unchanged'), ...(r.crowd_change ? [q('crowd_change', signed(r.crowd_change, 1)), ' points'] : []), ' from ' + FM(P(r.crowd_from)) + (r.crowd_high ? ' and the highest in the ' + r.months + ' months we hold' : '')];
+  if (r.data == null) return [...out, '. The official figure for ' + M + ' is not stored yet.'];
+  out.push((r.verdict === 'match' ? ', and ' : ', while ') + (jobs ? 'unemployment ' : 'actual CPI ') + way(r.data_change) + (r.data_change ? ' to ' : ' at '), q('data', FMT.pct1(r.data)), ...(r.data_change ? [' from ', q('data_prior', FMT.pct1(r.data_prior)), ' in '] : [', the same as in ']), FM(P(r.data_from)) + '.');
+  const p = l.payrolls_k;
+  if (jobs && r.verdict === 'more worried' && p && p.obs_date === r.month && p.value < 0) out.push(' The crowd may have a point: payrolls were ', lm(p, 'value', signed(p.value, 0)), 'k that month.');
+  return out;
+}
+const VERDICT = { 'more worried': ['Crowd more worried', 'warn'], 'more hopeful': ['Crowd more hopeful', 'warn'], match: ['Crowd and data agree', 'good'], flat: ['Mood moved, data did not', ''], quiet: ['No clear change in mood', ''], waiting: ['Waiting for the data', ''] };
+dash.draw('moodcheck', (el) => {
+  const d = dash.data('mood_vs_data');
+  if (!ready() || d.status !== 'ok') { el.textContent = '—'; return; }
+  const l = L();
+  el.replaceChildren(...d.data.map((r) => h('div', { class: 'mb-view' }, h('span', { class: 'mb-chip ' + VERDICT[r.verdict][1] }, h('b', {}, r.id === 'jobs' ? 'Jobs' : 'Inflation'), ' · ' + VERDICT[r.verdict][0]), h('p', {}, ...moodSentence(r, l)))));
+});
+
+const day0 = (s) => (s.length === 7 ? FM(P(s + '-01')) + ' ' + s.slice(0, 4) : FD(P(s)));
+const V = () => { const d = dash.data('views'); return d.status === 'ok' ? d.data : null; };
+const safe = (u) => (/^https:\/\//.test(u || '') ? u : null);
+const vm = (r, txt) => mk(txt, 'views', 'value', 'id=' + r.id);
+const seen = (r) => (r.read === 'source' ? null : h('span', { class: 'mb-pill' }, 'search summary'));
+dash.draw('forecasters', (el) => {
+  const v = V();
+  if (!v) { el.replaceChildren(); return; }
+  const by = d3.group(v.filter((r) => r.group !== 'research'), (r) => r.institution);
+  el.replaceChildren(...Array.from(by, ([who, rs]) => {
+    const rate = rs.find((r) => r.measure === 'fed_funds_pct'), inf = rs.find((r) => r.measure === 'core_pce_pct' || r.measure === 'inflation_pct'), top = rate || rs[0];
+    const num = (r) => (r && r.value != null ? [vm(r, d3.format('.2~f')(r.value) + '%'), h('span', { class: 'sub' }, r.horizon), r.measure === 'inflation_pct' ? h('span', { class: 'sub' }, 'type not named') : ''] : h('span', { class: 'muted' }, 'n/a'));
+    return h('tr', {}, h('th', { scope: 'row' }, h('a', { href: safe(top.url) }, who), ' ', seen(top), h('span', { class: 'sub' }, day0(top.as_of) + '. ' + top.claim + (/before the December hike/.test(top.note || '') ? ' Taken before the December hike.' : ''))), h('td', { class: 'r' }, num(rate)), h('td', { class: 'r' }, num(inf)));
+  }));
+});
+const STANCE = { expects: { up: 'Expects more hikes', hold: 'Expects a hold', down: 'Expects cuts', either: 'Sees it going either way' }, argues: { up: 'Wants more hikes', hold: 'Against more hikes', down: 'Wants cuts', either: 'Could go either way' } };
+dash.draw('researchers', (el) => {
+  const v = V();
+  if (!v) { el.replaceChildren(); return; }
+  const rs = v.filter((r) => r.group === 'research'), roster = ['PIIE', 'Brookings', 'EPI', 'AEI'];
+  el.replaceChildren(...roster.map((g) => {
+    const r = rs.find((x) => x.institution === g);
+    if (!r) return h('div', { class: 'mb-view' }, h('h3', {}, g), h('p', { class: 'muted' }, 'No view on rates in the last 90 days.'));
+    return h('div', { class: 'mb-view' }, h('h3', {}, g + ' · ' + day0(r.as_of)), h('span', { class: 'mb-chip' }, h('b', {}, (STANCE[r.basis] || {})[r.rate_view] || 'No rate view')),
+      h('p', {}, r.claim), h('p', { class: 'mb-sub' }, h('a', { href: safe(r.url) }, r.person), /personal newsletter/.test(r.note || '') ? ', in a personal newsletter' : '', ' ', seen(r)));
+  }));
 });
 
 dash.draw('fednote', (el) => {
@@ -635,7 +800,7 @@ dash.draw('carrysig', (el) => {
   const l = L(), j = l.usdjpy, v = l.vix_close, hit = j.value < 153 && v.value > 20;
   el.className = 'mb-sig ' + (hit ? 'bad' : 'ok');
   el.replaceChildren(hit ? 'Acute signal: ON. ' : 'Acute signal: off. ', h('span', { class: 'muted', style: 'font-weight:400' },
-    'Needs USD/JPY below 153 and VIX above 20. USD/JPY is ' + FMT.n2(j.value) + ' (' + FD(P(j.obs_date)) + '), VIX ' + FMT.n2(v.value) + ' (' + FD(P(v.obs_date)) + ', ' + v.quality + '). The two readings are weeks apart, so this is a coarse check.'));
+    'Needs USD/JPY below 153 and VIX above 20. USD/JPY is ' + FMT.n2(j.value) + ' (' + FD(P(j.obs_date)) + '), VIX ' + FMT.n2(v.value) + ' (' + FD(P(v.obs_date)) + ', ' + v.quality + ').'));
 });
 
 dash.draw('fixes', (el) => {
@@ -662,8 +827,8 @@ dash.draw('foot', (el) => {
 
 /* ---------- charts ---------- */
 function chart(el, cfg) {
-  const w = Math.max(280, Math.round(el.clientWidth)), narrow = w < 520, H = narrow ? 260 : 300;
-  const ml = 50, mr = cfg.right ? 50 : 14, mt = 12, mb = 28;
+  const w = Math.max(280, Math.round(el.clientWidth)), narrow = w < 520, H = cfg.h || (narrow ? 260 : 300);
+  const ml = 50, mr = cfg.right || cfg.endLabels ? 50 : 14, mt = 12, mb = 28;
   const all = cfg.series.flatMap((s) => s.pts);
   const x = d3.scaleUtc().domain(d3.extent(all, (p) => p.d)).range([ml + 8, w - mr - 8]);
   const dom = (axis) => {
@@ -686,7 +851,8 @@ function chart(el, cfg) {
     svg.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', (p) => x(p.d)).attr('cy', (p) => sc(p.v)).attr('r', 3.5).attr('stroke-width', 2)
       .style('stroke', col).style('fill', (p) => (p.q === 'verified' ? col : 'var(--color-bg)'));
     const last = s.pts[s.pts.length - 1];
-    svg.append('text').attr('x', Math.min(x(last.d) + 6, w - 2)).attr('y', sc(last.v) - 8).attr('text-anchor', x(last.d) > w - 70 ? 'end' : 'start').text(s.fmt(last.v));
+    if (cfg.endLabels) svg.append('text').attr('x', x(last.d) + 9).attr('y', sc(last.v)).attr('dy', '0.34em').style('fill', 'var(--color-fg)').text(s.fmt(last.v));
+    else svg.append('text').attr('x', Math.min(x(last.d) + 6, w - 2)).attr('y', sc(last.v) - 8).attr('text-anchor', x(last.d) > w - 70 ? 'end' : 'start').text(s.fmt(last.v));
   });
   const tip = h('div', { class: 'mb-tip' }); tip.hidden = true;
   const ov = svg.append('rect').attr('x', ml).attr('y', 0).attr('width', w - ml - mr).attr('height', H - mb).attr('fill', 'transparent');
@@ -847,6 +1013,49 @@ dash.draw('chart-cpi', (el) => {
   el.replaceChildren(leg, svg.node(), tip);
 });
 
+/* ---------- mood & views charts ---------- */
+const moodChart = (el, list, extra) => {
+  if (!ready()) { el.textContent = '—'; return; }
+  const ss = list.map(([m, label, fmt]) => ({ label, axis: 'l', fmt, pts: series(B(), m, '2025-12-01') })).filter((s) => s.pts.length > 1);
+  if (!ss.length) { el.replaceChildren(h('p', { class: 'muted' }, 'No readings stored yet.')); return; }
+  const f = ss[0].fmt, span = ss.map((s) => s.label + ' went from ' + s.fmt(s.pts[0].v) + ' to ' + s.fmt(s.pts[s.pts.length - 1].v)).join('; ');
+  chart(el, { h: 200, endLabels: true, series: ss, xfmt: FM, tfmt: FM, lfmt: f, aria: span + ', ' + FD(ss[0].pts[0].d) + ' to ' + FD(ss[0].pts[ss[0].pts.length - 1].d) + '.', ...extra });
+};
+dash.draw('chart-mood-infl', (el) => moodChart(el, [['mood_infl_exp_1y_pct', 'Next year', FMT.pct1], ['mood_infl_exp_3y_pct', 'Three years out', FMT.pct1]], { target: 2, targetLabel: "Fed's 2% goal" }));
+dash.draw('chart-mood-jobs', (el) => moodChart(el, [['mood_job_loss_prob_pct', 'Average answer', FMT.pct1]], {}));
+dash.draw('chart-mood-news', (el) => moodChart(el, [['mood_news_index', 'Weekly reading', FMT.idx]], { tfmt: FD, target: 0, targetLabel: 'Neutral' }));
+
+dash.draw('chart-ratepath', (el) => {
+  const v = V();
+  if (!v || !ready()) { el.textContent = '—'; return; }
+  const l = L(), lo = l.fed_funds_lower_pct.value, hi = l.fed_funds_upper_pct.value, o = l.mkt_rate_dec2027_pct;
+  const rows = v.filter((r) => r.measure === 'fed_funds_pct').map((r) => ({ who: r.institution, when: r.horizon, v: r.value, d: day0(r.as_of), ok: r.read === 'source' }));
+  if (o) rows.push({ who: 'Options market', when: 'three months from Dec 15, 2027', v: o.value, d: FD(P(o.obs_date)), ok: true });
+  rows.sort((a, b) => b.v - a.v);
+  const w = Math.max(280, Math.round(el.clientWidth)), rh = 46, mt = 22, mb = 26, H = mt + rows.length * rh + mb, ml = 8, mr = 48, col = dash.colors[0];
+  const vals = rows.map((r) => r.v).concat(lo, hi), x = d3.scaleLinear().domain([d3.min(vals) - 0.1, d3.max(vals) + 0.05]).range([ml, w - mr]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Today the target range is ' + lo.toFixed(2) + ' to ' + hi.toFixed(2) + '%. ' + rows.map((r) => r.who + ' ' + d3.format('.2~f')(r.v) + '% (' + r.when + ')').join('; ') + '.');
+  svg.append('rect').attr('x', x(lo)).attr('width', x(hi) - x(lo)).attr('y', mt - 4).attr('height', H - mt - mb + 4).style('fill', 'var(--cds-chart-reference)').style('fill-opacity', 0.16);
+  svg.append('text').attr('x', x(lo)).attr('y', mt - 10).text('today ' + lo.toFixed(2) + '–' + hi.toFixed(2) + '%');
+  svg.append('g').selectAll('text').data(x.ticks(w < 400 ? 3 : 5)).join('text').attr('x', x).attr('y', H - 8).attr('text-anchor', 'middle').text((t) => t.toFixed(2) + '%');
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${mt + i * rh})`);
+  g.append('text').attr('x', ml).attr('y', 13).style('fill', 'var(--color-fg)').style('font-size', '12px').text((r) => r.who.replace(' (NY Fed survey)', '')).append('tspan').style('fill', 'var(--cds-text-secondary)').style('font-size', '11px').text((r) => '  ' + (r.when.length > 12 && w < 460 ? 'late 2027' : r.when) + ', ' + r.d);
+  g.append('line').attr('x1', x(hi)).attr('x2', (r) => x(r.v)).attr('y1', 28).attr('y2', 28).attr('stroke-width', 2).style('stroke', col).style('stroke-opacity', 0.45);
+  g.append('circle').attr('cx', (r) => x(r.v)).attr('cy', 28).attr('r', 5).attr('stroke-width', 2).style('stroke', col).style('fill', (r) => (r.ok ? col : 'var(--color-panel)'));
+  g.append('text').attr('x', (r) => x(r.v) + 10).attr('y', 28).attr('dy', '0.34em').style('fill', 'var(--color-fg)').style('font-size', '13px').text((r) => d3.format('.2~f')(r.v) + '%');
+  const tip = h('div', { class: 'mb-tip' }); tip.hidden = true;
+  g.append('rect').attr('width', w).attr('height', rh).attr('fill', 'transparent')
+    .on('pointerenter', (ev, r) => {
+      tip.replaceChildren(h('div', {}, r.who + ': ' + d3.format('.2~f')(r.v) + '%'), h('div', {}, r.when + ', as of ' + r.d), r.ok ? '' : h('div', {}, 'from a search summary, not checked'));
+      tip.hidden = false;
+      const tw = tip.offsetWidth || 180; tip.style.left = Math.max(0, Math.min(x(r.v) - tw / 2, w - tw)) + 'px'; tip.style.top = Math.max(0, mt + rows.indexOf(r) * rh - 34) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+  const leg = rows.some((r) => !r.ok) ? h('div', { class: 'mb-leg mb-trail-leg' }, h('span', {}, h('i', { class: 'dot' }), 'Read at the source'), h('span', {}, h('i', { class: 'hollow' }), 'Search summary only')) : '';
+  el.replaceChildren(leg, svg.node(), tip);
+});
+
 /* ---------- terminal redesign: accent, ticker, headline, signals, sparklines, tabs ---------- */
 dash.onData(() => {
   for (const el of document.querySelectorAll('.mb')) el.style.setProperty('--mb-accent', dash.colors[0]);
@@ -953,7 +1162,7 @@ dash.draw('spark', (el) => {
 (function () {
   const tabs = Array.from(document.querySelectorAll('.mb-tab'));
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  const charts = { markets: ['chart-spx', 'chart-cpi', 'spx-range'] };
+  const charts = { markets: ['chart-spx', 'chart-cpi', 'spx-range'], views: ['chart-mood-infl', 'chart-mood-jobs', 'chart-mood-news', 'chart-ratepath'] };
   function open(i, focus) {
     tabs.forEach((t, k) => {
       const on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
