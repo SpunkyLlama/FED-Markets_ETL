@@ -117,7 +117,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,dow_close,49574.63,index,verified,Yahoo Finance,2026-12-19,
 2026-12-21,D,dow_close,49799.83,index,verified,Yahoo Finance,2026-12-23,
 2026-12-22,D,dow_close,49781.23,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,dow_close,50106.46,index,verified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close; corrected from 49960.47 on 2026-12-24"
+2026-12-23,D,dow_close,50106.46,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 49960.47 (unverified), corrected on 2026-12-24"
 2026-01-01,event,fed_funds_lower_pct,3.5,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16
 2026-09-16,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023"
 2026-10-28,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%"
@@ -372,7 +372,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,nasdaq_close,24888.18,index,verified,Yahoo Finance,2026-12-19,
 2026-12-21,D,nasdaq_close,25017.28,index,verified,Yahoo Finance,2026-12-23,
 2026-12-22,D,nasdaq_close,24745.98,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,nasdaq_close,25028.96,index,verified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close; corrected from 24833.53 on 2026-12-24"
+2026-12-23,D,nasdaq_close,25028.96,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 24833.53 (unverified), corrected on 2026-12-24"
 2026-06-01,M,participation_pct,61.5,pct,unverified,edition,2026-07-27,
 2026-09-01,M,participation_pct,61.8,pct,verified,BLS,2026-10-23,
 2026-11-01,M,participation_pct,61.8,pct,verified,BLS via FRED,2026-12-09,
@@ -477,7 +477,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,spx_close,7301.33,index,verified,Yahoo Finance,2026-12-19,
 2026-12-21,D,spx_close,7349.16,index,verified,Yahoo Finance,2026-12-23,
 2026-12-22,D,spx_close,7318.07,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,spx_close,7378.44,index,verified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close; corrected from 7338.29 on 2026-12-24"
+2026-12-23,D,spx_close,7378.44,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 7338.29 (unverified), corrected on 2026-12-24"
 2026-10-20,D,spx_ytd_pct,12.7,pct,verified,AP index recap,2026-10-23,
 2026-11-23,D,spx_ytd_pct,5.7,pct,verified,Yahoo Finance,2026-11-23,vs 2025-12-31 close
 2026-11-24,D,spx_ytd_pct,5.2,pct,verified,Yahoo Finance,2026-11-25,vs 2025-12-31 close
@@ -489,7 +489,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-10,D,spx_ytd_pct,2.9,pct,verified,Yahoo Finance,2026-12-11,vs 2025-12-31 close
 2026-12-18,D,spx_ytd_pct,6.7,pct,verified,Yahoo Finance,2026-12-19,vs 2025-12-31 close
 2026-12-22,D,spx_ytd_pct,6.9,pct,verified,Yahoo Finance,2026-12-23,vs 2025-12-31 close
-2026-12-23,D,spx_ytd_pct,7.8,pct,verified,Yahoo Finance,2026-12-23,"vs 2025-12-31 close; price from 14:43 UTC, during the session, not a close; corrected from 7.2 on 2026-12-24"
+2026-12-23,D,spx_ytd_pct,7.8,pct,verified,Yahoo Finance,2026-12-23,"vs 2025-12-31 close; closing value; first recorded mid-session at 14:43 UTC as 7.2 (unverified), corrected on 2026-12-24"
 2026-06-01,M,unemployment_pct,4.2,pct,unverified,BLS,2026-10-23,
 2026-08-01,M,unemployment_pct,4.1,pct,verified,BLS,2026-10-23,
 2026-09-01,M,unemployment_pct,4.2,pct,verified,BLS,2026-10-23,
