@@ -43,6 +43,11 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-11,D,brent_usd,84.37,usd_bbl,verified,FRED (EIA),2026-12-19,
 2026-12-14,D,brent_usd,84.28,usd_bbl,verified,FRED (EIA),2026-12-19,
 2026-12-15,D,brent_usd,83.33,usd_bbl,verified,FRED (EIA),2026-12-19,
+2026-12-16,D,brent_usd,85.39,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-17,D,brent_usd,92.59,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-18,D,brent_usd,90.39,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-21,D,brent_usd,92.01,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-22,D,brent_usd,93.05,usd_bbl,verified,FRED (EIA),2026-12-24,
 2026-05-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS via FRED,2026-11-23,
 2026-06-01,M,core_cpi_mom_pct,0.0,pct,verified,BLS,2026-10-23,
 2026-07-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS,2026-10-23,
@@ -112,7 +117,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,dow_close,49574.63,index,verified,Yahoo Finance,2026-12-19,
 2026-12-21,D,dow_close,49799.83,index,verified,Yahoo Finance,2026-12-23,
 2026-12-22,D,dow_close,49781.23,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,dow_close,49960.47,index,unverified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close"
+2026-12-23,D,dow_close,50106.46,index,verified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close; corrected from 49960.47 on 2026-12-24"
 2026-01-01,event,fed_funds_lower_pct,3.5,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16
 2026-09-16,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023"
 2026-10-28,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%"
@@ -173,6 +178,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,gold_usd,3677.9,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot; settle updated from 3675.1 on 2026-12-23"
 2026-12-21,D,gold_usd,3635.9,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot"
 2026-12-22,D,gold_usd,3607.3,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot; settle updated from 3625.1 on 2026-12-23"
+2026-12-23,D,gold_usd,3640.5,usd_oz,verified,Yahoo Finance,2026-12-24,"front-month COMEX futures settle, not London spot"
 2026-07-27,D,jgb10y_pct,2.8,pct,unverified,edition,2026-07-27,
 2026-11-04,D,mkt_hike_prob_pct,89.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
 2026-11-05,D,mkt_hike_prob_pct,82.3,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
@@ -207,6 +213,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-17,D,mkt_hike_prob_pct,93.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
 2026-12-18,D,mkt_hike_prob_pct,93.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
 2026-12-21,D,mkt_hike_prob_pct,94.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
+2026-12-22,D,mkt_hike_prob_pct,94.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-24,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
 2026-11-04,D,mkt_rate_dec2027_pct,4.47,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
 2026-11-05,D,mkt_rate_dec2027_pct,4.35,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
 2026-11-06,D,mkt_rate_dec2027_pct,4.38,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
@@ -240,6 +247,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-17,D,mkt_rate_dec2027_pct,4.67,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
 2026-12-18,D,mkt_rate_dec2027_pct,4.7,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
 2026-12-21,D,mkt_rate_dec2027_pct,4.75,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
+2026-12-22,D,mkt_rate_dec2027_pct,4.74,pct,verified,Atlanta Fed MPT (CME options),2026-12-24,average rate over the 3 months from 2027-12-15
 2025-12-01,M,mood_infl_exp_1y_pct,3.4,pct,verified,NY Fed SCE,2026-12-23,
 2026-01-01,M,mood_infl_exp_1y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,
 2026-02-01,M,mood_infl_exp_1y_pct,3,pct,verified,NY Fed SCE,2026-12-23,
@@ -364,7 +372,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,nasdaq_close,24888.18,index,verified,Yahoo Finance,2026-12-19,
 2026-12-21,D,nasdaq_close,25017.28,index,verified,Yahoo Finance,2026-12-23,
 2026-12-22,D,nasdaq_close,24745.98,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,nasdaq_close,24833.53,index,unverified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close"
+2026-12-23,D,nasdaq_close,25028.96,index,verified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close; corrected from 24833.53 on 2026-12-24"
 2026-06-01,M,participation_pct,61.5,pct,unverified,edition,2026-07-27,
 2026-09-01,M,participation_pct,61.8,pct,verified,BLS,2026-10-23,
 2026-11-01,M,participation_pct,61.8,pct,verified,BLS via FRED,2026-12-09,
@@ -419,6 +427,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,rut_close,2687.17,index,verified,Yahoo Finance,2026-12-19,
 2026-12-21,D,rut_close,2695.66,index,verified,Yahoo Finance,2026-12-23,
 2026-12-22,D,rut_close,2676.87,index,verified,Yahoo Finance,2026-12-23,
+2026-12-23,D,rut_close,2688.78,index,verified,Yahoo Finance,2026-12-24,
 2026-07-22,D,spx_close,7498.96,index,verified,AP index recap / Tapeboard,2026-10-23,
 2026-07-27,D,spx_close,7454,index,unverified,edition,2026-07-27,approximate
 2026-08-08,D,spx_close,7757,index,unverified,edition,2026-08-11,reported record close at the time
@@ -468,7 +477,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-18,D,spx_close,7301.33,index,verified,Yahoo Finance,2026-12-19,
 2026-12-21,D,spx_close,7349.16,index,verified,Yahoo Finance,2026-12-23,
 2026-12-22,D,spx_close,7318.07,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,spx_close,7338.29,index,unverified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close"
+2026-12-23,D,spx_close,7378.44,index,verified,Yahoo Finance,2026-12-23,"price from 14:43 UTC, during the session, not a close; corrected from 7338.29 on 2026-12-24"
 2026-10-20,D,spx_ytd_pct,12.7,pct,verified,AP index recap,2026-10-23,
 2026-11-23,D,spx_ytd_pct,5.7,pct,verified,Yahoo Finance,2026-11-23,vs 2025-12-31 close
 2026-11-24,D,spx_ytd_pct,5.2,pct,verified,Yahoo Finance,2026-11-25,vs 2025-12-31 close
@@ -480,7 +489,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-10,D,spx_ytd_pct,2.9,pct,verified,Yahoo Finance,2026-12-11,vs 2025-12-31 close
 2026-12-18,D,spx_ytd_pct,6.7,pct,verified,Yahoo Finance,2026-12-19,vs 2025-12-31 close
 2026-12-22,D,spx_ytd_pct,6.9,pct,verified,Yahoo Finance,2026-12-23,vs 2025-12-31 close
-2026-12-23,D,spx_ytd_pct,7.2,pct,unverified,Yahoo Finance,2026-12-23,"vs 2025-12-31 close; price from 14:43 UTC, during the session, not a close"
+2026-12-23,D,spx_ytd_pct,7.8,pct,verified,Yahoo Finance,2026-12-23,"vs 2025-12-31 close; price from 14:43 UTC, during the session, not a close; corrected from 7.2 on 2026-12-24"
 2026-06-01,M,unemployment_pct,4.2,pct,unverified,BLS,2026-10-23,
 2026-08-01,M,unemployment_pct,4.1,pct,verified,BLS,2026-10-23,
 2026-09-01,M,unemployment_pct,4.2,pct,verified,BLS,2026-10-23,
@@ -552,6 +561,7 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-17,D,ust10y_pct,4.99,pct,verified,FRED (Treasury H.15),2026-12-19,
 2026-12-18,D,ust10y_pct,4.98,pct,verified,FRED (Treasury H.15),2026-12-23,
 2026-12-21,D,ust10y_pct,5.02,pct,verified,FRED (Treasury H.15),2026-12-23,
+2026-12-22,D,ust10y_pct,5.02,pct,verified,FRED (Treasury H.15),2026-12-24,
 2026-08-11,D,vix_close,15.28,index,unverified,edition,2026-08-11,
 2026-10-15,D,vix_close,16.02,index,verified,Tapeboard,2026-10-23,
 2026-11-04,D,vix_close,16.61,index,verified,FRED (Cboe),2026-12-04,
@@ -620,3 +630,8 @@ obs_date,freq,metric,value,unit,quality,source,edition,note
 2026-12-11,D,wti_usd,79,usd_bbl,verified,FRED (EIA),2026-12-19,
 2026-12-14,D,wti_usd,79.19,usd_bbl,verified,FRED (EIA),2026-12-19,
 2026-12-15,D,wti_usd,77.73,usd_bbl,verified,FRED (EIA),2026-12-19,
+2026-12-16,D,wti_usd,80.1,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-17,D,wti_usd,83.67,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-18,D,wti_usd,83.67,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-21,D,wti_usd,84.47,usd_bbl,verified,FRED (EIA),2026-12-24,
+2026-12-22,D,wti_usd,86.64,usd_bbl,verified,FRED (EIA),2026-12-24,
