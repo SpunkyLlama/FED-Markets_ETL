@@ -1,637 +1,637 @@
-obs_date,freq,metric,value,unit,quality,source,edition,note
-2026-05-01,M,ahe_yoy_pct,3.3,pct,verified,BLS via FRED,2026-11-23,
-2026-06-01,M,ahe_yoy_pct,3.4,pct,verified,BLS via FRED,2026-11-23,
-2026-07-01,M,ahe_yoy_pct,3.2,pct,verified,BLS,2026-08-19,
-2026-08-01,M,ahe_yoy_pct,3.1,pct,verified,BLS via FRED,2026-09-25,was unverified; confirmed 2026-11-23
-2026-09-01,M,ahe_yoy_pct,3.2,pct,verified,BLS via FRED,2026-11-23,
-2026-10-01,M,ahe_yoy_pct,3.2,pct,verified,BLS via FRED,2026-11-14,below CPI; real wage not yet computed (no Oct CPI YoY); revised from 3.1 on 2026-12-04
-2026-11-01,M,ahe_yoy_pct,3,pct,verified,BLS via FRED,2026-12-04,
-2026-06-01,event,boj_rate_pct,1.0,pct,unverified,edition,2026-07-27,
-2026-09-01,event,boj_rate_pct,1.25,pct,verified,Bank of Japan via FXStreet,2026-10-23,"Sep meeting; exact date unconfirmed; BOJ statement is dated Sep 18, 2026 (7-2 vote), read on boj.or.jp 2026-12-18"
-2026-10-30,event,boj_rate_pct,1.25,pct,verified,Bank of Japan (Oct 30 statement),2026-11-23,"hold, 8-1 vote; Takata proposed 1.5; next meeting Dec 17-18"
-2026-12-18,event,boj_rate_pct,1.5,pct,verified,Bank of Japan (Dec 18 statement),2026-12-18,"25bp hike to 1.5%, 7-2 vote; Asada and Sato dissented for a hold; effective Dec 21; basic loan rate 1.75%"
-2026-03-01,event,brent_usd,119.5,usd_bbl,unverified,edition,2026-07-27,war-time peak during Hormuz closure
-2026-07-27,D,brent_usd,78,usd_bbl,unverified,edition,2026-07-27,
-2026-10-20,D,brent_usd,109,usd_bbl,verified,OilPrice.com,2026-10-23,neared 112 intraday
-2026-11-04,D,brent_usd,91.84,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-05,D,brent_usd,97.96,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-06,D,brent_usd,97.83,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-09,D,brent_usd,91.03,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-10,D,brent_usd,90.16,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-11,D,brent_usd,92.14,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-12,D,brent_usd,95.42,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-13,D,brent_usd,95.17,usd_bbl,verified,FRED (EIA),2026-11-23,
-2026-11-16,D,brent_usd,92.9,usd_bbl,verified,FRED (EIA),2026-11-23,
-2026-11-17,D,brent_usd,92.94,usd_bbl,verified,FRED (EIA),2026-11-23,
-2026-11-18,D,brent_usd,92.88,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-19,D,brent_usd,95.17,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-20,D,brent_usd,92.76,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-23,D,brent_usd,91.2,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-24,D,brent_usd,91.8,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-25,D,brent_usd,96.11,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-26,D,brent_usd,98.14,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-27,D,brent_usd,99.91,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-30,D,brent_usd,99.13,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-12-01,D,brent_usd,98.28,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-12-02,D,brent_usd,101.81,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-03,D,brent_usd,99.52,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-04,D,brent_usd,96.89,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-07,D,brent_usd,95.19,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-08,D,brent_usd,101.36,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-09,D,brent_usd,95.7,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-10,D,brent_usd,90.83,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-11,D,brent_usd,84.37,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-14,D,brent_usd,84.28,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-15,D,brent_usd,83.33,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-16,D,brent_usd,85.39,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-17,D,brent_usd,92.59,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-18,D,brent_usd,90.39,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-21,D,brent_usd,92.01,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-22,D,brent_usd,93.05,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-05-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS via FRED,2026-11-23,
-2026-06-01,M,core_cpi_mom_pct,0.0,pct,verified,BLS,2026-10-23,
-2026-07-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS,2026-10-23,
-2026-08-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS,2026-10-23,consensus 0.2
-2026-09-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS,2026-10-23,consensus 0.2
-2026-10-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS via StockAnalysis / investingLive,2026-11-14,consensus 0.2; third straight 0.3
-2026-11-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS via FRED,2026-12-11,"consensus 0.2; in line (via CNBC search snippet, unverified); first print below 0.3 since July"
-2026-05-01,M,core_cpi_yoy_pct,2.9,pct,verified,BLS via FRED,2026-11-23,
-2026-06-01,M,core_cpi_yoy_pct,2.6,pct,verified,BLS,2026-10-23,
-2026-07-01,M,core_cpi_yoy_pct,2.5,pct,verified,BLS,2026-10-23,
-2026-08-01,M,core_cpi_yoy_pct,2.4,pct,verified,BLS,2026-10-23,
-2026-09-01,M,core_cpi_yoy_pct,2.6,pct,verified,BLS,2026-10-23,
-2026-11-01,M,core_cpi_yoy_pct,2.9,pct,verified,BLS via FRED,2026-12-11,"consensus 2.9 (search snippet, unverified); up from 2.6 in Sep partly as a base effect: BLS collected no Oct 2025 prices, which held down the Nov 2025 base"
-2026-05-01,M,core_pce_yoy_pct,3.2,pct,verified,BEA via FRED,2026-11-23,
-2026-06-01,M,core_pce_yoy_pct,3,pct,verified,BEA via FRED,2026-11-23,
-2026-07-01,M,core_pce_yoy_pct,3,pct,verified,BEA via FRED,2026-11-23,
-2026-08-01,M,core_pce_yoy_pct,3.1,pct,verified,BEA via FRED,2026-11-23,revised from 3 on 2026-12-23
-2026-09-01,M,core_pce_yoy_pct,3.2,pct,verified,BEA via FRED,2026-10-23,"was BofA estimate 3.1; BEA confirms 3.1% YoY, +0.3% MoM; Aug was 3.0%; revised from 3.1 on 2026-12-23"
-2026-10-01,M,core_pce_yoy_pct,3.3,pct,verified,BEA via FRED,2026-11-23,nowcast from Oct CPI; BEA release for Oct not yet out; was estimate; confirmed 2026-11-26
-2026-11-01,M,core_pce_yoy_pct,3.4,pct,verified,BEA via FRED,2026-12-23,
-2026-05-01,M,cpi_mom_pct,0.5,pct,verified,BLS via FRED,2026-11-23,
-2026-06-01,M,cpi_mom_pct,-0.4,pct,verified,BLS via FRED,2026-11-23,
-2026-07-01,M,cpi_mom_pct,0.1,pct,verified,BLS,2026-10-23,
-2026-08-01,M,cpi_mom_pct,0.4,pct,verified,BLS,2026-10-23,
-2026-09-01,M,cpi_mom_pct,0.6,pct,verified,BLS,2026-10-23,
-2026-10-01,M,cpi_mom_pct,0.4,pct,verified,BLS via StockAnalysis / StockTitan / CBS,2026-11-14,consensus 0.3; Nov 10 release
-2026-11-01,M,cpi_mom_pct,-0.1,pct,verified,BLS via FRED,2026-12-11,"consensus -0.1; in line (Dow Jones, via CNBC search snippet, unverified); gasoline fell"
-2026-05-01,M,cpi_yoy_pct,4.2,pct,verified,BLS,2026-10-23,3-year high
-2026-06-01,M,cpi_yoy_pct,3.5,pct,verified,BLS,2026-10-23,Aug 11 edition said 3.6; BLS-cited figure is 3.5
-2026-07-01,M,cpi_yoy_pct,3.4,pct,verified,BLS,2026-10-23,
-2026-08-01,M,cpi_yoy_pct,3.4,pct,verified,BLS,2026-10-23,
-2026-09-01,M,cpi_yoy_pct,3.7,pct,verified,BLS,2026-10-23,
-2026-11-01,M,cpi_yoy_pct,3.7,pct,verified,BLS via FRED,2026-12-11,"consensus 3.7; in line (Dow Jones, via CNBC search snippet, unverified); same as Sep"
-2026-07-27,D,dow_close,52659,index,unverified,edition,2026-07-27,
-2026-10-20,D,dow_close,52495.88,index,verified,AP index recap,2026-10-23,
-2026-11-04,D,dow_close,53356.12,index,verified,Yahoo Finance,2026-12-04,
-2026-11-05,D,dow_close,51523.06,index,verified,Yahoo Finance,2026-12-04,
-2026-11-06,D,dow_close,51285.73,index,verified,Yahoo Finance,2026-12-04,
-2026-11-09,D,dow_close,52389.75,index,verified,Yahoo Finance,2026-12-04,
-2026-11-10,D,dow_close,52231.89,index,verified,AP via La Nacion (Nov 11 deltas) / journalarta,2026-11-14,
-2026-11-11,D,dow_close,52486.49,index,verified,AP index recap via La Nacion,2026-11-14,"+254.60, +0.5%"
-2026-11-12,D,dow_close,52297.09,index,verified,Yahoo Finance,2026-12-04,
-2026-11-13,D,dow_close,52347.55,index,verified,Yahoo Finance,2026-11-23,
-2026-11-16,D,dow_close,51608.17,index,verified,Yahoo Finance,2026-11-23,
-2026-11-17,D,dow_close,50759.42,index,verified,Yahoo Finance,2026-11-23,
-2026-11-18,D,dow_close,50198.17,index,verified,Yahoo Finance,2026-11-23,
-2026-11-19,D,dow_close,49097.06,index,verified,Yahoo Finance,2026-11-23,
-2026-11-20,D,dow_close,48147.33,index,verified,Yahoo Finance,2026-11-23,
-2026-11-23,D,dow_close,49595.31,index,verified,Yahoo Finance,2026-11-23,
-2026-11-24,D,dow_close,50018.7,index,verified,Yahoo Finance,2026-11-25,
-2026-11-25,D,dow_close,50182.9,index,verified,Yahoo Finance,2026-11-26,
-2026-11-27,D,dow_close,50774.94,index,verified,Yahoo Finance,2026-12-04,
-2026-11-30,D,dow_close,50823.73,index,verified,Yahoo Finance,2026-12-04,
-2026-12-01,D,dow_close,50935.33,index,verified,Yahoo Finance,2026-12-04,
-2026-12-02,D,dow_close,51257.32,index,verified,Yahoo Finance,2026-12-04,
-2026-12-03,D,dow_close,51156.87,index,verified,Yahoo Finance,2026-12-04,
-2026-12-04,D,dow_close,50760.79,index,verified,Yahoo Finance,2026-12-04,
-2026-12-07,D,dow_close,50420.61,index,verified,Yahoo Finance,2026-12-08,
-2026-12-08,D,dow_close,50738.8,index,verified,Yahoo Finance,2026-12-09,
-2026-12-09,D,dow_close,50735.17,index,verified,Yahoo Finance,2026-12-10,
-2026-12-10,D,dow_close,49148.59,index,verified,Yahoo Finance,2026-12-11,
-2026-12-11,D,dow_close,48993.88,index,verified,Yahoo Finance,2026-12-19,
-2026-12-14,D,dow_close,48499.55,index,verified,Yahoo Finance,2026-12-19,
-2026-12-15,D,dow_close,47713.51,index,verified,Yahoo Finance,2026-12-19,
-2026-12-16,D,dow_close,47916.42,index,verified,Yahoo Finance,2026-12-19,
-2026-12-17,D,dow_close,48973.79,index,verified,Yahoo Finance,2026-12-19,
-2026-12-18,D,dow_close,49574.63,index,verified,Yahoo Finance,2026-12-19,
-2026-12-21,D,dow_close,49799.83,index,verified,Yahoo Finance,2026-12-23,
-2026-12-22,D,dow_close,49781.23,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,dow_close,50106.46,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 49960.47 (unverified), corrected on 2026-12-24"
-2026-01-01,event,fed_funds_lower_pct,3.5,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16
-2026-09-16,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023"
-2026-10-28,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%"
-2026-12-09,event,fed_funds_lower_pct,4,pct,verified,Federal Reserve,2026-12-09,"25bp hike, 12-0 vote; IORB 4.15%, ON RRP 4.00%, discount 4.25% (eff. Dec 10); SEP median year-end 2027 4.6% (Sep SEP 4.1%); Warsh submitted no projection"
-2026-12-10,event,fed_funds_lower_pct,4,pct,verified,FRED (Federal Reserve),2026-12-19,
-2026-01-01,event,fed_funds_upper_pct,3.75,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16
-2026-09-16,event,fed_funds_upper_pct,4.0,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023"
-2026-10-28,event,fed_funds_upper_pct,4.0,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%"
-2026-12-09,event,fed_funds_upper_pct,4.25,pct,verified,Federal Reserve,2026-12-09,"25bp hike, 12-0 vote; IORB 4.15%, ON RRP 4.00%, discount 4.25% (eff. Dec 10); SEP median year-end 2027 4.6% (Sep SEP 4.1%); Warsh submitted no projection"
-2026-12-10,event,fed_funds_upper_pct,4.25,pct,verified,FRED (Federal Reserve),2026-12-19,
-2026-10-18,D,fomc_hike_odds_pct,14,pct,verified,Kalshi/Polymarket via DeFi Rate,2026-10-23,for Oct 27-28 meeting
-2026-10-18,D,fomc_hike_odds_pct,74,pct,verified,Kalshi/Polymarket via DeFi Rate,2026-10-23,for Dec 8-9 meeting
-2026-11-10,D,fomc_hike_odds_pct,85,pct,verified,CME FedWatch via InvestmentNews / Polymarket via Crypto.news,2026-11-14,"for Dec 8-9 meeting, 25bp; 50bp odds 11.8% per Reuters; was 98.6% for 25bp pre-CPI (hike size repricing)"
-2026-11-13,D,fomc_hike_odds_pct,91.7,pct,unverified,"CME Group market wrap (Nov 13), search snippet",2026-11-23,"for Dec 8-9 meeting, 25bp; not confirmed on CME's own page"
-2026-08-12,D,gasoline_usd_gal,4.04,usd_gal,verified,AAA via news,2026-08-19,
-2026-10-14,D,gasoline_usd_gal,4.33,usd_gal,verified,AAA via news,2026-10-23,
-2026-11-09,D,gasoline_usd_gal,3.995,usd_gal,verified,FRED (EIA),2026-12-04,"weekly national regular average, dated to the Monday"
-2026-11-16,D,gasoline_usd_gal,3.805,usd_gal,verified,FRED (EIA),2026-11-23,"weekly national regular average, dated to the Monday"
-2026-11-23,D,gasoline_usd_gal,3.642,usd_gal,verified,FRED (EIA),2026-11-25,"weekly national regular average, dated to the Monday"
-2026-11-30,D,gasoline_usd_gal,3.505,usd_gal,verified,FRED (EIA),2026-12-04,"weekly national regular average, dated to the Monday"
-2026-12-07,D,gasoline_usd_gal,3.464,usd_gal,verified,FRED (EIA),2026-12-09,"weekly national regular average, dated to the Monday"
-2026-12-14,D,gasoline_usd_gal,3.393,usd_gal,verified,FRED (EIA),2026-12-19,"weekly national regular average, dated to the Monday"
-2026-12-21,D,gasoline_usd_gal,3.324,usd_gal,verified,FRED (EIA),2026-12-23,"weekly national regular average, dated to the Monday"
-2026-08-11,D,gold_usd,4428,usd_oz,unverified,edition,2026-08-11,
-2026-10-15,D,gold_usd,4198,usd_oz,verified,Tapeboard,2026-10-23,"Sep 25 edition overstated at ~4,480"
-2026-11-04,D,gold_usd,4073,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-05,D,gold_usd,4113.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-06,D,gold_usd,4074.9,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-09,D,gold_usd,4114.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-10,D,gold_usd,4030.2,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-11,D,gold_usd,4000.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-12,D,gold_usd,3885.3,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-13,D,gold_usd,3886.3,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot"
-2026-11-16,D,gold_usd,3853,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot"
-2026-11-17,D,gold_usd,3864.2,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot"
-2026-11-18,D,gold_usd,3741.9,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot"
-2026-11-19,D,gold_usd,3685.5,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot"
-2026-11-20,D,gold_usd,3515.4,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot"
-2026-11-23,D,gold_usd,3651.4,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot; corrected from 3631.6 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)"
-2026-11-24,D,gold_usd,3561.9,usd_oz,verified,Yahoo Finance,2026-11-24,"front-month COMEX futures settle, not London spot; corrected from 3623.4 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)"
-2026-11-25,D,gold_usd,3535.8,usd_oz,verified,Yahoo Finance,2026-11-26,"front-month COMEX futures settle, not London spot; corrected from 3605.6 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)"
-2026-11-26,D,gold_usd,3660.4,usd_oz,verified,Yahoo Finance,2026-11-27,"front-month COMEX futures settle, not London spot"
-2026-11-27,D,gold_usd,3639.6,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-11-30,D,gold_usd,3665.8,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-12-01,D,gold_usd,3627.7,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-12-02,D,gold_usd,3679.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-12-03,D,gold_usd,3770.9,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot"
-2026-12-04,D,gold_usd,3783.3,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot; corrected from 3820.1 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)"
-2026-12-07,D,gold_usd,3784.8,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot"
-2026-12-08,D,gold_usd,3797.1,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot; settle updated from 3803.8 on 2026-12-09; settle updated from 3785.7 on 2026-12-09"
-2026-12-09,D,gold_usd,3801.8,usd_oz,verified,Yahoo Finance,2026-12-10,"front-month COMEX futures settle, not London spot"
-2026-12-10,D,gold_usd,3745.8,usd_oz,verified,Yahoo Finance,2026-12-11,"front-month COMEX futures settle, not London spot"
-2026-12-11,D,gold_usd,3743.7,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
-2026-12-14,D,gold_usd,3689.6,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
-2026-12-15,D,gold_usd,3738.1,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
-2026-12-16,D,gold_usd,3638.8,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
-2026-12-17,D,gold_usd,3734.6,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot"
-2026-12-18,D,gold_usd,3677.9,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot; settle updated from 3675.1 on 2026-12-23"
-2026-12-21,D,gold_usd,3635.9,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot"
-2026-12-22,D,gold_usd,3607.3,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot; settle updated from 3625.1 on 2026-12-23"
-2026-12-23,D,gold_usd,3640.5,usd_oz,verified,Yahoo Finance,2026-12-24,"front-month COMEX futures settle, not London spot"
-2026-07-27,D,jgb10y_pct,2.8,pct,unverified,edition,2026-07-27,
-2026-11-04,D,mkt_hike_prob_pct,89.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-05,D,mkt_hike_prob_pct,82.3,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-06,D,mkt_hike_prob_pct,88.8,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-09,D,mkt_hike_prob_pct,92,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-10,D,mkt_hike_prob_pct,97.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-11,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-12,D,mkt_hike_prob_pct,98.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-13,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-16,D,mkt_hike_prob_pct,97.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-17,D,mkt_hike_prob_pct,97.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-18,D,mkt_hike_prob_pct,98.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-19,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-20,D,mkt_hike_prob_pct,94.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-23,D,mkt_hike_prob_pct,97.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-24,D,mkt_hike_prob_pct,97.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-25,D,mkt_hike_prob_pct,96.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-27,D,mkt_hike_prob_pct,97.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-11-30,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-12-01,D,mkt_hike_prob_pct,98.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-12-02,D,mkt_hike_prob_pct,99,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-12-03,D,mkt_hike_prob_pct,98.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-12-04,D,mkt_hike_prob_pct,99.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-12-07,D,mkt_hike_prob_pct,99.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-12-08,D,mkt_hike_prob_pct,100,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range"
-2026-12-09,D,mkt_hike_prob_pct,78.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 4.00-4.25% range"
-2026-12-10,D,mkt_hike_prob_pct,71.7,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.25-4.50% range"
-2026-12-11,D,mkt_hike_prob_pct,91.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-12-14,D,mkt_hike_prob_pct,91.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-12-15,D,mkt_hike_prob_pct,91.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-12-16,D,mkt_hike_prob_pct,91.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-12-17,D,mkt_hike_prob_pct,93.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-12-18,D,mkt_hike_prob_pct,93.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-12-21,D,mkt_hike_prob_pct,94.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-12-22,D,mkt_hike_prob_pct,94.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-24,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range"
-2026-11-04,D,mkt_rate_dec2027_pct,4.47,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-05,D,mkt_rate_dec2027_pct,4.35,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-06,D,mkt_rate_dec2027_pct,4.38,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-09,D,mkt_rate_dec2027_pct,4.41,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-10,D,mkt_rate_dec2027_pct,4.62,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-11,D,mkt_rate_dec2027_pct,4.7,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-12,D,mkt_rate_dec2027_pct,4.79,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-13,D,mkt_rate_dec2027_pct,4.8,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-16,D,mkt_rate_dec2027_pct,4.74,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-17,D,mkt_rate_dec2027_pct,4.68,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-18,D,mkt_rate_dec2027_pct,4.69,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-19,D,mkt_rate_dec2027_pct,4.67,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-20,D,mkt_rate_dec2027_pct,4.46,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-23,D,mkt_rate_dec2027_pct,4.51,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-24,D,mkt_rate_dec2027_pct,4.53,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-25,D,mkt_rate_dec2027_pct,4.48,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-27,D,mkt_rate_dec2027_pct,4.57,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-11-30,D,mkt_rate_dec2027_pct,4.61,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-01,D,mkt_rate_dec2027_pct,4.74,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-02,D,mkt_rate_dec2027_pct,4.78,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-03,D,mkt_rate_dec2027_pct,4.77,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-04,D,mkt_rate_dec2027_pct,4.71,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-07,D,mkt_rate_dec2027_pct,4.69,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-08,D,mkt_rate_dec2027_pct,4.72,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-09,D,mkt_rate_dec2027_pct,4.67,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-10,D,mkt_rate_dec2027_pct,4.66,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-11,D,mkt_rate_dec2027_pct,4.63,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-14,D,mkt_rate_dec2027_pct,4.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-15,D,mkt_rate_dec2027_pct,4.53,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-16,D,mkt_rate_dec2027_pct,4.57,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-17,D,mkt_rate_dec2027_pct,4.67,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-18,D,mkt_rate_dec2027_pct,4.7,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-21,D,mkt_rate_dec2027_pct,4.75,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15
-2026-12-22,D,mkt_rate_dec2027_pct,4.74,pct,verified,Atlanta Fed MPT (CME options),2026-12-24,average rate over the 3 months from 2027-12-15
-2025-12-01,M,mood_infl_exp_1y_pct,3.4,pct,verified,NY Fed SCE,2026-12-23,
-2026-01-01,M,mood_infl_exp_1y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,
-2026-02-01,M,mood_infl_exp_1y_pct,3,pct,verified,NY Fed SCE,2026-12-23,
-2026-03-01,M,mood_infl_exp_1y_pct,3.4,pct,verified,NY Fed SCE,2026-12-23,
-2026-04-01,M,mood_infl_exp_1y_pct,3.6,pct,verified,NY Fed SCE,2026-12-23,
-2026-05-01,M,mood_infl_exp_1y_pct,3.5,pct,verified,NY Fed SCE,2026-12-23,
-2026-06-01,M,mood_infl_exp_1y_pct,3.7,pct,verified,NY Fed SCE,2026-12-23,
-2026-07-01,M,mood_infl_exp_1y_pct,3.6,pct,verified,NY Fed SCE,2026-12-23,
-2026-08-01,M,mood_infl_exp_1y_pct,3.6,pct,verified,NY Fed SCE,2026-12-23,
-2026-09-01,M,mood_infl_exp_1y_pct,3.9,pct,verified,NY Fed SCE,2026-12-23,
-2026-10-01,M,mood_infl_exp_1y_pct,3.9,pct,verified,NY Fed SCE,2026-12-23,
-2026-11-01,M,mood_infl_exp_1y_pct,3.5,pct,verified,NY Fed SCE,2026-12-23,
-2025-12-01,M,mood_infl_exp_3y_pct,3,pct,verified,NY Fed SCE,2026-12-23,
-2026-01-01,M,mood_infl_exp_3y_pct,3,pct,verified,NY Fed SCE,2026-12-23,
-2026-02-01,M,mood_infl_exp_3y_pct,3,pct,verified,NY Fed SCE,2026-12-23,
-2026-03-01,M,mood_infl_exp_3y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,
-2026-04-01,M,mood_infl_exp_3y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,
-2026-05-01,M,mood_infl_exp_3y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,
-2026-06-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,
-2026-07-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,
-2026-08-01,M,mood_infl_exp_3y_pct,3.2,pct,verified,NY Fed SCE,2026-12-23,
-2026-09-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,
-2026-10-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,
-2026-11-01,M,mood_infl_exp_3y_pct,3.2,pct,verified,NY Fed SCE,2026-12-23,
-2025-12-01,M,mood_job_loss_prob_pct,15.2,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-01-01,M,mood_job_loss_prob_pct,14.8,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-02-01,M,mood_job_loss_prob_pct,13.8,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-03-01,M,mood_job_loss_prob_pct,14.4,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-04-01,M,mood_job_loss_prob_pct,14.6,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-05-01,M,mood_job_loss_prob_pct,15.1,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-06-01,M,mood_job_loss_prob_pct,14.1,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-07-01,M,mood_job_loss_prob_pct,14.2,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-08-01,M,mood_job_loss_prob_pct,13.8,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-09-01,M,mood_job_loss_prob_pct,13.5,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-10-01,M,mood_job_loss_prob_pct,13.9,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-11-01,M,mood_job_loss_prob_pct,15.4,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months
-2026-01-04,D,mood_news_index,0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-01-11,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-01-18,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-01-25,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-02-01,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-02-08,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-02-15,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-02-22,D,mood_news_index,0.06,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-03-01,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-03-08,D,mood_news_index,-0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-03-15,D,mood_news_index,-0.17,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-03-22,D,mood_news_index,-0.22,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-03-29,D,mood_news_index,-0.21,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-04-05,D,mood_news_index,-0.2,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-04-12,D,mood_news_index,-0.2,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-04-19,D,mood_news_index,-0.17,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-04-26,D,mood_news_index,-0.13,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-05-03,D,mood_news_index,-0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-05-10,D,mood_news_index,-0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-05-17,D,mood_news_index,-0.08,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-05-24,D,mood_news_index,-0.06,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-05-31,D,mood_news_index,-0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-06-07,D,mood_news_index,-0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-06-14,D,mood_news_index,-0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-06-21,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-06-28,D,mood_news_index,0.03,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-07-05,D,mood_news_index,0.09,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-07-12,D,mood_news_index,0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-07-19,D,mood_news_index,-0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-07-26,D,mood_news_index,0,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-08-02,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-08-09,D,mood_news_index,0,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-08-16,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-08-23,D,mood_news_index,0,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-08-30,D,mood_news_index,-0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-09-06,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-09-13,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-09-20,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-09-27,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-10-04,D,mood_news_index,0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-10-11,D,mood_news_index,0.06,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-10-18,D,mood_news_index,0.08,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-10-25,D,mood_news_index,0.04,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-11-01,D,mood_news_index,0.04,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-11-08,D,mood_news_index,0.09,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-11-15,D,mood_news_index,0.13,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-11-22,D,mood_news_index,0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-11-29,D,mood_news_index,0.1,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-12-06,D,mood_news_index,0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-12-13,D,mood_news_index,0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-12-20,D,mood_news_index,0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive"
-2026-07-27,D,nasdaq_close,26269,index,unverified,edition,2026-07-27,
-2026-10-06,D,nasdaq_close,27599.79,index,verified,AP index recap,2026-10-23,record close
-2026-10-20,D,nasdaq_close,26424.82,index,verified,AP index recap,2026-10-23,
-2026-11-04,D,nasdaq_close,25736.51,index,verified,Yahoo Finance,2026-12-04,
-2026-11-05,D,nasdaq_close,24315,index,verified,Yahoo Finance,2026-12-04,
-2026-11-06,D,nasdaq_close,24579.43,index,verified,Yahoo Finance,2026-12-04,
-2026-11-09,D,nasdaq_close,25253.14,index,verified,Yahoo Finance,2026-12-04,
-2026-11-10,D,nasdaq_close,25065.87,index,verified,AP via La Nacion (Nov 11 deltas) / journalarta,2026-11-14,
-2026-11-11,D,nasdaq_close,25466.19,index,verified,AP index recap via La Nacion,2026-11-14,"+400.31, +1.6%"
-2026-11-12,D,nasdaq_close,25366.09,index,verified,Yahoo Finance,2026-12-04,
-2026-11-13,D,nasdaq_close,25136.27,index,verified,Yahoo Finance,2026-11-23,
-2026-11-16,D,nasdaq_close,24509.76,index,verified,Yahoo Finance,2026-11-23,
-2026-11-17,D,nasdaq_close,24328.38,index,verified,Yahoo Finance,2026-11-23,
-2026-11-18,D,nasdaq_close,24429.88,index,verified,Yahoo Finance,2026-11-23,
-2026-11-19,D,nasdaq_close,23879.2,index,verified,Yahoo Finance,2026-11-23,
-2026-11-20,D,nasdaq_close,22617.73,index,verified,Yahoo Finance,2026-11-23,
-2026-11-23,D,nasdaq_close,24089.56,index,verified,Yahoo Finance,2026-11-23,
-2026-11-24,D,nasdaq_close,23733.54,index,verified,Yahoo Finance,2026-11-25,
-2026-11-25,D,nasdaq_close,23585.8,index,verified,Yahoo Finance,2026-11-26,
-2026-11-27,D,nasdaq_close,24129.5,index,verified,Yahoo Finance,2026-12-04,
-2026-11-30,D,nasdaq_close,24479.21,index,verified,Yahoo Finance,2026-12-04,
-2026-12-01,D,nasdaq_close,24800.05,index,verified,Yahoo Finance,2026-12-04,
-2026-12-02,D,nasdaq_close,24689.01,index,verified,Yahoo Finance,2026-12-04,
-2026-12-03,D,nasdaq_close,24773.02,index,verified,Yahoo Finance,2026-12-04,
-2026-12-04,D,nasdaq_close,24186.78,index,verified,Yahoo Finance,2026-12-04,
-2026-12-07,D,nasdaq_close,23826.04,index,verified,Yahoo Finance,2026-12-08,
-2026-12-08,D,nasdaq_close,24026.11,index,verified,Yahoo Finance,2026-12-09,
-2026-12-09,D,nasdaq_close,24063.38,index,verified,Yahoo Finance,2026-12-10,
-2026-12-10,D,nasdaq_close,23334.34,index,verified,Yahoo Finance,2026-12-11,
-2026-12-11,D,nasdaq_close,23587.96,index,verified,Yahoo Finance,2026-12-19,
-2026-12-14,D,nasdaq_close,23308.75,index,verified,Yahoo Finance,2026-12-19,
-2026-12-15,D,nasdaq_close,23106.43,index,verified,Yahoo Finance,2026-12-19,
-2026-12-16,D,nasdaq_close,23448.5,index,verified,Yahoo Finance,2026-12-19,
-2026-12-17,D,nasdaq_close,24420.18,index,verified,Yahoo Finance,2026-12-19,
-2026-12-18,D,nasdaq_close,24888.18,index,verified,Yahoo Finance,2026-12-19,
-2026-12-21,D,nasdaq_close,25017.28,index,verified,Yahoo Finance,2026-12-23,
-2026-12-22,D,nasdaq_close,24745.98,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,nasdaq_close,25028.96,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 24833.53 (unverified), corrected on 2026-12-24"
-2026-06-01,M,participation_pct,61.5,pct,unverified,edition,2026-07-27,
-2026-09-01,M,participation_pct,61.8,pct,verified,BLS,2026-10-23,
-2026-11-01,M,participation_pct,61.8,pct,verified,BLS via FRED,2026-12-09,
-2026-05-01,M,payrolls_k,63,thousands,verified,BLS via FRED,2026-11-23,
-2026-06-01,M,payrolls_k,31,thousands,verified,BLS via FRED,2026-10-23,consensus 113k; revised from 57 on 2026-11-23
-2026-07-01,M,payrolls_k,-10,thousands,verified,BLS,2026-10-23,revised; first loss of 2026
-2026-08-01,M,payrolls_k,186,thousands,verified,BLS via FRED,2026-10-23,revised from 133 on 2026-11-23
-2026-09-01,M,payrolls_k,3,thousands,verified,BLS via FRED,2026-10-23,revised from 29 (Oct 23 edition); Nov 6 report; consensus was 84k at first print; revised from 60 on 2026-12-04
-2026-10-01,M,payrolls_k,144,thousands,verified,BLS via FRED,2026-11-14,Nov 6 release; consensus ~65k; 12-mo avg 48k; revised from 165 on 2026-12-04
-2026-11-01,M,payrolls_k,-6,thousands,verified,BLS via FRED,2026-12-04,
-2026-05-01,M,pce_yoy_pct,3.8,pct,verified,BEA via FRED,2026-11-23,
-2026-06-01,M,pce_yoy_pct,3.5,pct,verified,BEA via FRED,2026-11-23,
-2026-07-01,M,pce_yoy_pct,3.4,pct,verified,BEA via FRED,2026-11-23,
-2026-08-01,M,pce_yoy_pct,3.5,pct,verified,BEA via FRED,2026-11-23,revised from 3.4 on 2026-11-26
-2026-09-01,M,pce_yoy_pct,3.7,pct,verified,BEA via FRED,2026-11-14,headline PCE; +0.5% MoM; revised from 3.6 on 2026-11-26
-2026-10-01,M,pce_yoy_pct,3.9,pct,verified,BEA via FRED,2026-11-26,revised from 3.8 on 2026-12-23
-2026-11-01,M,pce_yoy_pct,3.8,pct,verified,BEA via FRED,2026-12-23,
-2026-08-01,M,real_ahe_yoy_pct,-0.3,pct,verified,BLS,2026-09-25,
-2026-09-01,M,real_ahe_yoy_pct,-0.7,pct,verified,BLS,2026-10-23,
-2026-10-20,D,rut_close,2773.42,index,verified,AP index recap,2026-10-23,"Aug 11 edition listed ~3,027; likely wrong"
-2026-11-04,D,rut_close,2856.95,index,verified,Yahoo Finance,2026-12-04,
-2026-11-05,D,rut_close,2729.89,index,verified,Yahoo Finance,2026-12-04,
-2026-11-06,D,rut_close,2754.11,index,verified,Yahoo Finance,2026-12-04,
-2026-11-09,D,rut_close,2840.81,index,verified,Yahoo Finance,2026-12-04,
-2026-11-10,D,rut_close,2821.38,index,verified,Yahoo Finance,2026-12-04,
-2026-11-11,D,rut_close,2846.26,index,verified,Yahoo Finance,2026-12-04,
-2026-11-12,D,rut_close,2799.06,index,verified,Yahoo Finance,2026-12-04,
-2026-11-13,D,rut_close,2790.49,index,verified,Yahoo Finance,2026-11-23,
-2026-11-16,D,rut_close,2742.94,index,verified,Yahoo Finance,2026-11-23,
-2026-11-17,D,rut_close,2701.87,index,verified,Yahoo Finance,2026-11-23,
-2026-11-18,D,rut_close,2714.31,index,verified,Yahoo Finance,2026-11-23,
-2026-11-19,D,rut_close,2655.11,index,verified,Yahoo Finance,2026-11-23,
-2026-11-20,D,rut_close,2581.79,index,verified,Yahoo Finance,2026-11-23,
-2026-11-23,D,rut_close,2669.66,index,verified,Yahoo Finance,2026-11-23,
-2026-11-24,D,rut_close,2684.94,index,verified,Yahoo Finance,2026-11-25,
-2026-11-25,D,rut_close,2704.06,index,verified,Yahoo Finance,2026-11-26,
-2026-11-27,D,rut_close,2750.3,index,verified,Yahoo Finance,2026-12-04,
-2026-11-30,D,rut_close,2751.26,index,verified,Yahoo Finance,2026-12-04,
-2026-12-01,D,rut_close,2766.06,index,verified,Yahoo Finance,2026-12-04,
-2026-12-02,D,rut_close,2781.24,index,verified,Yahoo Finance,2026-12-04,
-2026-12-03,D,rut_close,2778.7,index,verified,Yahoo Finance,2026-12-04,
-2026-12-04,D,rut_close,2772.9,index,verified,Yahoo Finance,2026-12-04,
-2026-12-07,D,rut_close,2725.26,index,verified,Yahoo Finance,2026-12-08,
-2026-12-08,D,rut_close,2716.49,index,verified,Yahoo Finance,2026-12-09,
-2026-12-09,D,rut_close,2734.86,index,verified,Yahoo Finance,2026-12-10,
-2026-12-10,D,rut_close,2653.03,index,verified,Yahoo Finance,2026-12-11,
-2026-12-11,D,rut_close,2646.16,index,verified,Yahoo Finance,2026-12-19,
-2026-12-14,D,rut_close,2620.58,index,verified,Yahoo Finance,2026-12-19,
-2026-12-15,D,rut_close,2585.55,index,verified,Yahoo Finance,2026-12-19,
-2026-12-16,D,rut_close,2606.77,index,verified,Yahoo Finance,2026-12-19,
-2026-12-17,D,rut_close,2667.86,index,verified,Yahoo Finance,2026-12-19,
-2026-12-18,D,rut_close,2687.17,index,verified,Yahoo Finance,2026-12-19,
-2026-12-21,D,rut_close,2695.66,index,verified,Yahoo Finance,2026-12-23,
-2026-12-22,D,rut_close,2676.87,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,rut_close,2688.78,index,verified,Yahoo Finance,2026-12-24,
-2026-07-22,D,spx_close,7498.96,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-07-27,D,spx_close,7454,index,unverified,edition,2026-07-27,approximate
-2026-08-08,D,spx_close,7757,index,unverified,edition,2026-08-11,reported record close at the time
-2026-08-10,D,spx_close,7753,index,unverified,edition,2026-08-11,
-2026-08-11,D,spx_close,7728,index,unverified,edition,2026-08-11,intraday area
-2026-09-15,D,spx_close,7585.73,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-09-24,D,spx_close,7704.13,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-09-28,D,spx_close,7683.69,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-10-05,D,spx_close,7773.95,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-10-06,D,spx_close,7818.93,index,verified,AP index recap / Tapeboard,2026-10-23,record close
-2026-10-09,D,spx_close,7811.54,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-10-13,D,spx_close,7805.45,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-10-14,D,spx_close,7718.94,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-10-15,D,spx_close,7744.06,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-10-20,D,spx_close,7712.57,index,verified,AP index recap / Tapeboard,2026-10-23,
-2026-11-04,D,spx_close,7688.62,index,verified,Yahoo Finance,2026-12-04,
-2026-11-05,D,spx_close,7353.73,index,verified,Yahoo Finance,2026-12-04,
-2026-11-06,D,spx_close,7376.86,index,verified,Yahoo Finance,2026-12-04,
-2026-11-09,D,spx_close,7549.94,index,verified,Yahoo Finance,2026-12-04,
-2026-11-10,D,spx_close,7520.93,index,verified,AP via La Nacion (Nov 11 deltas) / journalarta,2026-11-14,"hot CPI selloff, -0.38%"
-2026-11-11,D,spx_close,7619.38,index,verified,AP index recap via La Nacion,2026-11-14,"+98.45, +1.3%; Zacks recap for 11/11 conflicts (says down) - AP arithmetic ties to Nov 10"
-2026-11-12,D,spx_close,7592.4,index,verified,Yahoo Finance,2026-12-04,
-2026-11-13,D,spx_close,7561.67,index,verified,Yahoo Finance,2026-11-23,
-2026-11-16,D,spx_close,7416.59,index,verified,Yahoo Finance,2026-11-23,
-2026-11-17,D,spx_close,7340.53,index,verified,Yahoo Finance,2026-11-23,
-2026-11-18,D,spx_close,7323.63,index,verified,Yahoo Finance,2026-11-23,
-2026-11-19,D,spx_close,7175.83,index,verified,Yahoo Finance,2026-11-23,
-2026-11-20,D,spx_close,6910.39,index,verified,Yahoo Finance,2026-11-23,
-2026-11-23,D,spx_close,7237.17,index,verified,Yahoo Finance,2026-11-23,
-2026-11-24,D,spx_close,7201.09,index,verified,Yahoo Finance,2026-11-25,
-2026-11-25,D,spx_close,7182.78,index,verified,Yahoo Finance,2026-11-26,
-2026-11-27,D,spx_close,7297.49,index,verified,Yahoo Finance,2026-12-04,
-2026-11-30,D,spx_close,7344.73,index,verified,Yahoo Finance,2026-12-04,
-2026-12-01,D,spx_close,7404.2,index,verified,Yahoo Finance,2026-12-04,
-2026-12-02,D,spx_close,7401.26,index,verified,Yahoo Finance,2026-12-04,
-2026-12-03,D,spx_close,7405.98,index,verified,Yahoo Finance,2026-12-04,
-2026-12-04,D,spx_close,7297.07,index,verified,Yahoo Finance,2026-12-04,
-2026-12-07,D,spx_close,7222.54,index,verified,Yahoo Finance,2026-12-08,
-2026-12-08,D,spx_close,7257.08,index,verified,Yahoo Finance,2026-12-09,
-2026-12-09,D,spx_close,7258.07,index,verified,Yahoo Finance,2026-12-10,
-2026-12-10,D,spx_close,7046.57,index,verified,Yahoo Finance,2026-12-11,"CPI day: -2.9%; reports cite sticky inflation, a hawkish Fed and chip stocks (news search snippets, unverified)"
-2026-12-11,D,spx_close,7066.17,index,verified,Yahoo Finance,2026-12-19,
-2026-12-14,D,spx_close,6984.58,index,verified,Yahoo Finance,2026-12-19,
-2026-12-15,D,spx_close,6893.46,index,verified,Yahoo Finance,2026-12-19,
-2026-12-16,D,spx_close,6974.08,index,verified,Yahoo Finance,2026-12-19,
-2026-12-17,D,spx_close,7196.6,index,verified,Yahoo Finance,2026-12-19,
-2026-12-18,D,spx_close,7301.33,index,verified,Yahoo Finance,2026-12-19,
-2026-12-21,D,spx_close,7349.16,index,verified,Yahoo Finance,2026-12-23,
-2026-12-22,D,spx_close,7318.07,index,verified,Yahoo Finance,2026-12-23,
-2026-12-23,D,spx_close,7378.44,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 7338.29 (unverified), corrected on 2026-12-24"
-2026-10-20,D,spx_ytd_pct,12.7,pct,verified,AP index recap,2026-10-23,
-2026-11-23,D,spx_ytd_pct,5.7,pct,verified,Yahoo Finance,2026-11-23,vs 2025-12-31 close
-2026-11-24,D,spx_ytd_pct,5.2,pct,verified,Yahoo Finance,2026-11-25,vs 2025-12-31 close
-2026-11-25,D,spx_ytd_pct,4.9,pct,verified,Yahoo Finance,2026-11-26,vs 2025-12-31 close
-2026-12-04,D,spx_ytd_pct,6.6,pct,verified,Yahoo Finance,2026-12-04,vs 2025-12-31 close
-2026-12-07,D,spx_ytd_pct,5.5,pct,verified,Yahoo Finance,2026-12-08,vs 2025-12-31 close
-2026-12-08,D,spx_ytd_pct,6,pct,verified,Yahoo Finance,2026-12-09,vs 2025-12-31 close
-2026-12-09,D,spx_ytd_pct,6,pct,verified,Yahoo Finance,2026-12-10,vs 2025-12-31 close
-2026-12-10,D,spx_ytd_pct,2.9,pct,verified,Yahoo Finance,2026-12-11,vs 2025-12-31 close
-2026-12-18,D,spx_ytd_pct,6.7,pct,verified,Yahoo Finance,2026-12-19,vs 2025-12-31 close
-2026-12-22,D,spx_ytd_pct,6.9,pct,verified,Yahoo Finance,2026-12-23,vs 2025-12-31 close
-2026-12-23,D,spx_ytd_pct,7.8,pct,verified,Yahoo Finance,2026-12-23,"vs 2025-12-31 close; closing value; first recorded mid-session at 14:43 UTC as 7.2 (unverified), corrected on 2026-12-24"
-2026-06-01,M,unemployment_pct,4.2,pct,unverified,BLS,2026-10-23,
-2026-08-01,M,unemployment_pct,4.1,pct,verified,BLS,2026-10-23,
-2026-09-01,M,unemployment_pct,4.2,pct,verified,BLS,2026-10-23,
-2026-10-01,M,unemployment_pct,4.1,pct,verified,BLS via IndustryWeek / ABC,2026-11-14,U-6 7.9% from 7.6%
-2026-11-01,M,unemployment_pct,4,pct,verified,BLS via FRED,2026-12-09,
-2026-06-30,D,usdjpy,163,jpy,unverified,edition,2026-07-27,weakest yen in ~40 years
-2026-10-15,D,usdjpy,158,jpy,verified,FXStreet / RoboForex,2026-10-23,approximate mid-Oct
-2026-11-04,D,usdjpy,158.44,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes
-2026-11-05,D,usdjpy,157.76,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes
-2026-11-06,D,usdjpy,158.23,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes
-2026-11-09,D,usdjpy,157.99,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes
-2026-11-10,D,usdjpy,158.76,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes
-2026-11-12,D,usdjpy,159.6,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes
-2026-11-13,D,usdjpy,159.93,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes
-2026-11-16,D,usdjpy,159.65,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes
-2026-11-17,D,usdjpy,159.27,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes
-2026-11-18,D,usdjpy,159.25,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes
-2026-11-19,D,usdjpy,159.76,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes
-2026-11-20,D,usdjpy,158.76,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes
-2026-11-23,D,usdjpy,159.28,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes
-2026-11-30,D,usdjpy,159.74,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes
-2026-12-01,D,usdjpy,160.46,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes
-2026-12-02,D,usdjpy,160.95,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes
-2026-12-03,D,usdjpy,160.87,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes
-2026-12-04,D,usdjpy,160.55,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes
-2026-12-09,D,usdjpy,161.12,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes
-2026-12-10,D,usdjpy,161.46,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes
-2026-12-11,D,usdjpy,161.33,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes
-2026-12-14,D,usdjpy,161.79,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
-2026-12-15,D,usdjpy,161.93,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
-2026-12-16,D,usdjpy,162.17,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
-2026-12-17,D,usdjpy,161.64,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
-2026-12-18,D,usdjpy,161.67,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes
-2026-09-17,D,ust10y_pct,4.93,pct,verified,Tapeboard / InvestmentNews,2026-10-23,
-2026-09-28,D,ust10y_pct,5.23,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007
-2026-10-05,D,ust10y_pct,5.31,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007
-2026-10-09,D,ust10y_pct,5.24,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007
-2026-10-13,D,ust10y_pct,5.22,pct,verified,Tapeboard / InvestmentNews,2026-10-23,
-2026-10-15,D,ust10y_pct,5.1,pct,verified,Tapeboard / InvestmentNews,2026-10-23,
-2026-11-04,D,ust10y_pct,4.9,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-11-05,D,ust10y_pct,4.84,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-11-06,D,ust10y_pct,4.86,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-11-09,D,ust10y_pct,4.88,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-11-10,D,ust10y_pct,4.98,pct,verified,FRED (Treasury H.15),2026-11-14,single source; vs 5.31 peak Oct 5; was unverified; confirmed 2026-12-04
-2026-11-12,D,ust10y_pct,5.1,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-11-13,D,ust10y_pct,5.15,pct,verified,FRED (Treasury H.15),2026-11-23,
-2026-11-16,D,ust10y_pct,5.12,pct,verified,FRED (Treasury H.15),2026-11-23,
-2026-11-17,D,ust10y_pct,5.1,pct,verified,FRED (Treasury H.15),2026-11-23,
-2026-11-18,D,ust10y_pct,5.07,pct,verified,FRED (Treasury H.15),2026-11-23,
-2026-11-19,D,ust10y_pct,5.04,pct,verified,FRED (Treasury H.15),2026-11-23,
-2026-11-20,D,ust10y_pct,4.92,pct,verified,FRED (Treasury H.15),2026-11-23,
-2026-11-23,D,ust10y_pct,4.92,pct,verified,FRED (Treasury H.15),2026-11-25,
-2026-11-24,D,ust10y_pct,4.91,pct,verified,FRED (Treasury H.15),2026-11-26,
-2026-11-25,D,ust10y_pct,4.85,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-11-27,D,ust10y_pct,4.94,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-11-30,D,ust10y_pct,4.93,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-12-01,D,ust10y_pct,5.06,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-12-02,D,ust10y_pct,5.07,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-12-03,D,ust10y_pct,5.08,pct,verified,FRED (Treasury H.15),2026-12-04,
-2026-12-04,D,ust10y_pct,5.01,pct,verified,FRED (Treasury H.15),2026-12-08,
-2026-12-07,D,ust10y_pct,5.01,pct,verified,FRED (Treasury H.15),2026-12-09,
-2026-12-08,D,ust10y_pct,5.01,pct,verified,FRED (Treasury H.15),2026-12-10,
-2026-12-09,D,ust10y_pct,4.92,pct,verified,FRED (Treasury H.15),2026-12-11,
-2026-12-10,D,ust10y_pct,4.93,pct,verified,FRED (Treasury H.15),2026-12-19,
-2026-12-11,D,ust10y_pct,4.88,pct,verified,FRED (Treasury H.15),2026-12-19,
-2026-12-14,D,ust10y_pct,4.86,pct,verified,FRED (Treasury H.15),2026-12-19,
-2026-12-15,D,ust10y_pct,4.84,pct,verified,FRED (Treasury H.15),2026-12-19,
-2026-12-16,D,ust10y_pct,4.9,pct,verified,FRED (Treasury H.15),2026-12-19,
-2026-12-17,D,ust10y_pct,4.99,pct,verified,FRED (Treasury H.15),2026-12-19,
-2026-12-18,D,ust10y_pct,4.98,pct,verified,FRED (Treasury H.15),2026-12-23,
-2026-12-21,D,ust10y_pct,5.02,pct,verified,FRED (Treasury H.15),2026-12-23,
-2026-12-22,D,ust10y_pct,5.02,pct,verified,FRED (Treasury H.15),2026-12-24,
-2026-08-11,D,vix_close,15.28,index,unverified,edition,2026-08-11,
-2026-10-15,D,vix_close,16.02,index,verified,Tapeboard,2026-10-23,
-2026-11-04,D,vix_close,16.61,index,verified,FRED (Cboe),2026-12-04,
-2026-11-05,D,vix_close,28.18,index,verified,FRED (Cboe),2026-12-04,
-2026-11-06,D,vix_close,25.64,index,verified,FRED (Cboe),2026-12-04,
-2026-11-09,D,vix_close,19.92,index,verified,FRED (Cboe),2026-12-04,
-2026-11-10,D,vix_close,19.46,index,verified,FRED (Cboe),2026-11-14,single source; corrected from 19.63 on 2026-12-04
-2026-11-11,D,vix_close,17.49,index,verified,FRED (Cboe),2026-12-04,
-2026-11-12,D,vix_close,18.7,index,verified,FRED (Cboe),2026-12-04,
-2026-11-13,D,vix_close,19.3,index,verified,FRED (Cboe),2026-11-23,
-2026-11-16,D,vix_close,22.91,index,verified,FRED (Cboe),2026-11-23,
-2026-11-17,D,vix_close,25.46,index,verified,FRED (Cboe),2026-11-23,
-2026-11-18,D,vix_close,24.56,index,verified,FRED (Cboe),2026-11-23,
-2026-11-19,D,vix_close,28.44,index,verified,FRED (Cboe),2026-11-23,
-2026-11-20,D,vix_close,35.89,index,verified,FRED (Cboe),2026-11-23,
-2026-11-23,D,vix_close,26.62,index,verified,FRED (Cboe),2026-11-25,
-2026-11-24,D,vix_close,26.36,index,verified,FRED (Cboe),2026-11-26,
-2026-11-25,D,vix_close,28.29,index,verified,FRED (Cboe),2026-12-04,
-2026-11-26,D,vix_close,26.8,index,verified,FRED (Cboe),2026-12-04,
-2026-11-27,D,vix_close,23.81,index,verified,FRED (Cboe),2026-12-04,
-2026-11-30,D,vix_close,21.85,index,verified,FRED (Cboe),2026-12-04,corrected from 21.96 on 2026-12-09: FRED (Cboe) returned a different value on a later run (21.85)
-2026-12-01,D,vix_close,19.08,index,verified,FRED (Cboe),2026-12-04,corrected from 19.26 on 2026-12-09: FRED (Cboe) returned a different value on a later run (19.08)
-2026-12-02,D,vix_close,18.21,index,verified,FRED (Cboe),2026-12-04,corrected from 18.38 on 2026-12-09: FRED (Cboe) returned a different value on a later run (18.21)
-2026-12-03,D,vix_close,18.46,index,verified,FRED (Cboe),2026-12-04,
-2026-12-04,D,vix_close,21.67,index,verified,FRED (Cboe),2026-12-08,
-2026-12-07,D,vix_close,23.26,index,verified,FRED (Cboe),2026-12-09,
-2026-12-08,D,vix_close,21.83,index,verified,FRED (Cboe),2026-12-10,
-2026-12-09,D,vix_close,20.73,index,verified,FRED (Cboe),2026-12-11,
-2026-12-10,D,vix_close,26.23,index,verified,FRED (Cboe),2026-12-19,
-2026-12-11,D,vix_close,23.25,index,verified,FRED (Cboe),2026-12-19,
-2026-12-14,D,vix_close,24.61,index,verified,FRED (Cboe),2026-12-19,
-2026-12-15,D,vix_close,25.4,index,verified,FRED (Cboe),2026-12-19,
-2026-12-16,D,vix_close,23.77,index,verified,FRED (Cboe),2026-12-19,
-2026-12-17,D,vix_close,20.38,index,verified,FRED (Cboe),2026-12-19,
-2026-12-18,D,vix_close,17.39,index,verified,FRED (Cboe),2026-12-23,
-2026-12-21,D,vix_close,17,index,verified,FRED (Cboe),2026-12-23,
-2026-12-22,D,vix_close,17.35,index,verified,FRED (Cboe),2026-12-23,
-2026-08-11,D,wti_usd,83,usd_bbl,unverified,edition,2026-08-11,
-2026-10-15,D,wti_usd,95.69,usd_bbl,verified,Tapeboard,2026-10-23,
-2026-11-04,D,wti_usd,91.73,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-05,D,wti_usd,94.05,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-06,D,wti_usd,94.37,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-09,D,wti_usd,90.4,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-10,D,wti_usd,89.62,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-11,D,wti_usd,89.62,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-12,D,wti_usd,92.3,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-13,D,wti_usd,91.96,usd_bbl,verified,FRED (EIA),2026-11-23,
-2026-11-16,D,wti_usd,89.24,usd_bbl,verified,FRED (EIA),2026-11-23,
-2026-11-17,D,wti_usd,89.53,usd_bbl,verified,FRED (EIA),2026-11-23,
-2026-11-18,D,wti_usd,86.81,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-19,D,wti_usd,86.78,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-20,D,wti_usd,87.59,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-23,D,wti_usd,81.42,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-24,D,wti_usd,82.24,usd_bbl,verified,FRED (EIA),2026-11-26,
-2026-11-25,D,wti_usd,84.02,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-27,D,wti_usd,83.44,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-11-30,D,wti_usd,82.77,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-12-01,D,wti_usd,86.72,usd_bbl,verified,FRED (EIA),2026-12-04,
-2026-12-02,D,wti_usd,87.39,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-03,D,wti_usd,84.71,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-04,D,wti_usd,85.15,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-07,D,wti_usd,83.58,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-08,D,wti_usd,84.21,usd_bbl,verified,FRED (EIA),2026-12-10,
-2026-12-09,D,wti_usd,83.93,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-10,D,wti_usd,83.75,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-11,D,wti_usd,79,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-14,D,wti_usd,79.19,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-15,D,wti_usd,77.73,usd_bbl,verified,FRED (EIA),2026-12-19,
-2026-12-16,D,wti_usd,80.1,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-17,D,wti_usd,83.67,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-18,D,wti_usd,83.67,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-21,D,wti_usd,84.47,usd_bbl,verified,FRED (EIA),2026-12-24,
-2026-12-22,D,wti_usd,86.64,usd_bbl,verified,FRED (EIA),2026-12-24,
+obs_date,freq,metric,value,unit,quality,source,edition,note,url
+2026-05-01,M,ahe_yoy_pct,3.3,pct,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/CES0500000003
+2026-06-01,M,ahe_yoy_pct,3.4,pct,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/CES0500000003
+2026-07-01,M,ahe_yoy_pct,3.2,pct,verified,BLS,2026-08-19,,
+2026-08-01,M,ahe_yoy_pct,3.1,pct,verified,BLS via FRED,2026-09-25,was unverified; confirmed 2026-11-23,https://fred.stlouisfed.org/series/CES0500000003
+2026-09-01,M,ahe_yoy_pct,3.2,pct,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/CES0500000003
+2026-10-01,M,ahe_yoy_pct,3.2,pct,verified,BLS via FRED,2026-11-14,below CPI; real wage not yet computed (no Oct CPI YoY); revised from 3.1 on 2026-12-04,https://fred.stlouisfed.org/series/CES0500000003
+2026-11-01,M,ahe_yoy_pct,3,pct,verified,BLS via FRED,2026-12-04,,https://fred.stlouisfed.org/series/CES0500000003
+2026-06-01,event,boj_rate_pct,1.0,pct,unverified,edition,2026-07-27,,
+2026-09-01,event,boj_rate_pct,1.25,pct,verified,Bank of Japan via FXStreet,2026-10-23,"Sep meeting; exact date unconfirmed; BOJ statement is dated Sep 18, 2026 (7-2 vote), read on boj.or.jp 2026-12-18",https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf
+2026-10-30,event,boj_rate_pct,1.25,pct,verified,Bank of Japan (Oct 30 statement),2026-11-23,"hold, 8-1 vote; Takata proposed 1.5; next meeting Dec 17-18",https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf
+2026-12-18,event,boj_rate_pct,1.5,pct,verified,Bank of Japan (Dec 18 statement),2026-12-18,"25bp hike to 1.5%, 7-2 vote; Asada and Sato dissented for a hold; effective Dec 21; basic loan rate 1.75%",https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf
+2026-03-01,event,brent_usd,119.5,usd_bbl,unverified,edition,2026-07-27,war-time peak during Hormuz closure,
+2026-07-27,D,brent_usd,78,usd_bbl,unverified,edition,2026-07-27,,
+2026-10-20,D,brent_usd,109,usd_bbl,verified,OilPrice.com,2026-10-23,neared 112 intraday,
+2026-11-04,D,brent_usd,91.84,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-05,D,brent_usd,97.96,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-06,D,brent_usd,97.83,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-09,D,brent_usd,91.03,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-10,D,brent_usd,90.16,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-11,D,brent_usd,92.14,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-12,D,brent_usd,95.42,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-13,D,brent_usd,95.17,usd_bbl,verified,FRED (EIA),2026-11-23,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-16,D,brent_usd,92.9,usd_bbl,verified,FRED (EIA),2026-11-23,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-17,D,brent_usd,92.94,usd_bbl,verified,FRED (EIA),2026-11-23,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-18,D,brent_usd,92.88,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-19,D,brent_usd,95.17,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-20,D,brent_usd,92.76,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-23,D,brent_usd,91.2,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-24,D,brent_usd,91.8,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-25,D,brent_usd,96.11,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-26,D,brent_usd,98.14,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-27,D,brent_usd,99.91,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-11-30,D,brent_usd,99.13,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-01,D,brent_usd,98.28,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-02,D,brent_usd,101.81,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-03,D,brent_usd,99.52,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-04,D,brent_usd,96.89,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-07,D,brent_usd,95.19,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-08,D,brent_usd,101.36,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-09,D,brent_usd,95.7,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-10,D,brent_usd,90.83,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-11,D,brent_usd,84.37,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-14,D,brent_usd,84.28,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-15,D,brent_usd,83.33,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-16,D,brent_usd,85.39,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-17,D,brent_usd,92.59,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-18,D,brent_usd,90.39,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-21,D,brent_usd,92.01,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-12-22,D,brent_usd,93.05,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILBRENTEU
+2026-05-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/CPILFESL
+2026-06-01,M,core_cpi_mom_pct,0.0,pct,verified,BLS,2026-10-23,,
+2026-07-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS,2026-10-23,,
+2026-08-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS,2026-10-23,consensus 0.2,
+2026-09-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS,2026-10-23,consensus 0.2,
+2026-10-01,M,core_cpi_mom_pct,0.3,pct,verified,BLS via StockAnalysis / investingLive,2026-11-14,consensus 0.2; third straight 0.3,
+2026-11-01,M,core_cpi_mom_pct,0.2,pct,verified,BLS via FRED,2026-12-11,"consensus 0.2; in line (via CNBC search snippet, unverified); first print below 0.3 since July",https://fred.stlouisfed.org/series/CPILFESL
+2026-05-01,M,core_cpi_yoy_pct,2.9,pct,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/CPILFENS
+2026-06-01,M,core_cpi_yoy_pct,2.6,pct,verified,BLS,2026-10-23,,
+2026-07-01,M,core_cpi_yoy_pct,2.5,pct,verified,BLS,2026-10-23,,
+2026-08-01,M,core_cpi_yoy_pct,2.4,pct,verified,BLS,2026-10-23,,
+2026-09-01,M,core_cpi_yoy_pct,2.6,pct,verified,BLS,2026-10-23,,
+2026-11-01,M,core_cpi_yoy_pct,2.9,pct,verified,BLS via FRED,2026-12-11,"consensus 2.9 (search snippet, unverified); up from 2.6 in Sep partly as a base effect: BLS collected no Oct 2025 prices, which held down the Nov 2025 base",https://fred.stlouisfed.org/series/CPILFENS
+2026-05-01,M,core_pce_yoy_pct,3.2,pct,verified,BEA via FRED,2026-11-23,,https://fred.stlouisfed.org/series/PCEPILFE
+2026-06-01,M,core_pce_yoy_pct,3,pct,verified,BEA via FRED,2026-11-23,,https://fred.stlouisfed.org/series/PCEPILFE
+2026-07-01,M,core_pce_yoy_pct,3,pct,verified,BEA via FRED,2026-11-23,,https://fred.stlouisfed.org/series/PCEPILFE
+2026-08-01,M,core_pce_yoy_pct,3.1,pct,verified,BEA via FRED,2026-11-23,revised from 3 on 2026-12-23,https://fred.stlouisfed.org/series/PCEPILFE
+2026-09-01,M,core_pce_yoy_pct,3.2,pct,verified,BEA via FRED,2026-10-23,"was BofA estimate 3.1; BEA confirms 3.1% YoY, +0.3% MoM; Aug was 3.0%; revised from 3.1 on 2026-12-23",https://fred.stlouisfed.org/series/PCEPILFE
+2026-10-01,M,core_pce_yoy_pct,3.3,pct,verified,BEA via FRED,2026-11-23,nowcast from Oct CPI; BEA release for Oct not yet out; was estimate; confirmed 2026-11-26,https://fred.stlouisfed.org/series/PCEPILFE
+2026-11-01,M,core_pce_yoy_pct,3.4,pct,verified,BEA via FRED,2026-12-23,,https://fred.stlouisfed.org/series/PCEPILFE
+2026-05-01,M,cpi_mom_pct,0.5,pct,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/CPIAUCSL
+2026-06-01,M,cpi_mom_pct,-0.4,pct,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/CPIAUCSL
+2026-07-01,M,cpi_mom_pct,0.1,pct,verified,BLS,2026-10-23,,
+2026-08-01,M,cpi_mom_pct,0.4,pct,verified,BLS,2026-10-23,,
+2026-09-01,M,cpi_mom_pct,0.6,pct,verified,BLS,2026-10-23,,
+2026-10-01,M,cpi_mom_pct,0.4,pct,verified,BLS via StockAnalysis / StockTitan / CBS,2026-11-14,consensus 0.3; Nov 10 release,
+2026-11-01,M,cpi_mom_pct,-0.1,pct,verified,BLS via FRED,2026-12-11,"consensus -0.1; in line (Dow Jones, via CNBC search snippet, unverified); gasoline fell",https://fred.stlouisfed.org/series/CPIAUCSL
+2026-05-01,M,cpi_yoy_pct,4.2,pct,verified,BLS,2026-10-23,3-year high,
+2026-06-01,M,cpi_yoy_pct,3.5,pct,verified,BLS,2026-10-23,Aug 11 edition said 3.6; BLS-cited figure is 3.5,
+2026-07-01,M,cpi_yoy_pct,3.4,pct,verified,BLS,2026-10-23,,
+2026-08-01,M,cpi_yoy_pct,3.4,pct,verified,BLS,2026-10-23,,
+2026-09-01,M,cpi_yoy_pct,3.7,pct,verified,BLS,2026-10-23,,
+2026-11-01,M,cpi_yoy_pct,3.7,pct,verified,BLS via FRED,2026-12-11,"consensus 3.7; in line (Dow Jones, via CNBC search snippet, unverified); same as Sep",https://fred.stlouisfed.org/series/CPIAUCNS
+2026-07-27,D,dow_close,52659,index,unverified,edition,2026-07-27,,
+2026-10-20,D,dow_close,52495.88,index,verified,AP index recap,2026-10-23,,
+2026-11-04,D,dow_close,53356.12,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-05,D,dow_close,51523.06,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-06,D,dow_close,51285.73,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-09,D,dow_close,52389.75,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-10,D,dow_close,52231.89,index,verified,AP via La Nacion (Nov 11 deltas) / journalarta,2026-11-14,,
+2026-11-11,D,dow_close,52486.49,index,verified,AP index recap via La Nacion,2026-11-14,"+254.60, +0.5%",
+2026-11-12,D,dow_close,52297.09,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-13,D,dow_close,52347.55,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-16,D,dow_close,51608.17,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-17,D,dow_close,50759.42,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-18,D,dow_close,50198.17,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-19,D,dow_close,49097.06,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-20,D,dow_close,48147.33,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-23,D,dow_close,49595.31,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-24,D,dow_close,50018.7,index,verified,Yahoo Finance,2026-11-25,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-25,D,dow_close,50182.9,index,verified,Yahoo Finance,2026-11-26,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-27,D,dow_close,50774.94,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-11-30,D,dow_close,50823.73,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-01,D,dow_close,50935.33,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-02,D,dow_close,51257.32,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-03,D,dow_close,51156.87,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-04,D,dow_close,50760.79,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-07,D,dow_close,50420.61,index,verified,Yahoo Finance,2026-12-08,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-08,D,dow_close,50738.8,index,verified,Yahoo Finance,2026-12-09,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-09,D,dow_close,50735.17,index,verified,Yahoo Finance,2026-12-10,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-10,D,dow_close,49148.59,index,verified,Yahoo Finance,2026-12-11,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-11,D,dow_close,48993.88,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-14,D,dow_close,48499.55,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-15,D,dow_close,47713.51,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-16,D,dow_close,47916.42,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-17,D,dow_close,48973.79,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-18,D,dow_close,49574.63,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-21,D,dow_close,49799.83,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-22,D,dow_close,49781.23,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5EDJI/history/
+2026-12-23,D,dow_close,50106.46,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 49960.47 (unverified), corrected on 2026-12-24",https://finance.yahoo.com/quote/%5EDJI/history/
+2026-01-01,event,fed_funds_lower_pct,3.5,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm
+2026-09-16,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023",https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm
+2026-10-28,event,fed_funds_lower_pct,3.75,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%",https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+2026-12-09,event,fed_funds_lower_pct,4,pct,verified,Federal Reserve,2026-12-09,"25bp hike, 12-0 vote; IORB 4.15%, ON RRP 4.00%, discount 4.25% (eff. Dec 10); SEP median year-end 2027 4.6% (Sep SEP 4.1%); Warsh submitted no projection",https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+2026-12-10,event,fed_funds_lower_pct,4,pct,verified,FRED (Federal Reserve),2026-12-19,,https://fred.stlouisfed.org/series/DFEDTARL
+2026-01-01,event,fed_funds_upper_pct,3.75,pct,verified,Federal Reserve,2026-09-25,range in effect through Sep 16,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm
+2026-09-16,event,fed_funds_upper_pct,4.0,pct,verified,Federal Reserve,2026-09-25,"25bp hike, 12-0 vote; first hike since 2023",https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm
+2026-10-28,event,fed_funds_upper_pct,4.0,pct,verified,Federal Reserve,2026-11-14,"Oct 28 hold, 10-2 vote; Cook and Hammack dissented for 25bp hike; IORB 3.90%",https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+2026-12-09,event,fed_funds_upper_pct,4.25,pct,verified,Federal Reserve,2026-12-09,"25bp hike, 12-0 vote; IORB 4.15%, ON RRP 4.00%, discount 4.25% (eff. Dec 10); SEP median year-end 2027 4.6% (Sep SEP 4.1%); Warsh submitted no projection",https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+2026-12-10,event,fed_funds_upper_pct,4.25,pct,verified,FRED (Federal Reserve),2026-12-19,,https://fred.stlouisfed.org/series/DFEDTARU
+2026-10-18,D,fomc_hike_odds_pct,14,pct,verified,Kalshi/Polymarket via DeFi Rate,2026-10-23,for Oct 27-28 meeting,
+2026-10-18,D,fomc_hike_odds_pct,74,pct,verified,Kalshi/Polymarket via DeFi Rate,2026-10-23,for Dec 8-9 meeting,
+2026-11-10,D,fomc_hike_odds_pct,85,pct,verified,CME FedWatch via InvestmentNews / Polymarket via Crypto.news,2026-11-14,"for Dec 8-9 meeting, 25bp; 50bp odds 11.8% per Reuters; was 98.6% for 25bp pre-CPI (hike size repricing)",
+2026-11-13,D,fomc_hike_odds_pct,91.7,pct,unverified,"CME Group market wrap (Nov 13), search snippet",2026-11-23,"for Dec 8-9 meeting, 25bp; not confirmed on CME's own page",
+2026-08-12,D,gasoline_usd_gal,4.04,usd_gal,verified,AAA via news,2026-08-19,,
+2026-10-14,D,gasoline_usd_gal,4.33,usd_gal,verified,AAA via news,2026-10-23,,
+2026-11-09,D,gasoline_usd_gal,3.995,usd_gal,verified,FRED (EIA),2026-12-04,"weekly national regular average, dated to the Monday",https://fred.stlouisfed.org/series/GASREGW
+2026-11-16,D,gasoline_usd_gal,3.805,usd_gal,verified,FRED (EIA),2026-11-23,"weekly national regular average, dated to the Monday",https://fred.stlouisfed.org/series/GASREGW
+2026-11-23,D,gasoline_usd_gal,3.642,usd_gal,verified,FRED (EIA),2026-11-25,"weekly national regular average, dated to the Monday",https://fred.stlouisfed.org/series/GASREGW
+2026-11-30,D,gasoline_usd_gal,3.505,usd_gal,verified,FRED (EIA),2026-12-04,"weekly national regular average, dated to the Monday",https://fred.stlouisfed.org/series/GASREGW
+2026-12-07,D,gasoline_usd_gal,3.464,usd_gal,verified,FRED (EIA),2026-12-09,"weekly national regular average, dated to the Monday",https://fred.stlouisfed.org/series/GASREGW
+2026-12-14,D,gasoline_usd_gal,3.393,usd_gal,verified,FRED (EIA),2026-12-19,"weekly national regular average, dated to the Monday",https://fred.stlouisfed.org/series/GASREGW
+2026-12-21,D,gasoline_usd_gal,3.324,usd_gal,verified,FRED (EIA),2026-12-23,"weekly national regular average, dated to the Monday",https://fred.stlouisfed.org/series/GASREGW
+2026-08-11,D,gold_usd,4428,usd_oz,unverified,edition,2026-08-11,,
+2026-10-15,D,gold_usd,4198,usd_oz,verified,Tapeboard,2026-10-23,"Sep 25 edition overstated at ~4,480",
+2026-11-04,D,gold_usd,4073,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-05,D,gold_usd,4113.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-06,D,gold_usd,4074.9,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-09,D,gold_usd,4114.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-10,D,gold_usd,4030.2,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-11,D,gold_usd,4000.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-12,D,gold_usd,3885.3,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-13,D,gold_usd,3886.3,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-16,D,gold_usd,3853,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-17,D,gold_usd,3864.2,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-18,D,gold_usd,3741.9,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-19,D,gold_usd,3685.5,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-20,D,gold_usd,3515.4,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-23,D,gold_usd,3651.4,usd_oz,verified,Yahoo Finance,2026-11-23,"front-month COMEX futures settle, not London spot; corrected from 3631.6 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-24,D,gold_usd,3561.9,usd_oz,verified,Yahoo Finance,2026-11-24,"front-month COMEX futures settle, not London spot; corrected from 3623.4 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-25,D,gold_usd,3535.8,usd_oz,verified,Yahoo Finance,2026-11-26,"front-month COMEX futures settle, not London spot; corrected from 3605.6 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-26,D,gold_usd,3660.4,usd_oz,verified,Yahoo Finance,2026-11-27,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-27,D,gold_usd,3639.6,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-11-30,D,gold_usd,3665.8,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-01,D,gold_usd,3627.7,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-02,D,gold_usd,3679.5,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-03,D,gold_usd,3770.9,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-04,D,gold_usd,3783.3,usd_oz,verified,Yahoo Finance,2026-12-04,"front-month COMEX futures settle, not London spot; corrected from 3820.1 on 2026-12-09: first value was an unsettled Yahoo bar; replaced with Yahoo's later settled value (repeated across later runs)",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-07,D,gold_usd,3784.8,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-08,D,gold_usd,3797.1,usd_oz,verified,Yahoo Finance,2026-12-08,"front-month COMEX futures settle, not London spot; settle updated from 3803.8 on 2026-12-09; settle updated from 3785.7 on 2026-12-09",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-09,D,gold_usd,3801.8,usd_oz,verified,Yahoo Finance,2026-12-10,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-10,D,gold_usd,3745.8,usd_oz,verified,Yahoo Finance,2026-12-11,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-11,D,gold_usd,3743.7,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-14,D,gold_usd,3689.6,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-15,D,gold_usd,3738.1,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-16,D,gold_usd,3638.8,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-17,D,gold_usd,3734.6,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-18,D,gold_usd,3677.9,usd_oz,verified,Yahoo Finance,2026-12-19,"front-month COMEX futures settle, not London spot; settle updated from 3675.1 on 2026-12-23",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-21,D,gold_usd,3635.9,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-22,D,gold_usd,3607.3,usd_oz,verified,Yahoo Finance,2026-12-23,"front-month COMEX futures settle, not London spot; settle updated from 3625.1 on 2026-12-23",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-12-23,D,gold_usd,3640.5,usd_oz,verified,Yahoo Finance,2026-12-24,"front-month COMEX futures settle, not London spot",https://finance.yahoo.com/quote/GC%3DF/history/
+2026-07-27,D,jgb10y_pct,2.8,pct,unverified,edition,2026-07-27,,
+2026-11-04,D,mkt_hike_prob_pct,89.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-05,D,mkt_hike_prob_pct,82.3,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-06,D,mkt_hike_prob_pct,88.8,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-09,D,mkt_hike_prob_pct,92,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-10,D,mkt_hike_prob_pct,97.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-11,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-12,D,mkt_hike_prob_pct,98.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-13,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-16,D,mkt_hike_prob_pct,97.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-17,D,mkt_hike_prob_pct,97.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-18,D,mkt_hike_prob_pct,98.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-19,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-20,D,mkt_hike_prob_pct,94.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-23,D,mkt_hike_prob_pct,97.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-24,D,mkt_hike_prob_pct,97.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-25,D,mkt_hike_prob_pct,96.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-27,D,mkt_hike_prob_pct,97.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-30,D,mkt_hike_prob_pct,98.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-01,D,mkt_hike_prob_pct,98.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-02,D,mkt_hike_prob_pct,99,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-03,D,mkt_hike_prob_pct,98.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-04,D,mkt_hike_prob_pct,99.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-07,D,mkt_hike_prob_pct,99.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-08,D,mkt_hike_prob_pct,100,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 3.75-4.00% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-09,D,mkt_hike_prob_pct,78.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2026-12-16, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-10,D,mkt_hike_prob_pct,71.7,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.25-4.50% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-11,D,mkt_hike_prob_pct,91.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-14,D,mkt_hike_prob_pct,91.9,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-15,D,mkt_hike_prob_pct,91.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-16,D,mkt_hike_prob_pct,91.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-17,D,mkt_hike_prob_pct,93.1,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-18,D,mkt_hike_prob_pct,93.5,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-21,D,mkt_hike_prob_pct,94.2,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-22,D,mkt_hike_prob_pct,94.4,pct,verified,Atlanta Fed MPT (CME options),2026-12-24,"average rate over the 3 months from 2027-03-17, vs the 4.00-4.25% range",https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-04,D,mkt_rate_dec2027_pct,4.47,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-05,D,mkt_rate_dec2027_pct,4.35,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-06,D,mkt_rate_dec2027_pct,4.38,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-09,D,mkt_rate_dec2027_pct,4.41,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-10,D,mkt_rate_dec2027_pct,4.62,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-11,D,mkt_rate_dec2027_pct,4.7,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-12,D,mkt_rate_dec2027_pct,4.79,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-13,D,mkt_rate_dec2027_pct,4.8,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-16,D,mkt_rate_dec2027_pct,4.74,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-17,D,mkt_rate_dec2027_pct,4.68,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-18,D,mkt_rate_dec2027_pct,4.69,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-19,D,mkt_rate_dec2027_pct,4.67,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-20,D,mkt_rate_dec2027_pct,4.46,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-23,D,mkt_rate_dec2027_pct,4.51,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-24,D,mkt_rate_dec2027_pct,4.53,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-25,D,mkt_rate_dec2027_pct,4.48,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-27,D,mkt_rate_dec2027_pct,4.57,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-11-30,D,mkt_rate_dec2027_pct,4.61,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-01,D,mkt_rate_dec2027_pct,4.74,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-02,D,mkt_rate_dec2027_pct,4.78,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-03,D,mkt_rate_dec2027_pct,4.77,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-04,D,mkt_rate_dec2027_pct,4.71,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-07,D,mkt_rate_dec2027_pct,4.69,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-08,D,mkt_rate_dec2027_pct,4.72,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-09,D,mkt_rate_dec2027_pct,4.67,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-10,D,mkt_rate_dec2027_pct,4.66,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-11,D,mkt_rate_dec2027_pct,4.63,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-14,D,mkt_rate_dec2027_pct,4.6,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-15,D,mkt_rate_dec2027_pct,4.53,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-16,D,mkt_rate_dec2027_pct,4.57,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-17,D,mkt_rate_dec2027_pct,4.67,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-18,D,mkt_rate_dec2027_pct,4.7,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-21,D,mkt_rate_dec2027_pct,4.75,pct,verified,Atlanta Fed MPT (CME options),2026-12-23,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2026-12-22,D,mkt_rate_dec2027_pct,4.74,pct,verified,Atlanta Fed MPT (CME options),2026-12-24,average rate over the 3 months from 2027-12-15,https://www.atlantafed.org/cenfis/market-probability-tracker
+2025-12-01,M,mood_infl_exp_1y_pct,3.4,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-01-01,M,mood_infl_exp_1y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-02-01,M,mood_infl_exp_1y_pct,3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-03-01,M,mood_infl_exp_1y_pct,3.4,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-04-01,M,mood_infl_exp_1y_pct,3.6,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-05-01,M,mood_infl_exp_1y_pct,3.5,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-06-01,M,mood_infl_exp_1y_pct,3.7,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-07-01,M,mood_infl_exp_1y_pct,3.6,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-08-01,M,mood_infl_exp_1y_pct,3.6,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-09-01,M,mood_infl_exp_1y_pct,3.9,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-10-01,M,mood_infl_exp_1y_pct,3.9,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-11-01,M,mood_infl_exp_1y_pct,3.5,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2025-12-01,M,mood_infl_exp_3y_pct,3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-01-01,M,mood_infl_exp_3y_pct,3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-02-01,M,mood_infl_exp_3y_pct,3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-03-01,M,mood_infl_exp_3y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-04-01,M,mood_infl_exp_3y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-05-01,M,mood_infl_exp_3y_pct,3.1,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-06-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-07-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-08-01,M,mood_infl_exp_3y_pct,3.2,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-09-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-10-01,M,mood_infl_exp_3y_pct,3.3,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2026-11-01,M,mood_infl_exp_3y_pct,3.2,pct,verified,NY Fed SCE,2026-12-23,,https://www.newyorkfed.org/microeconomics/sce
+2025-12-01,M,mood_job_loss_prob_pct,15.2,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-01-01,M,mood_job_loss_prob_pct,14.8,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-02-01,M,mood_job_loss_prob_pct,13.8,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-03-01,M,mood_job_loss_prob_pct,14.4,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-04-01,M,mood_job_loss_prob_pct,14.6,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-05-01,M,mood_job_loss_prob_pct,15.1,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-06-01,M,mood_job_loss_prob_pct,14.1,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-07-01,M,mood_job_loss_prob_pct,14.2,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-08-01,M,mood_job_loss_prob_pct,13.8,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-09-01,M,mood_job_loss_prob_pct,13.5,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-10-01,M,mood_job_loss_prob_pct,13.9,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-11-01,M,mood_job_loss_prob_pct,15.4,pct,verified,NY Fed SCE,2026-12-23,chance of losing one's job in the next 12 months,https://www.newyorkfed.org/microeconomics/sce
+2026-01-04,D,mood_news_index,0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-01-11,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-01-18,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-01-25,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-02-01,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-02-08,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-02-15,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-02-22,D,mood_news_index,0.06,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-03-01,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-03-08,D,mood_news_index,-0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-03-15,D,mood_news_index,-0.17,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-03-22,D,mood_news_index,-0.22,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-03-29,D,mood_news_index,-0.21,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-04-05,D,mood_news_index,-0.2,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-04-12,D,mood_news_index,-0.2,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-04-19,D,mood_news_index,-0.17,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-04-26,D,mood_news_index,-0.13,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-05-03,D,mood_news_index,-0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-05-10,D,mood_news_index,-0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-05-17,D,mood_news_index,-0.08,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-05-24,D,mood_news_index,-0.06,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-05-31,D,mood_news_index,-0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-06-07,D,mood_news_index,-0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-06-14,D,mood_news_index,-0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-06-21,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-06-28,D,mood_news_index,0.03,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-07-05,D,mood_news_index,0.09,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-07-12,D,mood_news_index,0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-07-19,D,mood_news_index,-0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-07-26,D,mood_news_index,0,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-08-02,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-08-09,D,mood_news_index,0,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-08-16,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-08-23,D,mood_news_index,0,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-08-30,D,mood_news_index,-0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-09-06,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-09-13,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-09-20,D,mood_news_index,0.01,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-09-27,D,mood_news_index,0.02,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-10-04,D,mood_news_index,0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-10-11,D,mood_news_index,0.06,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-10-18,D,mood_news_index,0.08,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-10-25,D,mood_news_index,0.04,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-11-01,D,mood_news_index,0.04,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-11-08,D,mood_news_index,0.09,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-11-15,D,mood_news_index,0.13,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-11-22,D,mood_news_index,0.07,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-11-29,D,mood_news_index,0.1,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-12-06,D,mood_news_index,0.11,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-12-13,D,mood_news_index,0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-12-20,D,mood_news_index,0.05,index,verified,SF Fed News Sentiment,2026-12-23,"weekly reading, dated to the Sunday; above 0 is positive",https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+2026-07-27,D,nasdaq_close,26269,index,unverified,edition,2026-07-27,,
+2026-10-06,D,nasdaq_close,27599.79,index,verified,AP index recap,2026-10-23,record close,
+2026-10-20,D,nasdaq_close,26424.82,index,verified,AP index recap,2026-10-23,,
+2026-11-04,D,nasdaq_close,25736.51,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-05,D,nasdaq_close,24315,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-06,D,nasdaq_close,24579.43,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-09,D,nasdaq_close,25253.14,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-10,D,nasdaq_close,25065.87,index,verified,AP via La Nacion (Nov 11 deltas) / journalarta,2026-11-14,,
+2026-11-11,D,nasdaq_close,25466.19,index,verified,AP index recap via La Nacion,2026-11-14,"+400.31, +1.6%",
+2026-11-12,D,nasdaq_close,25366.09,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-13,D,nasdaq_close,25136.27,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-16,D,nasdaq_close,24509.76,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-17,D,nasdaq_close,24328.38,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-18,D,nasdaq_close,24429.88,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-19,D,nasdaq_close,23879.2,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-20,D,nasdaq_close,22617.73,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-23,D,nasdaq_close,24089.56,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-24,D,nasdaq_close,23733.54,index,verified,Yahoo Finance,2026-11-25,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-25,D,nasdaq_close,23585.8,index,verified,Yahoo Finance,2026-11-26,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-27,D,nasdaq_close,24129.5,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-11-30,D,nasdaq_close,24479.21,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-01,D,nasdaq_close,24800.05,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-02,D,nasdaq_close,24689.01,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-03,D,nasdaq_close,24773.02,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-04,D,nasdaq_close,24186.78,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-07,D,nasdaq_close,23826.04,index,verified,Yahoo Finance,2026-12-08,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-08,D,nasdaq_close,24026.11,index,verified,Yahoo Finance,2026-12-09,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-09,D,nasdaq_close,24063.38,index,verified,Yahoo Finance,2026-12-10,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-10,D,nasdaq_close,23334.34,index,verified,Yahoo Finance,2026-12-11,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-11,D,nasdaq_close,23587.96,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-14,D,nasdaq_close,23308.75,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-15,D,nasdaq_close,23106.43,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-16,D,nasdaq_close,23448.5,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-17,D,nasdaq_close,24420.18,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-18,D,nasdaq_close,24888.18,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-21,D,nasdaq_close,25017.28,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-22,D,nasdaq_close,24745.98,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-12-23,D,nasdaq_close,25028.96,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 24833.53 (unverified), corrected on 2026-12-24",https://finance.yahoo.com/quote/%5EIXIC/history/
+2026-06-01,M,participation_pct,61.5,pct,unverified,edition,2026-07-27,,
+2026-09-01,M,participation_pct,61.8,pct,verified,BLS,2026-10-23,,
+2026-11-01,M,participation_pct,61.8,pct,verified,BLS via FRED,2026-12-09,,https://fred.stlouisfed.org/series/CIVPART
+2026-05-01,M,payrolls_k,63,thousands,verified,BLS via FRED,2026-11-23,,https://fred.stlouisfed.org/series/PAYEMS
+2026-06-01,M,payrolls_k,31,thousands,verified,BLS via FRED,2026-10-23,consensus 113k; revised from 57 on 2026-11-23,https://fred.stlouisfed.org/series/PAYEMS
+2026-07-01,M,payrolls_k,-10,thousands,verified,BLS,2026-10-23,revised; first loss of 2026,
+2026-08-01,M,payrolls_k,186,thousands,verified,BLS via FRED,2026-10-23,revised from 133 on 2026-11-23,https://fred.stlouisfed.org/series/PAYEMS
+2026-09-01,M,payrolls_k,3,thousands,verified,BLS via FRED,2026-10-23,revised from 29 (Oct 23 edition); Nov 6 report; consensus was 84k at first print; revised from 60 on 2026-12-04,https://fred.stlouisfed.org/series/PAYEMS
+2026-10-01,M,payrolls_k,144,thousands,verified,BLS via FRED,2026-11-14,Nov 6 release; consensus ~65k; 12-mo avg 48k; revised from 165 on 2026-12-04,https://fred.stlouisfed.org/series/PAYEMS
+2026-11-01,M,payrolls_k,-6,thousands,verified,BLS via FRED,2026-12-04,,https://fred.stlouisfed.org/series/PAYEMS
+2026-05-01,M,pce_yoy_pct,3.8,pct,verified,BEA via FRED,2026-11-23,,https://fred.stlouisfed.org/series/PCEPI
+2026-06-01,M,pce_yoy_pct,3.5,pct,verified,BEA via FRED,2026-11-23,,https://fred.stlouisfed.org/series/PCEPI
+2026-07-01,M,pce_yoy_pct,3.4,pct,verified,BEA via FRED,2026-11-23,,https://fred.stlouisfed.org/series/PCEPI
+2026-08-01,M,pce_yoy_pct,3.5,pct,verified,BEA via FRED,2026-11-23,revised from 3.4 on 2026-11-26,https://fred.stlouisfed.org/series/PCEPI
+2026-09-01,M,pce_yoy_pct,3.7,pct,verified,BEA via FRED,2026-11-14,headline PCE; +0.5% MoM; revised from 3.6 on 2026-11-26,https://fred.stlouisfed.org/series/PCEPI
+2026-10-01,M,pce_yoy_pct,3.9,pct,verified,BEA via FRED,2026-11-26,revised from 3.8 on 2026-12-23,https://fred.stlouisfed.org/series/PCEPI
+2026-11-01,M,pce_yoy_pct,3.8,pct,verified,BEA via FRED,2026-12-23,,https://fred.stlouisfed.org/series/PCEPI
+2026-08-01,M,real_ahe_yoy_pct,-0.3,pct,verified,BLS,2026-09-25,,
+2026-09-01,M,real_ahe_yoy_pct,-0.7,pct,verified,BLS,2026-10-23,,
+2026-10-20,D,rut_close,2773.42,index,verified,AP index recap,2026-10-23,"Aug 11 edition listed ~3,027; likely wrong",
+2026-11-04,D,rut_close,2856.95,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-05,D,rut_close,2729.89,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-06,D,rut_close,2754.11,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-09,D,rut_close,2840.81,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-10,D,rut_close,2821.38,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-11,D,rut_close,2846.26,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-12,D,rut_close,2799.06,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-13,D,rut_close,2790.49,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-16,D,rut_close,2742.94,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-17,D,rut_close,2701.87,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-18,D,rut_close,2714.31,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-19,D,rut_close,2655.11,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-20,D,rut_close,2581.79,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-23,D,rut_close,2669.66,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-24,D,rut_close,2684.94,index,verified,Yahoo Finance,2026-11-25,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-25,D,rut_close,2704.06,index,verified,Yahoo Finance,2026-11-26,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-27,D,rut_close,2750.3,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-11-30,D,rut_close,2751.26,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-01,D,rut_close,2766.06,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-02,D,rut_close,2781.24,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-03,D,rut_close,2778.7,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-04,D,rut_close,2772.9,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-07,D,rut_close,2725.26,index,verified,Yahoo Finance,2026-12-08,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-08,D,rut_close,2716.49,index,verified,Yahoo Finance,2026-12-09,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-09,D,rut_close,2734.86,index,verified,Yahoo Finance,2026-12-10,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-10,D,rut_close,2653.03,index,verified,Yahoo Finance,2026-12-11,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-11,D,rut_close,2646.16,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-14,D,rut_close,2620.58,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-15,D,rut_close,2585.55,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-16,D,rut_close,2606.77,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-17,D,rut_close,2667.86,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-18,D,rut_close,2687.17,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-21,D,rut_close,2695.66,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-22,D,rut_close,2676.87,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-12-23,D,rut_close,2688.78,index,verified,Yahoo Finance,2026-12-24,,https://finance.yahoo.com/quote/%5ERUT/history/
+2026-07-22,D,spx_close,7498.96,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-07-27,D,spx_close,7454,index,unverified,edition,2026-07-27,approximate,
+2026-08-08,D,spx_close,7757,index,unverified,edition,2026-08-11,reported record close at the time,
+2026-08-10,D,spx_close,7753,index,unverified,edition,2026-08-11,,
+2026-08-11,D,spx_close,7728,index,unverified,edition,2026-08-11,intraday area,
+2026-09-15,D,spx_close,7585.73,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-09-24,D,spx_close,7704.13,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-09-28,D,spx_close,7683.69,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-10-05,D,spx_close,7773.95,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-10-06,D,spx_close,7818.93,index,verified,AP index recap / Tapeboard,2026-10-23,record close,
+2026-10-09,D,spx_close,7811.54,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-10-13,D,spx_close,7805.45,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-10-14,D,spx_close,7718.94,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-10-15,D,spx_close,7744.06,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-10-20,D,spx_close,7712.57,index,verified,AP index recap / Tapeboard,2026-10-23,,
+2026-11-04,D,spx_close,7688.62,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-05,D,spx_close,7353.73,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-06,D,spx_close,7376.86,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-09,D,spx_close,7549.94,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-10,D,spx_close,7520.93,index,verified,AP via La Nacion (Nov 11 deltas) / journalarta,2026-11-14,"hot CPI selloff, -0.38%",
+2026-11-11,D,spx_close,7619.38,index,verified,AP index recap via La Nacion,2026-11-14,"+98.45, +1.3%; Zacks recap for 11/11 conflicts (says down) - AP arithmetic ties to Nov 10",
+2026-11-12,D,spx_close,7592.4,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-13,D,spx_close,7561.67,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-16,D,spx_close,7416.59,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-17,D,spx_close,7340.53,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-18,D,spx_close,7323.63,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-19,D,spx_close,7175.83,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-20,D,spx_close,6910.39,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-23,D,spx_close,7237.17,index,verified,Yahoo Finance,2026-11-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-24,D,spx_close,7201.09,index,verified,Yahoo Finance,2026-11-25,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-25,D,spx_close,7182.78,index,verified,Yahoo Finance,2026-11-26,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-27,D,spx_close,7297.49,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-30,D,spx_close,7344.73,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-01,D,spx_close,7404.2,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-02,D,spx_close,7401.26,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-03,D,spx_close,7405.98,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-04,D,spx_close,7297.07,index,verified,Yahoo Finance,2026-12-04,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-07,D,spx_close,7222.54,index,verified,Yahoo Finance,2026-12-08,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-08,D,spx_close,7257.08,index,verified,Yahoo Finance,2026-12-09,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-09,D,spx_close,7258.07,index,verified,Yahoo Finance,2026-12-10,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-10,D,spx_close,7046.57,index,verified,Yahoo Finance,2026-12-11,"CPI day: -2.9%; reports cite sticky inflation, a hawkish Fed and chip stocks (news search snippets, unverified)",https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-11,D,spx_close,7066.17,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-14,D,spx_close,6984.58,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-15,D,spx_close,6893.46,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-16,D,spx_close,6974.08,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-17,D,spx_close,7196.6,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-18,D,spx_close,7301.33,index,verified,Yahoo Finance,2026-12-19,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-21,D,spx_close,7349.16,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-22,D,spx_close,7318.07,index,verified,Yahoo Finance,2026-12-23,,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-23,D,spx_close,7378.44,index,verified,Yahoo Finance,2026-12-23,"closing value; first recorded mid-session at 14:43 UTC as 7338.29 (unverified), corrected on 2026-12-24",https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-10-20,D,spx_ytd_pct,12.7,pct,verified,AP index recap,2026-10-23,,
+2026-11-23,D,spx_ytd_pct,5.7,pct,verified,Yahoo Finance,2026-11-23,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-24,D,spx_ytd_pct,5.2,pct,verified,Yahoo Finance,2026-11-25,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-11-25,D,spx_ytd_pct,4.9,pct,verified,Yahoo Finance,2026-11-26,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-04,D,spx_ytd_pct,6.6,pct,verified,Yahoo Finance,2026-12-04,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-07,D,spx_ytd_pct,5.5,pct,verified,Yahoo Finance,2026-12-08,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-08,D,spx_ytd_pct,6,pct,verified,Yahoo Finance,2026-12-09,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-09,D,spx_ytd_pct,6,pct,verified,Yahoo Finance,2026-12-10,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-10,D,spx_ytd_pct,2.9,pct,verified,Yahoo Finance,2026-12-11,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-18,D,spx_ytd_pct,6.7,pct,verified,Yahoo Finance,2026-12-19,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-22,D,spx_ytd_pct,6.9,pct,verified,Yahoo Finance,2026-12-23,vs 2025-12-31 close,https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-12-23,D,spx_ytd_pct,7.8,pct,verified,Yahoo Finance,2026-12-23,"vs 2025-12-31 close; closing value; first recorded mid-session at 14:43 UTC as 7.2 (unverified), corrected on 2026-12-24",https://finance.yahoo.com/quote/%5EGSPC/history/
+2026-06-01,M,unemployment_pct,4.2,pct,unverified,BLS,2026-10-23,,
+2026-08-01,M,unemployment_pct,4.1,pct,verified,BLS,2026-10-23,,
+2026-09-01,M,unemployment_pct,4.2,pct,verified,BLS,2026-10-23,,
+2026-10-01,M,unemployment_pct,4.1,pct,verified,BLS via IndustryWeek / ABC,2026-11-14,U-6 7.9% from 7.6%,
+2026-11-01,M,unemployment_pct,4,pct,verified,BLS via FRED,2026-12-09,,https://fred.stlouisfed.org/series/UNRATE
+2026-06-30,D,usdjpy,163,jpy,unverified,edition,2026-07-27,weakest yen in ~40 years,
+2026-10-15,D,usdjpy,158,jpy,verified,FXStreet / RoboForex,2026-10-23,approximate mid-Oct,
+2026-11-04,D,usdjpy,158.44,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-05,D,usdjpy,157.76,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-06,D,usdjpy,158.23,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-09,D,usdjpy,157.99,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-10,D,usdjpy,158.76,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-12,D,usdjpy,159.6,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-13,D,usdjpy,159.93,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-16,D,usdjpy,159.65,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-17,D,usdjpy,159.27,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-18,D,usdjpy,159.25,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-19,D,usdjpy,159.76,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-20,D,usdjpy,158.76,jpy,verified,FRED (Fed H.10),2026-11-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-23,D,usdjpy,159.28,jpy,verified,FRED (Fed H.10),2026-12-04,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-11-30,D,usdjpy,159.74,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-01,D,usdjpy,160.46,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-02,D,usdjpy,160.95,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-03,D,usdjpy,160.87,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-04,D,usdjpy,160.55,jpy,verified,FRED (Fed H.10),2026-12-09,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-09,D,usdjpy,161.12,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-10,D,usdjpy,161.46,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-11,D,usdjpy,161.33,jpy,verified,FRED (Fed H.10),2026-12-19,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-14,D,usdjpy,161.79,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-15,D,usdjpy,161.93,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-16,D,usdjpy,162.17,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-17,D,usdjpy,161.64,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-12-18,D,usdjpy,161.67,jpy,verified,FRED (Fed H.10),2026-12-23,H.10 noon NY rate; differs from intraday quotes,https://fred.stlouisfed.org/series/DEXJPUS
+2026-09-17,D,ust10y_pct,4.93,pct,verified,Tapeboard / InvestmentNews,2026-10-23,,
+2026-09-28,D,ust10y_pct,5.23,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007,
+2026-10-05,D,ust10y_pct,5.31,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007,
+2026-10-09,D,ust10y_pct,5.24,pct,verified,Tapeboard / InvestmentNews,2026-10-23,highest since 2007,
+2026-10-13,D,ust10y_pct,5.22,pct,verified,Tapeboard / InvestmentNews,2026-10-23,,
+2026-10-15,D,ust10y_pct,5.1,pct,verified,Tapeboard / InvestmentNews,2026-10-23,,
+2026-11-04,D,ust10y_pct,4.9,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-11-05,D,ust10y_pct,4.84,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-11-06,D,ust10y_pct,4.86,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-11-09,D,ust10y_pct,4.88,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-11-10,D,ust10y_pct,4.98,pct,verified,FRED (Treasury H.15),2026-11-14,single source; vs 5.31 peak Oct 5; was unverified; confirmed 2026-12-04,https://fred.stlouisfed.org/series/DGS10
+2026-11-12,D,ust10y_pct,5.1,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-11-13,D,ust10y_pct,5.15,pct,verified,FRED (Treasury H.15),2026-11-23,,https://fred.stlouisfed.org/series/DGS10
+2026-11-16,D,ust10y_pct,5.12,pct,verified,FRED (Treasury H.15),2026-11-23,,https://fred.stlouisfed.org/series/DGS10
+2026-11-17,D,ust10y_pct,5.1,pct,verified,FRED (Treasury H.15),2026-11-23,,https://fred.stlouisfed.org/series/DGS10
+2026-11-18,D,ust10y_pct,5.07,pct,verified,FRED (Treasury H.15),2026-11-23,,https://fred.stlouisfed.org/series/DGS10
+2026-11-19,D,ust10y_pct,5.04,pct,verified,FRED (Treasury H.15),2026-11-23,,https://fred.stlouisfed.org/series/DGS10
+2026-11-20,D,ust10y_pct,4.92,pct,verified,FRED (Treasury H.15),2026-11-23,,https://fred.stlouisfed.org/series/DGS10
+2026-11-23,D,ust10y_pct,4.92,pct,verified,FRED (Treasury H.15),2026-11-25,,https://fred.stlouisfed.org/series/DGS10
+2026-11-24,D,ust10y_pct,4.91,pct,verified,FRED (Treasury H.15),2026-11-26,,https://fred.stlouisfed.org/series/DGS10
+2026-11-25,D,ust10y_pct,4.85,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-11-27,D,ust10y_pct,4.94,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-11-30,D,ust10y_pct,4.93,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-12-01,D,ust10y_pct,5.06,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-12-02,D,ust10y_pct,5.07,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-12-03,D,ust10y_pct,5.08,pct,verified,FRED (Treasury H.15),2026-12-04,,https://fred.stlouisfed.org/series/DGS10
+2026-12-04,D,ust10y_pct,5.01,pct,verified,FRED (Treasury H.15),2026-12-08,,https://fred.stlouisfed.org/series/DGS10
+2026-12-07,D,ust10y_pct,5.01,pct,verified,FRED (Treasury H.15),2026-12-09,,https://fred.stlouisfed.org/series/DGS10
+2026-12-08,D,ust10y_pct,5.01,pct,verified,FRED (Treasury H.15),2026-12-10,,https://fred.stlouisfed.org/series/DGS10
+2026-12-09,D,ust10y_pct,4.92,pct,verified,FRED (Treasury H.15),2026-12-11,,https://fred.stlouisfed.org/series/DGS10
+2026-12-10,D,ust10y_pct,4.93,pct,verified,FRED (Treasury H.15),2026-12-19,,https://fred.stlouisfed.org/series/DGS10
+2026-12-11,D,ust10y_pct,4.88,pct,verified,FRED (Treasury H.15),2026-12-19,,https://fred.stlouisfed.org/series/DGS10
+2026-12-14,D,ust10y_pct,4.86,pct,verified,FRED (Treasury H.15),2026-12-19,,https://fred.stlouisfed.org/series/DGS10
+2026-12-15,D,ust10y_pct,4.84,pct,verified,FRED (Treasury H.15),2026-12-19,,https://fred.stlouisfed.org/series/DGS10
+2026-12-16,D,ust10y_pct,4.9,pct,verified,FRED (Treasury H.15),2026-12-19,,https://fred.stlouisfed.org/series/DGS10
+2026-12-17,D,ust10y_pct,4.99,pct,verified,FRED (Treasury H.15),2026-12-19,,https://fred.stlouisfed.org/series/DGS10
+2026-12-18,D,ust10y_pct,4.98,pct,verified,FRED (Treasury H.15),2026-12-23,,https://fred.stlouisfed.org/series/DGS10
+2026-12-21,D,ust10y_pct,5.02,pct,verified,FRED (Treasury H.15),2026-12-23,,https://fred.stlouisfed.org/series/DGS10
+2026-12-22,D,ust10y_pct,5.02,pct,verified,FRED (Treasury H.15),2026-12-24,,https://fred.stlouisfed.org/series/DGS10
+2026-08-11,D,vix_close,15.28,index,unverified,edition,2026-08-11,,
+2026-10-15,D,vix_close,16.02,index,verified,Tapeboard,2026-10-23,,
+2026-11-04,D,vix_close,16.61,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-05,D,vix_close,28.18,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-06,D,vix_close,25.64,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-09,D,vix_close,19.92,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-10,D,vix_close,19.46,index,verified,FRED (Cboe),2026-11-14,single source; corrected from 19.63 on 2026-12-04,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-11,D,vix_close,17.49,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-12,D,vix_close,18.7,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-13,D,vix_close,19.3,index,verified,FRED (Cboe),2026-11-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-16,D,vix_close,22.91,index,verified,FRED (Cboe),2026-11-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-17,D,vix_close,25.46,index,verified,FRED (Cboe),2026-11-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-18,D,vix_close,24.56,index,verified,FRED (Cboe),2026-11-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-19,D,vix_close,28.44,index,verified,FRED (Cboe),2026-11-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-20,D,vix_close,35.89,index,verified,FRED (Cboe),2026-11-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-23,D,vix_close,26.62,index,verified,FRED (Cboe),2026-11-25,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-24,D,vix_close,26.36,index,verified,FRED (Cboe),2026-11-26,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-25,D,vix_close,28.29,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-26,D,vix_close,26.8,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-27,D,vix_close,23.81,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-11-30,D,vix_close,21.85,index,verified,FRED (Cboe),2026-12-04,corrected from 21.96 on 2026-12-09: FRED (Cboe) returned a different value on a later run (21.85),https://fred.stlouisfed.org/series/VIXCLS
+2026-12-01,D,vix_close,19.08,index,verified,FRED (Cboe),2026-12-04,corrected from 19.26 on 2026-12-09: FRED (Cboe) returned a different value on a later run (19.08),https://fred.stlouisfed.org/series/VIXCLS
+2026-12-02,D,vix_close,18.21,index,verified,FRED (Cboe),2026-12-04,corrected from 18.38 on 2026-12-09: FRED (Cboe) returned a different value on a later run (18.21),https://fred.stlouisfed.org/series/VIXCLS
+2026-12-03,D,vix_close,18.46,index,verified,FRED (Cboe),2026-12-04,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-04,D,vix_close,21.67,index,verified,FRED (Cboe),2026-12-08,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-07,D,vix_close,23.26,index,verified,FRED (Cboe),2026-12-09,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-08,D,vix_close,21.83,index,verified,FRED (Cboe),2026-12-10,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-09,D,vix_close,20.73,index,verified,FRED (Cboe),2026-12-11,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-10,D,vix_close,26.23,index,verified,FRED (Cboe),2026-12-19,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-11,D,vix_close,23.25,index,verified,FRED (Cboe),2026-12-19,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-14,D,vix_close,24.61,index,verified,FRED (Cboe),2026-12-19,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-15,D,vix_close,25.4,index,verified,FRED (Cboe),2026-12-19,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-16,D,vix_close,23.77,index,verified,FRED (Cboe),2026-12-19,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-17,D,vix_close,20.38,index,verified,FRED (Cboe),2026-12-19,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-18,D,vix_close,17.39,index,verified,FRED (Cboe),2026-12-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-21,D,vix_close,17,index,verified,FRED (Cboe),2026-12-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-12-22,D,vix_close,17.35,index,verified,FRED (Cboe),2026-12-23,,https://fred.stlouisfed.org/series/VIXCLS
+2026-08-11,D,wti_usd,83,usd_bbl,unverified,edition,2026-08-11,,
+2026-10-15,D,wti_usd,95.69,usd_bbl,verified,Tapeboard,2026-10-23,,
+2026-11-04,D,wti_usd,91.73,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-05,D,wti_usd,94.05,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-06,D,wti_usd,94.37,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-09,D,wti_usd,90.4,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-10,D,wti_usd,89.62,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-11,D,wti_usd,89.62,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-12,D,wti_usd,92.3,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-13,D,wti_usd,91.96,usd_bbl,verified,FRED (EIA),2026-11-23,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-16,D,wti_usd,89.24,usd_bbl,verified,FRED (EIA),2026-11-23,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-17,D,wti_usd,89.53,usd_bbl,verified,FRED (EIA),2026-11-23,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-18,D,wti_usd,86.81,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-19,D,wti_usd,86.78,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-20,D,wti_usd,87.59,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-23,D,wti_usd,81.42,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-24,D,wti_usd,82.24,usd_bbl,verified,FRED (EIA),2026-11-26,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-25,D,wti_usd,84.02,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-27,D,wti_usd,83.44,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-11-30,D,wti_usd,82.77,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-01,D,wti_usd,86.72,usd_bbl,verified,FRED (EIA),2026-12-04,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-02,D,wti_usd,87.39,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-03,D,wti_usd,84.71,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-04,D,wti_usd,85.15,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-07,D,wti_usd,83.58,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-08,D,wti_usd,84.21,usd_bbl,verified,FRED (EIA),2026-12-10,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-09,D,wti_usd,83.93,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-10,D,wti_usd,83.75,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-11,D,wti_usd,79,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-14,D,wti_usd,79.19,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-15,D,wti_usd,77.73,usd_bbl,verified,FRED (EIA),2026-12-19,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-16,D,wti_usd,80.1,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-17,D,wti_usd,83.67,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-18,D,wti_usd,83.67,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-21,D,wti_usd,84.47,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILWTICO
+2026-12-22,D,wti_usd,86.64,usd_bbl,verified,FRED (EIA),2026-12-24,,https://fred.stlouisfed.org/series/DCOILWTICO

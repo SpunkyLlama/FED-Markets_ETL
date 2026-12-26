@@ -17,7 +17,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 from . import core, files
-from .series import SPECS, EXTRA_MONTHS
+from .series import SPECS, EXTRA_MONTHS, cite_url
 
 
 def redact(text, secret=None):
@@ -128,7 +128,8 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                     vals = {d: v for d, v in vals.items() if d < today.isoformat()}
 
             for d, v in sorted(vals.items()):
-                obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, notes.get(d, s.note), s.revisable_days))
+                obs.append(core.Obs(d, s.freq, s.metric, v, s.unit, s.source, notes.get(d, s.note), s.revisable_days,
+                                    cite_url(s)))
         except Exception as e:  # one bad series must not sink the run
             errors.append("%s (%s): %s: %s" % (s.metric, s.series, type(e).__name__, redact(e, fred_key)))
 
@@ -139,7 +140,7 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
         if last.startswith(str(today.year)):
             ytd = (spx_raw[last] / spx_raw[prior[-1]] - 1) * 100
             obs.append(core.Obs(last, "D", "spx_ytd_pct", round(ytd, 1), "pct", "Yahoo Finance",
-                                "vs %s close" % prior[-1]))
+                                "vs %s close" % prior[-1], url=cite_url(next(x for x in SPECS if x.metric == "spx_close"))))
     return obs, errors
 
 

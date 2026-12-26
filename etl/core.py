@@ -3,7 +3,8 @@ import csv
 import datetime as dt
 from dataclasses import dataclass, field
 
-COLS = ["obs_date", "freq", "metric", "value", "unit", "quality", "source", "edition", "note"]
+# url: the page a reader can open to check the row (the citation). Blank means none was recorded.
+COLS = ["obs_date", "freq", "metric", "value", "unit", "quality", "source", "edition", "note", "url"]
 
 
 @dataclass
@@ -16,6 +17,7 @@ class Obs:
     source: str
     note: str = ""
     revisable_days: int = 0   # >0: a later value from the same source may replace a verified daily row this recent
+    url: str = ""             # citation: a page where a reader can check the value
 
 
 @dataclass
@@ -44,8 +46,13 @@ def same(a, b):
 
 # ---------- CSV ----------
 def load_csv(path):
+    """Rows as dicts. A file written before the url column existed loads with url blank."""
     with open(path, newline="") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        if r.get("url") is None:
+            r["url"] = ""
+    return rows
 
 
 def save_csv(path, rows):
@@ -137,7 +144,8 @@ def reconcile(rows, observations, edition):
         r = index.get(key)
         if r is None:
             new = dict(obs_date=o.obs_date, freq=o.freq, metric=o.metric, value=fmt(o.value),
-                       unit=o.unit, quality="verified", source=o.source, edition=edition, note=o.note)
+                       unit=o.unit, quality="verified", source=o.source, edition=edition, note=o.note,
+                       url=o.url)
             rows.append(new)
             index[key] = new
             rep.added.append(key)
@@ -145,7 +153,7 @@ def reconcile(rows, observations, edition):
         if same(r["value"], o.value):
             if r["quality"] != "verified":
                 was = r["quality"]
-                r.update(quality="verified", source=o.source,
+                r.update(quality="verified", source=o.source, url=o.url or r.get("url", ""),
                          note=_join(r["note"], "was %s; confirmed %s" % (was, edition)))
                 rep.upgraded.append(key)
             continue
@@ -160,7 +168,7 @@ def reconcile(rows, observations, edition):
             rep.conflicts.append((key, old, fmt(o.value), o.source))
             continue
         verb = "revised" if monthly else "corrected"
-        r.update(value=fmt(o.value), quality="verified", source=o.source,
+        r.update(value=fmt(o.value), quality="verified", source=o.source, url=o.url or r.get("url", ""),
                  note=_join(r["note"], "%s from %s on %s" % (verb, old, edition)))
         (rep.revised if monthly else rep.corrected).append((key, old, fmt(o.value)))
     return rows, rep

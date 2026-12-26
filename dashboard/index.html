@@ -43,6 +43,10 @@
 .mb-kv { font-size: 32px; line-height: 1.05; letter-spacing: -0.01em; }
 .mb-d { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
 .mb-d.good { color: var(--color-ok); } .mb-d.bad { color: var(--color-bad); } .mb-d.flat { color: var(--color-fg-muted); }
+table.mb-src { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); margin-top: 6px; }
+table.mb-src th, table.mb-src td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; font-weight: inherit; }
+table.mb-src thead th { color: var(--color-fg-muted); }
+.mb-asof a { color: inherit; }
 .mb-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
 .mb-pill { font-size: 10px; line-height: 1; padding: 3px 6px; border-radius: 99px; border: 1px solid var(--color-warn); color: var(--color-warn); text-transform: uppercase; letter-spacing: .06em; }
 .mb-spark { position: relative; height: 44px; margin-top: auto; padding-top: 6px; }
@@ -285,7 +289,7 @@
         <li><b>The disinflation story is borrowing from oil.</b> Warsh tied lower inflation compensation to falling energy prices while tanker attacks in Hormuz intensified in early December. If Brent re-prices, the market measures he cites reverse first.</li>
       </ul>
     </div>
-    <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Since the meeting: November CPI matched forecasts (Dec 10), and the Bank of Japan raised its rate to 1.5% (Dec 18). Next: minutes of this meeting due Dec 30, three weeks after the decision · next FOMC Jan 26–27, 2027 (no projections). Sources: federalreserve.gov statement and implementation note (Dec 9), projection materials (Table 1, Figure 2), and the preliminary transcript of Chairman Warsh's press conference opening statement.</p>
+    <p class="muted" style="font-size:var(--cds-font-size-caption);margin-top:8px">Since the meeting: November CPI matched forecasts (Dec 10), and the Bank of Japan raised its rate to 1.5% (Dec 18). Next: minutes of this meeting due Dec 30, three weeks after the decision · next FOMC Jan 26–27, 2027 (no projections). Sources: federalreserve.gov <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">statement</a> and <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm">implementation note</a> (Dec 9), <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">projection materials</a> (Table 1, Figure 2), and the <a href="https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf">preliminary transcript</a> of Chairman Warsh's press conference opening statement.</p>
   </section>
 
   <section class="mb-panel" id="markets" role="tabpanel" aria-labelledby="tab-markets" hidden>
@@ -470,6 +474,11 @@
       <summary>What the data does not hold yet</summary>
       <p style="margin-top:6px">Share of CPI categories above 3%, supercore services, Fed speaker remarks, dot plot, the US–Japan 2-yr spread, correlation breakdown, Hormuz incident status, and YTD for every index except the S&amp;P. The daily JGB 10-yr has no source yet (FRED carries only a monthly series). Gold is COMEX futures from Yahoo, not London spot.</p>
     </details>
+    <details id="sources">
+      <summary>Sources for every figure</summary>
+      <p style="margin-top:6px">Each figure on this page is the newest stored value of its series. The link opens the page it came from; rows with no recorded page say so.</p>
+      <div data-draw="sources" data-source="latest">—</div>
+    </details>
     <p>Personal reference, not investment advice.</p>
     <p data-draw="foot">—</p>
   </footer>
@@ -529,7 +538,7 @@ dash.calc('latest', {
       let lc = null;
       if (L.freq === 'event') for (let i = rs.length - 1; i > 0; i--) if (rs[i].value !== rs[i - 1].value) { lc = rs[i]; break; }
       out.push({
-        metric, obs_date: L.obs_date, freq: L.freq, value: L.value, unit: L.unit, quality: L.quality, source: L.source, note: L.note,
+        metric, obs_date: L.obs_date, freq: L.freq, value: L.value, unit: L.unit, quality: L.quality, source: L.source, note: L.note, url: L.url || '',
         ref_date: ref ? ref.obs_date : null, ref_value: ref ? ref.value : null,
         change: ref ? +(L.value - ref.value).toFixed(4) : null,
         change_pct: ref && ref.value ? +((L.value / ref.value - 1) * 100).toFixed(2) : null,
@@ -625,7 +634,11 @@ function optionsLine(l) {
   const r = l.mkt_hike_prob_pct, m = r && /from (\d{4}-\d{2}-\d{2})/.exec(r.note || '');
   return m ? [' Options put a ', lm(r, 'value', FMT.pct0(r.value)), ' chance on the rate averaging above today\'s range in the three months from ' + FD(P(m[1])) + ' (' + FD(P(r.obs_date)) + ').'] : [];
 }
-function asofLine(r) { return h('div', { class: 'mb-asof' }, 'as of ' + mo(r), pill(r)); }
+function cite(r) {
+  const u = /^https:\/\//.test(r.url || '') ? r.url : null;
+  return u ? h('a', { href: u, target: '_blank', rel: 'noopener', title: 'Open the source: ' + r.source }, r.source) : h('span', { title: 'No link recorded for this row' }, r.source + ' (no link)');
+}
+function asofLine(r) { return h('div', { class: 'mb-asof' }, 'as of ' + mo(r), pill(r), h('span', { 'aria-hidden': 'true' }, '·'), cite(r)); }
 
 dash.draw('cell', (el) => {
   const spec = el.getAttribute('data-spec') || '';
@@ -826,9 +839,28 @@ dash.draw('fixcount', (el) => {
   el.textContent = String(B().filter((r) => /overstated|likely wrong|edition said|edition listed|revised|corrected|was BofA/i.test(r.note)).length);
 });
 
+const SRC_NAMES = {
+  spx_close: 'S&P 500', spx_ytd_pct: 'S&P 500 year to date', nasdaq_close: 'Nasdaq', dow_close: 'Dow', rut_close: 'Russell 2000', vix_close: 'VIX',
+  ust10y_pct: '10-yr Treasury', fed_funds_lower_pct: 'Fed funds, lower bound', fed_funds_upper_pct: 'Fed funds, upper bound', fomc_hike_odds_pct: 'Next-meeting hike odds',
+  cpi_yoy_pct: 'CPI YoY', core_cpi_yoy_pct: 'Core CPI YoY', cpi_mom_pct: 'CPI MoM', core_cpi_mom_pct: 'Core CPI MoM', ahe_yoy_pct: 'Hourly earnings YoY',
+  real_ahe_yoy_pct: 'Real hourly earnings YoY', pce_yoy_pct: 'PCE YoY', core_pce_yoy_pct: 'Core PCE YoY', payrolls_k: 'Payrolls', unemployment_pct: 'Unemployment',
+  participation_pct: 'Participation', brent_usd: 'Brent', wti_usd: 'WTI', gasoline_usd_gal: 'Gasoline', gold_usd: 'Gold', usdjpy: 'USD/JPY', boj_rate_pct: 'BOJ policy rate',
+  jgb10y_pct: '10-yr JGB', mood_infl_exp_1y_pct: 'Expected inflation, next year', mood_infl_exp_3y_pct: 'Expected inflation, three years', mood_job_loss_prob_pct: 'Job-loss worry',
+  mood_news_index: 'News tone', mkt_hike_prob_pct: 'Options: chance of a higher rate', mkt_rate_dec2027_pct: 'Options: Dec 2027 rate'
+};
+dash.draw('sources', (el) => {
+  if (!ready()) { el.textContent = '—'; return; }
+  const rows = dash.data('latest').data.slice().sort((a, b) => (SRC_NAMES[a.metric] || a.metric).localeCompare(SRC_NAMES[b.metric] || b.metric));
+  const missing = rows.filter((r) => !/^https:\/\//.test(r.url || '')).length;
+  el.replaceChildren(
+    h('table', { class: 'mb-src' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Figure'), h('th', { scope: 'col' }, 'As of'), h('th', { scope: 'col' }, 'Source'))),
+      h('tbody', {}, rows.map((r) => h('tr', {}, h('th', { scope: 'row' }, SRC_NAMES[r.metric] || r.metric), h('td', {}, mo(r), pill(r) ? ' ' : '', pill(r) || ''), h('td', {}, cite(r)))))),
+    missing ? h('p', { class: 'mb-sub', style: 'margin-top:6px' }, missing + ' of ' + rows.length + ' have no page recorded: the figure came from a search snippet, a news recap or an earlier edition, and no page was kept for it.') : '');
+});
+
 dash.draw('foot', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
-  el.textContent = 'Data: market-briefing-data.csv, compiled for this briefing. Sources are BLS, BEA, the Federal Reserve, FRED and news recaps, named per row in Sources. Verified means the row came from a named source; unverified and estimate rows carry a tag.';
+  el.textContent = 'Data: market-briefing-data.csv, compiled for this briefing. Sources are BLS, BEA, the Federal Reserve, FRED and news recaps, linked per figure under Sources for every figure. Verified means the row came from a named source; unverified and estimate rows carry a tag.';
 });
 
 /* ---------- charts ---------- */
