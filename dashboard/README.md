@@ -2,8 +2,8 @@
 
 `index.html` is the source of the Market Briefing dashboard, published as a Claude Artifact
 (type "Data"). The Artifact reads attached copies of `../data/market-briefing-data.csv` (dataset
-`briefing`) and `../data/policy-views.csv` (dataset `policy`), and parses and computes everything in
-the page: no network calls.
+`briefing`), `../data/policy-views.csv` (dataset `policy`) and `../data/citations.csv` (dataset
+`citations`), and parses and computes everything in the page: no network calls.
 
 ## Refreshing
 
@@ -24,4 +24,7 @@ Actions job commits new data, the attached CSVs must be re-uploaded to the Artif
   (jobs) or 0.2 (inflation) are noise; only opposite moves count as disagreement, and only then does
   a line appear in The read. Research views drop off 90 days after they were published, counted from
   the newest market data.
+- **Citations.** Each KPI names its source with a link and a note number. The footer's "Notes and
+  bibliography" section numbers one Chicago note per figure and lists an alphabetical bibliography,
+  built from the `citations` dataset. A figure whose row has no `url` shows its source name followed by "(no link)".
 - The NY Fed credit line under that tab is a licence condition. Keep it while `mood_*` series show.
