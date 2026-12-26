@@ -1,0 +1,37 @@
+url,author,title,container,kind,published
+https://finance.yahoo.com/quote/%5EDJI/history/,Yahoo Finance,"Dow Jones Industrial Average (^DJI), historical prices",,descriptive,
+https://finance.yahoo.com/quote/%5EGSPC/history/,Yahoo Finance,"S&P 500 (^GSPC), historical prices",,descriptive,
+https://finance.yahoo.com/quote/%5EIXIC/history/,Yahoo Finance,"Nasdaq Composite (^IXIC), historical prices",,descriptive,
+https://finance.yahoo.com/quote/%5ERUT/history/,Yahoo Finance,"Russell 2000 (^RUT), historical prices",,descriptive,
+https://finance.yahoo.com/quote/GC%3DF/history/,Yahoo Finance,"COMEX gold futures (GC=F), historical prices",,descriptive,
+https://fred.stlouisfed.org/series/CES0500000003,U.S. Bureau of Labor Statistics,"Average Hourly Earnings of All Employees, Total Private (CES0500000003)","FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/CIVPART,U.S. Bureau of Labor Statistics,Labor Force Participation Rate (CIVPART),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/CPIAUCNS,U.S. Bureau of Labor Statistics,Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCNS),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/CPIAUCSL,U.S. Bureau of Labor Statistics,Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCSL),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/CPILFENS,U.S. Bureau of Labor Statistics,Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average (CPILFENS),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/CPILFESL,U.S. Bureau of Labor Statistics,Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average (CPILFESL),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/DCOILBRENTEU,U.S. Energy Information Administration,Crude Oil Prices: Brent - Europe (DCOILBRENTEU),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/DCOILWTICO,U.S. Energy Information Administration,"Crude Oil Prices: West Texas Intermediate (WTI) - Cushing, Oklahoma (DCOILWTICO)","FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/DEXJPUS,Board of Governors of the Federal Reserve System,Japanese Yen to U.S. Dollar Spot Exchange Rate (DEXJPUS),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/DFEDTARL,Board of Governors of the Federal Reserve System,Federal Funds Target Range - Lower Limit (DFEDTARL),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/DFEDTARU,Board of Governors of the Federal Reserve System,Federal Funds Target Range - Upper Limit (DFEDTARU),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/DGS10,Board of Governors of the Federal Reserve System,"Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis (DGS10)","FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/GASREGW,U.S. Energy Information Administration,US Regular All Formulations Gas Price (GASREGW),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/PAYEMS,U.S. Bureau of Labor Statistics,"All Employees, Total Nonfarm (PAYEMS)","FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/PCEPI,U.S. Bureau of Economic Analysis,Personal Consumption Expenditures: Chain-type Price Index (PCEPI),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/PCEPILFE,U.S. Bureau of Economic Analysis,Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index) (PCEPILFE),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/UNRATE,U.S. Bureau of Labor Statistics,Unemployment Rate (UNRATE),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://fred.stlouisfed.org/series/VIXCLS,Chicago Board Options Exchange,CBOE Volatility Index: VIX (VIXCLS),"FRED, Federal Reserve Bank of St. Louis",dataset,
+https://www.atlantafed.org/cenfis/market-probability-tracker,Federal Reserve Bank of Atlanta,Market Probability Tracker,,dataset,
+https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf,Bank of Japan,Change in the Guideline for Money Market Operations,,statement,2026-09-18
+https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf,Bank of Japan,Statement on Monetary Policy,,statement,2026-10-30
+https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf,Bank of Japan,Change in the Guideline for Money Market Operations,,statement,2026-12-18
+https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf,Board of Governors of the Federal Reserve System,"Transcript of Chairman Warsh's Press Conference, December 9, 2026",preliminary,transcript,2026-12-09
+https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm,Federal Open Market Committee,"December 9, 2026: FOMC Projections Materials, Accessible Version",,page,2026-12-09
+https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm,Board of Governors of the Federal Reserve System,Federal Reserve Issues FOMC Statement,,press release,2025-12-10
+https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm,Board of Governors of the Federal Reserve System,Federal Reserve Issues FOMC Statement,,press release,2026-09-16
+https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm,Board of Governors of the Federal Reserve System,Federal Reserve Issues FOMC Statement,,press release,2026-10-28
+https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,Board of Governors of the Federal Reserve System,Federal Reserve Issues FOMC Statement,,press release,2026-12-09
+https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm,Board of Governors of the Federal Reserve System,"Implementation Note Issued December 9, 2026",,press release,2026-12-09
+https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/,Federal Reserve Bank of San Francisco,Daily News Sentiment Index,,dataset,
+https://www.newyorkfed.org/microeconomics/sce,Federal Reserve Bank of New York,Survey of Consumer Expectations,,dataset,

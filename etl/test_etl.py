@@ -368,3 +368,74 @@ class Spreadsheets(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Citations(unittest.TestCase):
+    def test_new_rows_carry_the_url_and_old_files_load_blank(self):
+        o = core.Obs("2026-12-04", "D", "spx_close", 7300.0, "index", "Yahoo Finance", url="https://example.test/spx")
+        rows, _ = core.reconcile([row("2026-12-03", "spx_close", 7290)], [o], "2026-12-05")
+        self.assertEqual(rows[-1]["url"], "https://example.test/spx")
+        import os, tempfile
+        p = os.path.join(tempfile.mkdtemp(), "old.csv")
+        with open(p, "w") as f:
+            f.write("obs_date,freq,metric,value,unit,quality,source,edition,note\n"
+                    "2026-12-03,D,spx_close,7290,index,verified,x,2026-12-05,\n")
+        self.assertEqual(core.load_csv(p)[0]["url"], "")
+
+    def test_upgrade_takes_the_feeds_url_and_keeps_a_recorded_one_when_none_is_given(self):
+        r = row("2026-12-03", "spx_close", 7290, quality="unverified")
+        r["url"] = "https://example.test/recap"
+        rows, _ = core.reconcile([dict(r)], [obs("2026-12-03", "spx_close", 7290)], "2026-12-05")
+        self.assertEqual(rows[0]["url"], "https://example.test/recap")
+        o = core.Obs("2026-12-03", "D", "spx_close", 7290, "u", "API", url="https://example.test/feed")
+        rows, _ = core.reconcile([dict(r)], [o], "2026-12-05")
+        self.assertEqual(rows[0]["url"], "https://example.test/feed")
+
+    def test_every_spec_has_a_citation_page(self):
+        from etl import series
+        for s in series.SPECS:
+            self.assertTrue(series.cite_url(s).startswith("https://"), s.metric)
+        spx = next(s for s in series.SPECS if s.metric == "spx_close")
+        self.assertEqual(series.cite_url(spx), "https://finance.yahoo.com/quote/%5EGSPC/history/")
+
+    def test_backfill_fills_blanks_only_and_skips_unread_manual_rows(self):
+        from etl import cite
+        rows = [row("2026-12-03", "ust10y_pct", 4.1, source="FRED (Treasury H.15)"),
+                row("2026-12-09", "fed_funds_upper_pct", 4.25, freq="event", source="Federal Reserve"),
+                row("2026-10-20", "spx_close", 7712.57, source="AP index recap"),
+                dict(row("2026-12-04", "ust10y_pct", 4.2, source="FRED (Treasury H.15)"), url="https://kept.test")]
+        self.assertEqual(cite.backfill(rows), 2)
+        self.assertEqual(rows[0]["url"], "https://fred.stlouisfed.org/series/DGS10")
+        self.assertIn("monetary20261209a.htm", rows[1]["url"])
+        self.assertEqual(rows[2].get("url", ""), "")
+        self.assertEqual(rows[3]["url"], "https://kept.test")
+
+    def test_save_writes_the_url_column_last(self):
+        import os, tempfile
+        p = os.path.join(tempfile.mkdtemp(), "d.csv")
+        core.save_csv(p, [row("2026-12-03", "spx_close", 7290)])
+        with open(p) as f:
+            self.assertTrue(f.readline().strip().endswith(",note,url"))
+        self.assertEqual(core.load_csv(p)[0]["url"], "")
+
+
+class ChicagoRegistry(unittest.TestCase):
+    def test_problems_flags_missing_and_malformed_entries(self):
+        from etl import cite
+        rows = [dict(url="https://a.test"), dict(url="https://b.test"), dict(url="")]
+        cits = [dict(url="https://a.test", author="A", title="T", container="", kind="dataset", published=""),
+                dict(url="https://a.test", author="", title="T", container="", kind="blog", published="")]
+        out = cite.problems(rows, cits)
+        self.assertIn("no citation entry for https://b.test", out)
+        self.assertTrue(any("duplicate" in p for p in out))
+        self.assertTrue(any("author and title" in p for p in out))
+        self.assertTrue(any("kind" in p for p in out))
+
+    def test_every_fetched_series_has_a_registry_entry(self):
+        # The job adds rows with these urls, so a new spec without an entry would show an unformatted source.
+        import csv as _csv
+        from etl import series
+        with open("data/citations.csv", newline="", encoding="utf-8") as f:
+            urls = {r["url"] for r in _csv.DictReader(f)}
+        for s in series.SPECS:
+            self.assertIn(series.cite_url(s), urls, s.metric)

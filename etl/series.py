@@ -16,6 +16,7 @@ kind:
   changes - emit an event row only on dates where the value changes (policy rates)
 """
 from dataclasses import dataclass
+from urllib.parse import quote
 
 
 @dataclass(frozen=True)
@@ -90,6 +91,24 @@ SPECS = [
     Spec("mkt_rate_dec2027_pct", "atlfed", "2027-12-15|Rate: mean", "level", "D", "pct",
          "Atlanta Fed MPT (CME options)"),
 ]
+
+# Human-readable pages a reader can open to check a value (the `url` column), by provider.
+# Download links (spreadsheets, the FRED API) are not citations, so each provider maps to its page.
+PAGES = {
+    "nyfed": "https://www.newyorkfed.org/microeconomics/sce",
+    "sffed": "https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/",
+    "atlfed": "https://www.atlantafed.org/cenfis/market-probability-tracker",
+}
+
+
+def cite_url(spec):
+    """The citation for a row this spec produced."""
+    if spec.provider == "fred":
+        return "https://fred.stlouisfed.org/series/" + spec.series
+    if spec.provider == "yf":
+        return "https://finance.yahoo.com/quote/" + quote(spec.series, safe="") + "/history/"
+    return PAGES[spec.provider]
+
 
 # Series that need extra history to compute (months of lookback beyond the window).
 EXTRA_MONTHS = {"yoy": 13, "mom": 2, "diff": 2}

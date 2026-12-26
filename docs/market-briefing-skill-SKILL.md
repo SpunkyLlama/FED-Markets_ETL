@@ -21,13 +21,15 @@ Dashboard Artifact: `https://claude.ai/artifact/W7cNQ46cAUzgVs7brW2qvJ` (private
 
 ## CSV schema
 
-`obs_date,freq,metric,value,unit,quality,source,edition,note`
+`obs_date,freq,metric,value,unit,quality,source,edition,note,url`
 
 - `obs_date`: YYYY-MM-DD. Monthly data uses the first of the reference month (Sep CPI = 2026-09-01).
 - `freq`: `D` daily, `M` monthly, `event` (rate decisions, peaks).
 - `metric`: snake_case key. Reuse existing keys; add a new key only for a genuinely new series.
 - `quality`: `verified` (from a named source this run), `unverified` (reported but not re-checked), `estimate` (forecast or nowcast, such as a bank's PCE estimate).
 - `source`: publisher, short. `edition`: date of the briefing that first recorded the row.
+- `url`: the citation, the page a reader opens to check the value. The job fills it for fetched rows (FRED series page, Yahoo history page, regional Fed data page). A manual row gets the URL of the page actually read; a search-snippet row gets the URL the snippet pointed to and stays `unverified`. Leave it blank only when there is no page (an old `edition` row); the dashboard marks those "no link". `python -m etl.cite` fills blanks it can derive and never changes a recorded one.
+- Citation style is Chicago notes and bibliography. Each `url` needs one row in `data/citations.csv` (`url,author,title,container,kind,published`); the dashboard builds the notes and bibliography from it. Run `python -m etl.cite --check` before opening the PR, and upload `citations.csv` (dataset `citations`) whenever it changes.
 
 Existing keys (the CSV is authoritative; check it for others): spx_close, spx_ytd_pct, nasdaq_close, dow_close, rut_close, vix_close, ust10y_pct, fed_funds_lower_pct, fed_funds_upper_pct, fomc_hike_odds_pct (meeting in note), cpi_yoy_pct, core_cpi_yoy_pct, cpi_mom_pct, core_cpi_mom_pct, ahe_yoy_pct, real_ahe_yoy_pct, pce_yoy_pct, core_pce_yoy_pct, payrolls_k, unemployment_pct, participation_pct, brent_usd, wti_usd, gasoline_usd_gal, gold_usd, usdjpy, boj_rate_pct, jgb10y_pct.
 
@@ -47,4 +49,5 @@ Existing keys (the CSV is authoritative; check it for others): spx_close, spx_yt
 - Markets only. No business-path or sector-opportunity section.
 - Keep the contrarian-economist voice: state the conclusion, then what the consensus is missing.
 - Never present an estimate as a quote. Unsourced numbers don't go in the page or the CSV as `verified`.
+- Cite: every new manual row carries `url`, and any figure or claim written into the page's prose links its source inline.
 - Footer keeps "Personal reference, not investment advice." Don't hedge beyond it.
