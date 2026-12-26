@@ -417,3 +417,25 @@ class Citations(unittest.TestCase):
         with open(p) as f:
             self.assertTrue(f.readline().strip().endswith(",note,url"))
         self.assertEqual(core.load_csv(p)[0]["url"], "")
+
+
+class ChicagoRegistry(unittest.TestCase):
+    def test_problems_flags_missing_and_malformed_entries(self):
+        from etl import cite
+        rows = [dict(url="https://a.test"), dict(url="https://b.test"), dict(url="")]
+        cits = [dict(url="https://a.test", author="A", title="T", container="", kind="dataset", published=""),
+                dict(url="https://a.test", author="", title="T", container="", kind="blog", published="")]
+        out = cite.problems(rows, cits)
+        self.assertIn("no citation entry for https://b.test", out)
+        self.assertTrue(any("duplicate" in p for p in out))
+        self.assertTrue(any("author and title" in p for p in out))
+        self.assertTrue(any("kind" in p for p in out))
+
+    def test_every_fetched_series_has_a_registry_entry(self):
+        # The job adds rows with these urls, so a new spec without an entry would show an unformatted source.
+        import csv as _csv
+        from etl import series
+        with open("data/citations.csv", newline="", encoding="utf-8") as f:
+            urls = {r["url"] for r in _csv.DictReader(f)}
+        for s in series.SPECS:
+            self.assertIn(series.cite_url(s), urls, s.metric)

@@ -43,9 +43,13 @@
 .mb-kv { font-size: 32px; line-height: 1.05; letter-spacing: -0.01em; }
 .mb-d { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
 .mb-d.good { color: var(--color-ok); } .mb-d.bad { color: var(--color-bad); } .mb-d.flat { color: var(--color-fg-muted); }
-table.mb-src { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); margin-top: 6px; }
-table.mb-src th, table.mb-src td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; font-weight: inherit; }
-table.mb-src thead th { color: var(--color-fg-muted); }
+.mb-notes, .mb-bib { font-size: var(--cds-font-size-caption); line-height: 1.5; margin: 6px 0 0 1.4em; padding: 0; overflow-wrap: anywhere; }
+.mb-notes li, .mb-bib li { margin: 0 0 4px; }
+.mb-bib { list-style: none; margin-left: 0; }
+.mb-bib li { padding-left: 2em; text-indent: -2em; }
+.mb-cite-h { font-size: 11px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--color-fg-muted); margin: 12px 0 0; }
+.mb-notes li:target { outline: 1px solid var(--mb-accent); outline-offset: 2px; }
+.mb-asof sup { font-size: 9px; margin-left: 1px; }
 .mb-asof a { color: inherit; }
 .mb-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
 .mb-pill { font-size: 10px; line-height: 1; padding: 3px 6px; border-radius: 99px; border: 1px solid var(--color-warn); color: var(--color-warn); text-transform: uppercase; letter-spacing: .06em; }
@@ -475,9 +479,9 @@ table.mb-src thead th { color: var(--color-fg-muted); }
       <p style="margin-top:6px">Share of CPI categories above 3%, supercore services, Fed speaker remarks, dot plot, the US–Japan 2-yr spread, correlation breakdown, Hormuz incident status, and YTD for every index except the S&amp;P. The daily JGB 10-yr has no source yet (FRED carries only a monthly series). Gold is COMEX futures from Yahoo, not London spot.</p>
     </details>
     <details id="sources">
-      <summary>Sources for every figure</summary>
-      <p style="margin-top:6px">Each figure on this page is the newest stored value of its series. The link opens the page it came from; rows with no recorded page say so.</p>
-      <div data-draw="sources" data-source="latest">—</div>
+      <summary>Notes and bibliography</summary>
+      <p style="margin-top:6px">Chicago notes-and-bibliography style. Each note cites the newest stored value of one figure; the small number beside a figure's source points to its note. Data pages that change daily carry the date we recorded the value as the access date.</p>
+      <div data-draw="sources" data-source="latest citations">—</div>
     </details>
     <p>Personal reference, not investment advice.</p>
     <p data-draw="foot">—</p>
@@ -538,7 +542,7 @@ dash.calc('latest', {
       let lc = null;
       if (L.freq === 'event') for (let i = rs.length - 1; i > 0; i--) if (rs[i].value !== rs[i - 1].value) { lc = rs[i]; break; }
       out.push({
-        metric, obs_date: L.obs_date, freq: L.freq, value: L.value, unit: L.unit, quality: L.quality, source: L.source, note: L.note, url: L.url || '',
+        metric, obs_date: L.obs_date, freq: L.freq, value: L.value, unit: L.unit, quality: L.quality, source: L.source, note: L.note, url: L.url || '', edition: L.edition,
         ref_date: ref ? ref.obs_date : null, ref_value: ref ? ref.value : null,
         change: ref ? +(L.value - ref.value).toFixed(4) : null,
         change_pct: ref && ref.value ? +((L.value / ref.value - 1) * 100).toFixed(2) : null,
@@ -634,9 +638,35 @@ function optionsLine(l) {
   const r = l.mkt_hike_prob_pct, m = r && /from (\d{4}-\d{2}-\d{2})/.exec(r.note || '');
   return m ? [' Options put a ', lm(r, 'value', FMT.pct0(r.value)), ' chance on the rate averaging above today\'s range in the three months from ' + FD(P(m[1])) + ' (' + FD(P(r.obs_date)) + ').'] : [];
 }
+/* ---------- citations: Chicago notes and bibliography, from the citations dataset ---------- */
+const isUrl = (u) => /^https:\/\//.test(u || '');
+const CHI = (iso) => { if (!iso) return ''; const d = P(iso.slice(0, 10)); return d ? d3.utcFormat('%B %-d, %Y')(d) : iso; };
+function CIT() { const d = dash.data('citations'), m = {}; if (d && d.status === 'ok') for (const c of d.data) m[c.url] = c; return m; }
+const link = (u) => h('a', { href: u, target: '_blank', rel: 'noopener' }, u);
+// Order of the figures in the notes, so a KPI's note number matches the list in the footer.
+function noteRows() { return dash.data('latest').data.slice().sort((a, b) => (SRC_NAMES[a.metric] || a.metric).localeCompare(SRC_NAMES[b.metric] || b.metric)); }
+function noteNo(r) { return noteRows().findIndex((x) => x.metric === r.metric) + 1; }
+// Note form: Author, "Title," Container, date, URL.  Bibliography form: Author. "Title." Container. Date. URL.
+function chicago(c, accessed, form) {
+  const bib = form === 'bib', sep = bib ? '. ' : ', ', end = bib ? '.' : ',';
+  const t = c.kind === 'descriptive' ? c.title + (bib ? '.' : ',') : '\u201c' + c.title + end + '\u201d';
+  const genre = c.kind === 'press release' ? 'press release' : c.kind === 'transcript' ? (c.container ? c.container + ' transcript' : 'transcript') : c.container;
+  const when = c.published ? CHI(c.published) : 'accessed ' + CHI(accessed);
+  const cap = (x) => (bib ? x[0].toUpperCase() + x.slice(1) : x);
+  const mid = [genre, when].filter(Boolean).map(cap).join(sep);
+  return [c.author + sep + t + ' ' + mid + sep, link(c.url), '.'];
+}
+function noteFor(r) {
+  const c = CIT()[r.url];
+  if (c) return chicago(c, r.edition, 'note');
+  if (isUrl(r.url)) return [r.source + ', accessed ' + CHI(r.edition) + ', ', link(r.url), '.'];
+  return r.source === 'edition'
+    ? ['Market briefing, ' + CHI(r.edition) + ' edition; no source was named.']
+    : [r.source + ', as reported in this briefing on ' + CHI(r.edition) + '; no source page was recorded.'];
+}
 function cite(r) {
-  const u = /^https:\/\//.test(r.url || '') ? r.url : null;
-  return u ? h('a', { href: u, target: '_blank', rel: 'noopener', title: 'Open the source: ' + r.source }, r.source) : h('span', { title: 'No link recorded for this row' }, r.source + ' (no link)');
+  const n = noteNo(r), name = isUrl(r.url) ? h('a', { href: r.url, target: '_blank', rel: 'noopener', title: 'Open the source' }, r.source) : h('span', { title: 'No source page recorded' }, r.source + ' (no link)');
+  return [name, n ? h('sup', {}, h('a', { href: '#note-' + n, 'aria-label': 'Note ' + n }, String(n))) : ''];
 }
 function asofLine(r) { return h('div', { class: 'mb-asof' }, 'as of ' + mo(r), pill(r), h('span', { 'aria-hidden': 'true' }, '·'), cite(r)); }
 
@@ -850,17 +880,23 @@ const SRC_NAMES = {
 };
 dash.draw('sources', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
-  const rows = dash.data('latest').data.slice().sort((a, b) => (SRC_NAMES[a.metric] || a.metric).localeCompare(SRC_NAMES[b.metric] || b.metric));
-  const missing = rows.filter((r) => !/^https:\/\//.test(r.url || '')).length;
-  el.replaceChildren(
-    h('table', { class: 'mb-src' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Figure'), h('th', { scope: 'col' }, 'As of'), h('th', { scope: 'col' }, 'Source'))),
-      h('tbody', {}, rows.map((r) => h('tr', {}, h('th', { scope: 'row' }, SRC_NAMES[r.metric] || r.metric), h('td', {}, mo(r), pill(r) ? ' ' : '', pill(r) || ''), h('td', {}, cite(r)))))),
-    missing ? h('p', { class: 'mb-sub', style: 'margin-top:6px' }, missing + ' of ' + rows.length + ' have no page recorded: the figure came from a search snippet, a news recap or an earlier edition, and no page was kept for it.') : '');
+  const rows = noteRows(), cits = CIT();
+  const notes = h('ol', { class: 'mb-notes' }, rows.map((r, i) => h('li', { id: 'note-' + (i + 1) }, h('b', {}, SRC_NAMES[r.metric] || r.metric), ' (' + mo(r) + (r.quality === 'verified' ? '' : ', ' + r.quality) + '). ', noteFor(r))));
+  // Bibliography: every registered source, with the newest date we recorded from it, plus the sources with no page.
+  const lastSeen = {};
+  for (const r of B()) if (isUrl(r.url) && (!lastSeen[r.url] || r.edition > lastSeen[r.url])) lastSeen[r.url] = r.edition;
+  const entries = Object.values(cits).map((c) => ({ key: c.author + ' ' + c.title + ' ' + c.published, node: chicago(c, lastSeen[c.url] || '', 'bib'), c }))
+    .filter((e) => e.c.published || lastSeen[e.c.url]);
+  const loose = [...new Set(rows.filter((r) => !isUrl(r.url) || !cits[r.url]).map((r) => r.source))]
+    .map((src) => (src === 'edition' ? { key: 'Market briefing', node: ['Market briefing. Earlier editions; no source was named.'] }
+      : { key: src, node: [src + '. As reported in this briefing; no source page was recorded.'] }));
+  const bib = entries.concat(loose).sort((a, b) => a.key.localeCompare(b.key));
+  el.replaceChildren(h('h4', { class: 'mb-cite-h' }, 'Notes'), notes, h('h4', { class: 'mb-cite-h' }, 'Bibliography'), h('ul', { class: 'mb-bib' }, bib.map((e) => h('li', {}, e.node))));
 });
 
 dash.draw('foot', (el) => {
   if (!ready()) { el.textContent = '—'; return; }
-  el.textContent = 'Data: market-briefing-data.csv, compiled for this briefing. Sources are BLS, BEA, the Federal Reserve, FRED and news recaps, linked per figure under Sources for every figure. Verified means the row came from a named source; unverified and estimate rows carry a tag.';
+  el.textContent = 'Data: market-briefing-data.csv, compiled for this briefing. Sources are BLS, BEA, the Federal Reserve, FRED and news recaps, cited per figure in Chicago style under Notes and bibliography. Verified means the row came from a named source; unverified and estimate rows carry a tag.';
 });
 
 /* ---------- charts ---------- */
