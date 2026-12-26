@@ -1,6 +1,6 @@
 # Market Briefing: Session Handoff
 
-*Written Nov 23, 2026; updated Dec 23, 2026 after the Mood & views tab (PRs #32–#34). Replaces the Nov 13 handoff.*
+*Written Nov 23, 2026; updated Dec 23, 2026 after the Mood & views tab (PRs #32–#34), and Dec 26, 2026 after source citations (PRs #42–#43). Replaces the Nov 13 handoff.*
 
 ## What this is
 A recurring, markets-only briefing James asks for by saying "update report". It has three parts:
@@ -27,7 +27,7 @@ Invoke the `market-briefing` skill first. It was rewritten on Nov 23 to point at
 7. Verify: render the page locally in Playwright with real `d3`, a stubbed `dash` and both CSVs, at desktop and phone width, and compare every `data-field` mark with its row. Then `db_list` on `data/users/<id from db_whoami>` for `check` and `runs` (they exist only while someone has the page open). The real-viewer script (`auto_look.py see --artifact`) did not start for this page on Dec 23 (`no_files`).
 8. Reply with a short plain-language summary. Lead with anything that contradicts the previous edition.
 
-**Current Artifact versions (Dec 23, 03:27 UTC):** `datasets/briefing` v20 (`/_blob/99b0fefd2106b9f5dde37e6366d0f010`), `datasets/policy` v1 (`/_blob/71f79cc031fd79bd00bd133a6a27999b`), `files/index.html` v34, `dash/look` (theme "Terminal") v1. Data equal to `main` at `02d58ee`; page equal to `main` once PR #35 is merged. **Another Claude session also writes this page and its data.** Always re-read versions and pin writes; compare the live page with `main` before overwriting.
+**Current Artifact versions (Dec 26, 01:40 UTC):** `datasets/briefing` v23 (`/_blob/febf6a5ca0d35d102d8d15aeea97e111`), `datasets/policy` v1 (`/_blob/71f79cc031fd79bd00bd133a6a27999b`), `datasets/citations` v1 (`/_blob/b85bba9de7f6330f1469cc2e4ad70331`), `files/index.html` v36, `dash/look` (theme "Terminal") v1. Page equal to `main` at `71a4e10`. **Scheduled Claude routines also write this page and its data** ("Weekday market briefing refresh", weekdays 7:30 AM Central; "FOMC post-meeting recap", Thursdays 8 AM Central). Always re-read versions and pin writes; compare the live page with `main` before overwriting.
 
 ## Automated vs manual
 **Automated (FRED + Yahoo, `etl/series.py`):** S&P, Nasdaq, Dow, Russell closes and S&P YTD, gold (COMEX front-month futures, not spot), 10-yr, VIX, USD/JPY (H.10 noon rate), Brent, WTI, weekly gasoline, fed funds range changes, CPI/core YoY and MoM, PCE/core PCE, payrolls, unemployment, participation, wages.
@@ -56,7 +56,7 @@ Environment `FED-Markets_ETL` allows: `github.com`, `www.federalreserve.gov`, `w
 - **Not investment advice.** Keep the footer line, do not hedge beyond it.
 - **Feature branch + PR.** Never rewrite `main`. Merging is James's call unless he says "merge it".
 - **Merge style: "Create a merge commit", not squash.** Squash-merging refresh PR #23 rewrote its commit and made PR #24, which was built on it, conflict. Squash only a lone PR that nothing is stacked on.
-- **The Artifact cannot refresh itself** (CSP blocks `fetch()` to other hosts). A scheduled Claude task could automate the re-upload; not set up.
+- **The Artifact cannot refresh itself** (CSP blocks `fetch()` to other hosts). The weekday Claude routine does the re-upload.
 - **Theme follows the viewer** (light/dark); no toggle.
 - **Secret name:** the repo secret is `FED_API_KEY`; the workflow maps it to the `FRED_API_KEY` variable the script reads.
 - **Repo settings:** "Automatically delete head branches" is on; "Allow GitHub Actions to create and approve pull requests" is on.
@@ -91,14 +91,16 @@ Ticker strip (`data-draw="ticker"`) → kicker/headline/lede/signal chips → si
 - **Fed meeting notes** in the `fomc` panel are hand-written for Dec 8-9 and do not redraw. Replace them after the Jan 26-27 meeting (and fold in the Dec 30 minutes).
 
 ## Open items
-1. **Dashboard check:** the type's own `check` has never run (no `check` or `runs` doc as of Dec 23, page v34); verification so far is a local render and recomputation. Ask James whether it looks right on his screen.
+1. **Dashboard check:** the type's own `check` has never run (no `check` or `runs` doc as of Dec 23; page now v36); verification so far is a local render and recomputation. Ask James whether it looks right on his screen.
 2. **Unreadable sources:** Sep PCE 3.6 vs 3.7 (bea.gov), January meeting odds (CME), Hormuz incidents (UKMTO), CPI consensus (news sites; snippets only), and the CBO, OECD, IMF and EPI rows in `policy-views.csv`.
 3. **Dashboard gaps:** YTD for every index except the S&P (needs Dec 31 closes); JGB daily, 2-yr spread, correlation, supercore; real AHE after Sep.
 4. **Design spec** `market-briefing-design-spec.md` was never attached; the Terminal redesign replaced the layout it described. Its open fixes (label contrast, label size, focus styles, chart fallback, reduced motion) are unreviewed against the new page.
-5. Optional: scheduled Claude task to re-upload the CSV after each refresh merge; direct BLS/BEA API cross-check.
-
+5. Optional: direct BLS/BEA API cross-check. (The re-upload is now done by the "Weekday market briefing refresh" routine.)
 6. **Restated history:** not known whether the SF or Atlanta Fed revises old values. If they do, it shows up as `conflicts`.
 7. **Hand-written page text goes stale:** the "Since the meeting / Next" line in the `fomc` panel and the news list on the Hormuz card (Risks tab) were last written Dec 23. Re-check both each edition.
+8. **Stale hike odds:** the newest `fomc_hike_odds_pct` row is 91.7% (Nov 13, for the Dec 8-9 meeting), a CME search snippet with no `url`. It must not be shown as current; it needs a readable source for the January meeting. Not the same as `mkt_hike_prob_pct` (Atlanta Fed, 94.3% on Dec 23, verified and linked, 3-month window).
+9. **Unlinked rows:** 81 of 645 rows have no `url` (news recaps, snippets, old editions with no page recorded). Fill one only from a page actually read.
+10. **Skill update pending:** a `market-briefing` skill update (manual rows record their source page) awaits James's review.
 
 ## Gotchas
 - `gh` GraphQL is blocked; use `gh api` REST. Actions secrets and dispatch endpoints are blocked, but the runs list works. Deleting branches (REST ref DELETE and `git push --delete`) is blocked; auto-delete on merge now handles it.

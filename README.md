@@ -16,6 +16,8 @@ opens a PR. They are split because the first runs third-party packages, so its t
 | `etl/files.py` | Regional Fed spreadsheets: crowd mood and market-implied rates |
 | `etl/core.py` | CSV I/O, YoY/MoM transforms, reconciliation (no network) |
 | `etl/views.py` | Checks `data/policy-views.csv`; run by hand, not by the weekday job |
+| `etl/cite.py` | Fills blank `url` citations and checks each one has a Chicago entry |
+| `data/citations.csv` | One Chicago notes-and-bibliography entry per cited page |
 | `etl/test_etl.py`, `etl/test_views.py` | Offline tests |
 | `requirements.in`, `requirements.txt` | Packages we ask for; the exact versions and hashes the job installs |
 | `data/last_run.json` | Counts of rows added / revised / corrected, plus any conflicts |
@@ -45,6 +47,21 @@ pip install -r requirements.txt
 python -m unittest discover -s etl -t . -v
 FRED_API_KEY=... python -m etl.fetch --dry-run
 python -m etl.fetch --providers nyfed,sffed,atlfed --dry-run   # no FRED key needed
+```
+
+## Citations
+
+Every row of `data/market-briefing-data.csv` has a `url` column (the last one): the page a reader
+opens to check the value. The job fills it for every series it fetches (`cite_url` in
+`etl/series.py`). A row added by hand records the page that was actually read; a figure seen only in
+a search summary stays `unverified`. Never guess a link: a blank `url` means no page was recorded.
+
+The dashboard formats sources in Chicago notes-and-bibliography style from `data/citations.csv`
+(author, title, container, kind, published; one row per url). A new source needs a row there.
+
+```bash
+python -m etl.cite            # fill blank urls it can derive (never changes a recorded one)
+python -m etl.cite --check    # every recorded url has a Chicago entry; the tests check this too
 ```
 
 ## Crowd mood and market-implied rates
