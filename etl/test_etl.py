@@ -94,7 +94,7 @@ class Reconcile(unittest.TestCase):
 
     def test_only_the_series_with_evidence_of_restatements_are_revisable(self):
         from etl.series import SPECS
-        self.assertEqual({s.metric for s in SPECS if s.revisable_days}, {"gold_usd", "vix_close"})
+        self.assertEqual({s.metric for s in SPECS if s.revisable_days}, {"gold_usd", "vix_close", "mood_news_index"})
 
     def test_series_without_the_flag_keep_the_conflict_rule(self):
         rows = [row("2026-12-04", "spx_close", 7297.07, source="Yahoo Finance")]
