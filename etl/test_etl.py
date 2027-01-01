@@ -234,6 +234,22 @@ class Collect(unittest.TestCase):
         self.assertEqual([(o.obs_date, o.value) for o in obs_ if o.metric == "fed_funds_lower_pct"],
                          [("2027-01-28", 4.25)])
 
+    def test_ytd_at_the_year_turn_keeps_the_full_year_figure(self):
+        # Run on Jan 1, 2027 before any January close: Dec 30 and Dec 31 are measured
+        # against the 2025 year-end, and no 2027 figure is made.
+        today = dt.date(2027, 1, 1)
+
+        def fake_yf(ticker, start):
+            if ticker == "^GSPC":
+                self.assertLessEqual(start, "2025-12-31")
+                return {"2025-12-31": 6800.0, "2026-12-30": 7331.44, "2026-12-31": 7265.61}
+            return {}
+
+        obs_, _ = fetch.collect(today, 10, "k", {}, fred=lambda *a: {}, yf=fake_yf)
+        ytd = {(o.obs_date, o.value, o.note) for o in obs_ if o.metric == "spx_ytd_pct"}
+        self.assertEqual(ytd, {("2026-12-30", 7.8, "vs 2025-12-31 close"),
+                               ("2026-12-31", 6.8, "vs 2025-12-31 close")})
+
     def test_monthly_level_series_survive_the_daily_window(self):
         # Nov jobs report lands Dec 4; Nov 1 is >10 days back, but must not be dropped.
         today = dt.date(2026, 12, 4)
