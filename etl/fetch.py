@@ -84,8 +84,9 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
                 fetch_from = (today - dt.timedelta(days=400)).isoformat()
             else:
                 fetch_from = start_daily.isoformat()
-            if s.series == "^GSPC":  # extra history for the YTD calculation
-                fetch_from = min(fetch_from, dt.date(today.year - 1, 12, 15).isoformat())
+            if s.series == "^GSPC":  # extra history for the YTD calculation: back to the last year-end
+                # that any close in the daily window is measured against
+                fetch_from = min(fetch_from, dt.date(start_daily.year - 1, 12, 15).isoformat())
 
             notes = {}
             if s.provider in files.SOURCES:
@@ -133,14 +134,18 @@ def collect(today, lookback_days, fred_key, last_stored, fred=fetch_fred, yf=fet
         except Exception as e:  # one bad series must not sink the run
             errors.append("%s (%s): %s: %s" % (s.metric, s.series, type(e).__name__, redact(e, fred_key)))
 
-    # S&P YTD % for the latest close only
-    prior = sorted(d for d in spx_raw if d < "%d-01-01" % today.year)
-    if prior and spx_raw:
-        last = max(spx_raw)
-        if last.startswith(str(today.year)):
-            ytd = (spx_raw[last] / spx_raw[prior[-1]] - 1) * 100
-            obs.append(core.Obs(last, "D", "spx_ytd_pct", round(ytd, 1), "pct", "Yahoo Finance",
-                                "vs %s close" % prior[-1], url=cite_url(next(x for x in SPECS if x.metric == "spx_close"))))
+    # S&P YTD % for each close in the daily window, measured against the last close of the year
+    # before that close's year. (Measuring against today's year dropped the Dec 31 full-year
+    # figure when the first January run came before the first January close.)
+    spx_url = cite_url(next(x for x in SPECS if x.metric == "spx_close"))
+    for d in sorted(x for x in spx_raw if x >= start_daily.isoformat()):
+        prior = [x for x in spx_raw if x < d[:4] + "-01-01"]
+        if not prior:
+            continue
+        base = max(prior)
+        ytd = (spx_raw[d] / spx_raw[base] - 1) * 100
+        obs.append(core.Obs(d, "D", "spx_ytd_pct", round(ytd, 1), "pct", "Yahoo Finance",
+                            "vs %s close" % base, url=spx_url))
     return obs, errors
 
 

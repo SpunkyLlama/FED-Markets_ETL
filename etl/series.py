@@ -82,7 +82,8 @@ SPECS = [
          "Job separation expectation|Mean probability of losing a job",
          "level", "M", "pct", "NY Fed SCE", "chance of losing one's job in the next 12 months"),
     Spec("mood_news_index", "sffed", "News Sentiment", "level", "D", "index",
-         "SF Fed News Sentiment", "weekly reading, dated to the Sunday; above 0 is positive"),
+         "SF Fed News Sentiment", "weekly reading, dated to the Sunday; above 0 is positive",
+         revisable_days=21),  # SF Fed restates recent weeks: Dec 13 and Dec 20, 2026 moved 0.05 -> 0.06 by Dec 28
 
     # ---- Market-implied policy rate (Atlanta Fed, from CME SOFR options) ----
     Spec("mkt_hike_prob_pct", "atlfed", "next|Prob: hike", "level", "D", "pct",
